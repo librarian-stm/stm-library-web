@@ -98,3 +98,311 @@
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <a href="https://libmembership.stm.edu.my/" target="_blank" rel="noopener"
+           class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition group">
+          <div class="text-2xl mb-3">🪪</div>
+          <h3 class="font-bold text-stone-900 group-hover:text-stm mb-1.5" data-i18n="c1_t">Online Membership ↗</h3>
+          <p class="text-xs text-stone-600 leading-relaxed" data-i18n="c1_d">Apply or renew STM Library membership online for students, faculty, alumni, and external readers.</p>
+        </a>
+
+        <a href="pages/resources.html"
+           class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition group">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-2xl">🌐</span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-gold border border-amber-200">OpenAthens</span>
+          </div>
+          <h3 class="font-bold text-stone-900 group-hover:text-stm mb-1.5" data-i18n="c2_t">Electronic &amp; Online Resources</h3>
+          <p class="text-xs text-stone-600 leading-relaxed" data-i18n="c2_d">Subscribed databases, HyRead, OpenAthens, free trilingual resources, newspapers, and library catalogues.</p>
+        </a>
+
+        <a href="pages/guide.html"
+           class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition group">
+          <div class="text-2xl mb-3">🗺️</div>
+          <h3 class="font-bold text-stone-900 group-hover:text-stm mb-1.5" data-i18n="c3_t">Floor Plan, Collections &amp; DDC</h3>
+          <p class="text-xs text-stone-600 leading-relaxed" data-i18n="c3_d">Upper/Lower floor plans, book, periodical, multimedia &amp; archival collections, and call number guide.</p>
+        </a>
+
+        <a href="pages/policy.html"
+           class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition group">
+          <div class="text-2xl mb-3">📜</div>
+          <h3 class="font-bold text-stone-900 group-hover:text-stm mb-1.5" data-i18n="c4_t">Library Rules &amp; Policies</h3>
+          <p class="text-xs text-stone-600 leading-relaxed" data-i18n="c4_d">Trilingual library rules, borrowing privileges, loan periods, and library use guidelines.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Notices, Closures & Hours -->
+    <section class="grid lg:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+        <h2 class="text-lg font-bold text-stm mb-4" data-i18n="sec_notices">Important Notices</h2>
+        <div id="notices-list" class="space-y-3 text-sm"></div>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+        <h2 class="text-lg font-bold text-stm mb-4" data-i18n="sec_closures">Upcoming Library Closures</h2>
+        <ul id="closures-list" class="divide-y divide-stone-100 text-sm"></ul>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+        <h2 class="text-lg font-bold text-stm mb-4" data-i18n="hours_title">Library Hours</h2>
+        <ul class="space-y-2.5 text-sm text-stone-700">
+          <li data-i18n="h_sem"><strong>Semester:</strong> Mon–Fri, 8:30 AM – 5:30 PM</li>
+          <li data-i18n="h_vac"><strong>Vacation:</strong> Mon–Fri, 8:30 AM – 5:30 PM (Closed 1:00–2:00 PM)</li>
+          <li data-i18n="h_night"><strong>Night Opening:</strong> Mon, Wed, Thu, 8:00 PM – 11:00 PM (as scheduled)</li>
+          <li class="text-xs text-stone-500 pt-2 border-t border-stone-100" data-i18n="h_note">
+            Closed on weekends, public holidays &amp; Mon 8:30–9:00 AM (Staff Devotions).
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-stone-900 text-stone-300 py-8 px-4 text-xs mt-12">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-4">
+      <div>
+        <div class="font-bold text-white text-sm mb-1">Seminari Theoloji Malaysia Library</div>
+        <div>Tel: <a href="tel:+6066322815" class="underline hover:text-white">+606 632 2815</a> · Email: <a href="mailto:library@stm.edu.my" class="underline hover:text-white">library@stm.edu.my</a></div>
+      </div>
+      <div class="flex flex-wrap gap-4 items-center">
+        <a href="https://www.stm.edu.my/" target="_blank" rel="noopener" class="hover:text-white">STM Main Website ↗</a>
+        <span>© 2026 STM Library</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-stone-200 flex justify-around py-2 text-[11px] font-medium z-40">
+    <a href="index.html" class="text-stm font-bold flex flex-col items-center"><span>🏠</span><span data-i18n="m_home">Home</span></a>
+    <a href="pages/guide.html" class="text-stone-600 flex flex-col items-center"><span>🗺️</span><span data-i18n="m_guide">Guide</span></a>
+    <a href="pages/resources.html" class="text-stone-600 flex flex-col items-center"><span>🌐</span><span data-i18n="m_res">Resources</span></a>
+    <a href="pages/policy.html" class="text-stone-600 flex flex-col items-center"><span>📜</span><span data-i18n="m_policy">Policy</span></a>
+    <a href="pages/about.html" class="text-stone-600 flex flex-col items-center"><span>ℹ️</span><span data-i18n="m_about">About</span></a>
+  </nav>
+
+  <!-- AI Chatbot Widget -->
+  <button id="chat-btn" class="fixed bottom-16 md:bottom-6 right-4 z-50 bg-stm hover:bg-stm-dark text-white px-4 py-2.5 rounded-full shadow-lg text-sm font-semibold flex items-center gap-2 transition">
+    <span>💬</span> <span data-i18n="chat_btn">圖書館小助手 / Ask Library</span>
+  </button>
+
+  <div id="chat-box" class="hidden fixed bottom-28 md:bottom-20 right-4 z-50 w-80 sm:w-96 max-w-[calc(100vw-2rem)] h-[460px] bg-surface border border-stone-200 rounded-2xl shadow-2xl flex-col overflow-hidden">
+    <div class="bg-stm text-white px-4 py-3 flex justify-between items-center">
+      <span class="font-bold text-sm" data-i18n="chat_title">STM Library Assistant</span>
+      <button id="chat-close" class="text-xl leading-none hover:text-amber-200">&times;</button>
+    </div>
+    <div id="chat-msgs" class="flex-1 p-3 overflow-y-auto space-y-2 text-sm">
+      <div class="bg-white border border-stone-200 p-2.5 rounded-xl text-stone-700" data-i18n="chat_welcome">
+        Hello! Ask me about STM Library hours, membership, OPAC search, or electronic resources (EN / 中文 / BM).
+      </div>
+    </div>
+    <div class="bg-stone-100 text-[11px] text-stone-500 px-3 py-1.5 text-center" data-i18n="chat_privacy">
+      Powered by Cloudflare AI. Chats are not saved. Do not enter personal data.
+    </div>
+    <form id="chat-form" class="flex p-2 bg-white border-t border-stone-200 gap-2">
+      <input id="chat-input" type="text" placeholder="Type a question..." class="flex-1 border border-stone-300 rounded-lg px-3 py-1.5 text-sm outline-none focus:border-stm" required />
+      <button id="chat-send" type="submit" class="bg-stm hover:bg-stm-dark text-white px-3 py-1.5 rounded-lg text-sm font-semibold">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const i18n = {
+      en: {
+        brand: "STM Library", nav_home: "Home", nav_guide: "Guide", nav_res: "Resources", nav_policy: "Policy", nav_about: "About",
+        m_home: "Home", m_guide: "Guide", m_res: "Resources", m_policy: "Policy", m_about: "About",
+        hero_title: "Seminari Theoloji Malaysia Library",
+        hero_sub: "Equipping theological scholarship, ministry formation, and lifelong learning with curated print collections and digital resources.",
+        btn_opac: "Search Library Catalogue (OPAC)", btn_member: "Online Membership Application",
+        sec_services_kicker: "LIBRARY SERVICES", sec_services: "Quick Access & Portals",
+        sec_services_sub: "Direct access to online membership, electronic databases, floor plan & DDC guide, and borrowing policies.",
+        c1_t: "Online Membership ↗", c1_d: "Apply or renew STM Library membership online for students, faculty, alumni, and external readers.",
+        c2_t: "Electronic & Online Resources", c2_d: "Subscribed databases, HyRead, OpenAthens, free trilingual resources, newspapers, and library catalogues.",
+        c3_t: "Floor Plan, Collections & DDC", c3_d: "Upper/Lower floor plans, book, periodical, multimedia & archival collections, and call number guide.",
+        c4_t: "Library Rules & Policies", c4_d: "Trilingual library rules, borrowing privileges, loan periods, and library use guidelines.",
+        sec_notices: "Important Notices", sec_closures: "Upcoming Library Closures", hours_title: "Library Hours",
+        h_sem: "<strong>Semester:</strong> Mon–Fri, 8:30 AM – 5:30 PM",
+        h_vac: "<strong>Vacation:</strong> Mon–Fri, 8:30 AM – 5:30 PM (Closed 1:00–2:00 PM)",
+        h_night: "<strong>Night Opening:</strong> Mon, Wed, Thu, 8:00 PM – 11:00 PM (as scheduled)",
+        h_note: "Closed on weekends, public holidays & Mon 8:30–9:00 AM (Staff Devotions).",
+        chat_btn: "圖書館小助手 / Ask Library", chat_title: "STM Library Assistant",
+        chat_welcome: "Hello! Ask me about STM Library hours, membership, OPAC search, or electronic resources (EN / 中文 / BM).",
+        chat_privacy: "Powered by Cloudflare AI. Chats are not saved. Do not enter personal data.",
+        open_now: "Open Now", closed_now: "Closed Now", closed_weekend: "Closed Today · Weekends & Public Holidays"
+      },
+      zh: {
+        brand: "STM 圖書館", nav_home: "首頁", nav_guide: "導覽", nav_res: "資源", nav_policy: "規章", nav_about: "關於",
+        m_home: "首頁", m_guide: "導覽", m_res: "資源", m_policy: "規章", m_about: "關於",
+        hero_title: "馬來西亞神學院圖書館",
+        hero_sub: "透過精選實體館藏與數位學術資源，裝備神學研究、牧養培育與終身學習。",
+        btn_opac: "館藏目錄檢索 (OPAC)", btn_member: "線上入會申請",
+        sec_services_kicker: "圖書館服務", sec_services: "快捷入口與服務",
+        sec_services_sub: "快速前往線上入會、電子資料庫、樓層平面圖與借閱規則。",
+        c1_t: "線上入會申請 ↗", c1_d: "提供本院師生、校友與校外讀者線上辦理入會與續約。",
+        c2_t: "電子與線上資源", c2_d: "館藏訂閱資料庫、HyRead、OpenAthens、三語免費資源與外部目錄。",
+        c3_t: "平面圖、館藏與索書號", c3_d: "上下層平面圖、各類實體與檔案館藏介紹及 DDC 找書指南。",
+        c4_t: "借閱規則與規章", c4_d: "中英馬三語圖書館規則、借閱權限與入館使用須知。",
+        sec_notices: "重要公告", sec_closures: "近期閉館日期", hours_title: "開放時間",
+        h_sem: "<strong>學期期間：</strong>週一至週五 8:30 AM – 5:30 PM",
+        h_vac: "<strong>假期期間：</strong>週一至週五 8:30 AM – 5:30 PM（午休 1:00–2:00 PM）",
+        h_night: "<strong>夜間開放：</strong>週一、三、四 8:00 PM – 11:00 PM（依學期公告）",
+        h_note: "週末、公共假期及每週一 8:30–9:00 AM（同工靈修）閉館。",
+        chat_btn: "圖書館小助手", chat_title: "STM 圖書館小助手",
+        chat_welcome: "您好！歡迎詢問 STM 圖書館開放時間、入會申請、OPAC 查書或電子資源（支援中／英／馬來文）。",
+        chat_privacy: "由 Cloudflare AI 驅動，本站不保存對話紀錄，請勿輸入個人資料。",
+        open_now: "目前開放中", closed_now: "目前閉館中", closed_weekend: "今日閉館 · 週末／公共假期"
+      },
+      ms: {
+        brand: "Perpustakaan STM", nav_home: "Utama", nav_guide: "Panduan", nav_res: "Sumber", nav_policy: "Polisi", nav_about: "Mengenai",
+        m_home: "Utama", m_guide: "Panduan", m_res: "Sumber", m_policy: "Polisi", m_about: "Mengenai",
+        hero_title: "Perpustakaan Seminari Theoloji Malaysia",
+        hero_sub: "Memperlengkapkan kesarjanaan teologi, pembentukan pelayanan dan pembelajaran sepanjang hayat melalui koleksi cetak dan digital.",
+        btn_opac: "Cari Katalog Perpustakaan (OPAC)", btn_member: "Permohonan Keahlian Dalam Talian",
+        sec_services_kicker: "PERKHIDMATAN PERPUSTAKAAN", sec_services: "Akses Pantas & Portal",
+        sec_services_sub: "Akses terus ke keahlian dalam talian, pangkalan data elektronik, pelan lantai & polisi pinjaman.",
+        c1_t: "Keahlian Dalam Talian ↗", c1_d: "Mohon atau perbaharui keahlian perpustakaan untuk pelajar, pensyarah, alumni & ahli luar.",
+        c2_t: "Sumber Elektronik & Dalam Talian", c2_d: "Pangkalan data langganan, HyRead, OpenAthens, sumber percuma dan katalog perpustakaan lain.",
+        c3_t: "Pelan Lantai, Koleksi & DDC", c3_d: "Pelan aras atas/bawah, koleksi buku, berkala, multimedia, arkib & panduan nombor panggilan.",
+        c4_t: "Peraturan & Polisi Perpustakaan", c4_d: "Peraturan tiga bahasa, kelayakan pinjaman, tempoh pinjaman & panduan penggunaan.",
+        sec_notices: "Notis Penting", sec_closures: "Tarikh Penutupan Akan Datang", hours_title: "Waktu Perpustakaan",
+        h_sem: "<strong>Tempoh Semester:</strong> Isn–Jum, 8:30 pg – 5:30 ptg",
+        h_vac: "<strong>Tempoh Cuti:</strong> Isn–Jum, 8:30 pg – 5:30 ptg (Tutup 1:00–2:00 ptg)",
+        h_night: "<strong>Waktu Malam:</strong> Isn, Rab, Kha, 8:00 mlm – 11:00 mlm",
+        h_note: "Tutup hujung minggu, cuti umum & Isnin 8:30–9:00 pg (Kebaktian Staf).",
+        chat_btn: "Tanya Perpustakaan", chat_title: "Pembantu Perpustakaan STM",
+        chat_welcome: "Helo! Tanya saya tentang waktu operasi, keahlian, OPAC atau sumber elektronik (EN / 中文 / BM).",
+        chat_privacy: "Dikuasakan oleh Cloudflare AI. Perbualan tidak disimpan. Jangan masukkan data peribadi.",
+        open_now: "Dibuka Sekarang", closed_now: "Ditutup Sekarang", closed_weekend: "Ditutup Hari Ini · Hujung Minggu / Cuti Umum"
+      }
+    };
+
+    const fallbackNotices = [
+      { active: true, pinned: true, title_en: "STM Library Night Opening Schedule", title_zh: "圖書館夜間開放時段公告", body_en: "For Semester 2, 2026, night opening is on Mondays, Wednesdays, and Thursdays (8:00–11:00 PM).", body_zh: "2026 第二學期夜間開放為每週一、三、四（晚上 8:00–11:00）。" }
+    ];
+    const fallbackClosures = [
+      { start: "2026-12-21", end: "2026-12-24", reason_en: "Christmas Week (TBC)", reason_zh: "聖誕週（待定）", reason_ms: "Minggu Krismas (TBC)" },
+      { start: "2026-12-25", end: "2026-12-25", reason_en: "Christmas Day", reason_zh: "聖誕節", reason_ms: "Hari Krismas" },
+      { start: "2027-01-01", end: "2027-01-01", reason_en: "New Year's Day", reason_zh: "元旦", reason_ms: "Tahun Baru" }
+    ];
+
+    let lang = localStorage.getItem('stm_lib_lang') || 'en';
+    let noticesData = fallbackNotices;
+    let closuresData = fallbackClosures;
+
+    function setLang(l) {
+      lang = l;
+      localStorage.setItem('stm_lib_lang', l);
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (i18n[l][k]) el.innerHTML = i18n[l][k];
+      });
+      ['en','zh','ms'].forEach(code => {
+        const b = document.getElementById('btn-' + code);
+        b.className = code === l
+          ? 'px-2.5 py-1 rounded-full bg-stm text-white transition'
+          : 'px-2.5 py-1 rounded-full text-stone-600 hover:text-stm transition';
+      });
+      renderDynamic();
+      updateStatus();
+    }
+
+    function updateStatus() {
+      const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kuala_Lumpur' }));
+      const day = now.getDay();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+      const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      const isHoliday = closuresData.some(c => todayStr >= c.start && todayStr <= c.end);
+      const isWeekend = (day === 0 || day === 6);
+      const isMonDevotion = (day === 1 && mins >= 510 && mins < 540);
+      const isOpen = !isWeekend && !isHoliday && !isMonDevotion && mins >= 510 && mins < 1050;
+
+      document.getElementById('status-dot').className = 'w-2.5 h-2.5 rounded-full ' + (isOpen ? 'bg-emerald-500' : 'bg-rose-500');
+      const label = isOpen ? `${i18n[lang].open_now} · ${timeStr} MYT` : (isWeekend || isHoliday ? `${i18n[lang].closed_weekend} (${timeStr} MYT)` : `${i18n[lang].closed_now} · ${timeStr} MYT`);
+      document.getElementById('status-text').textContent = label;
+    }
+
+    function renderDynamic() {
+      const nBox = document.getElementById('notices-list');
+      const activeNotices = noticesData.filter(n => n.active !== false);
+      nBox.innerHTML = activeNotices.length
+        ? activeNotices.map(n => `
+          <div class="p-3.5 rounded-lg bg-amber-50/70 border border-amber-200/80">
+            <div class="font-bold text-stm mb-1">${lang === 'zh' ? (n.title_zh || n.title_en) : n.title_en}</div>
+            <div class="text-stone-700 text-xs leading-relaxed">${lang === 'zh' ? (n.body_zh || n.body_en) : n.body_en}</div>
+          </div>
+        `).join('')
+        : '<div class="text-xs text-stone-500">No active notices.</div>';
+
+      const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kuala_Lumpur' }));
+      const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      const upcoming = closuresData.filter(c => c.end >= todayStr).slice(0, 6);
+      const cBox = document.getElementById('closures-list');
+      cBox.innerHTML = upcoming.length
+        ? upcoming.map(c => `
+          <li class="py-2.5 flex justify-between gap-3 text-xs">
+            <span class="font-mono text-stm font-semibold whitespace-nowrap">${c.start === c.end ? c.start : c.start + ' – ' + c.end}</span>
+            <span class="text-stone-700 text-right">${lang === 'zh' ? (c.reason_zh || c.reason_en) : (lang === 'ms' ? (c.reason_ms || c.reason_en) : c.reason_en)}</span>
+          </li>
+        `).join('')
+        : '<li class="py-2 text-xs text-stone-500">No upcoming closures scheduled.</li>';
+    }
+
+    // Initialize immediately so page never hangs, then hydrate from Pages CMS JSON
+    setLang(lang);
+    Promise.all([
+      fetch('/data/notices.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('/data/closures.json').then(r => r.ok ? r.json() : null).catch(() => null)
+    ]).then(([n, c]) => {
+      if (n && n.items) noticesData = n.items;
+      if (c && c.dates) closuresData = c.dates;
+      renderDynamic();
+      updateStatus();
+    });
+
+    // Chatbot
+    const chatBtn = document.getElementById('chat-btn');
+    const chatBox = document.getElementById('chat-box');
+    const chatMsgs = document.getElementById('chat-msgs');
+    const chatInput = document.getElementById('chat-input');
+    const chatSend = document.getElementById('chat-send');
+
+    chatBtn.onclick = () => { chatBox.classList.toggle('hidden'); chatBox.classList.toggle('flex'); };
+    document.getElementById('chat-close').onclick = () => { chatBox.classList.add('hidden'); chatBox.classList.remove('flex'); };
+
+    document.getElementById('chat-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const q = chatInput.value.trim();
+      if (!q) return;
+      chatInput.value = '';
+      chatSend.disabled = true;
+
+      const userDiv = document.createElement('div');
+      userDiv.className = 'bg-stm text-white p-2.5 rounded-xl ml-auto max-w-[85%] whitespace-pre-wrap';
+      userDiv.textContent = q;
+      chatMsgs.appendChild(userDiv);
+
+      const botDiv = document.createElement('div');
+      botDiv.className = 'bg-white border border-stone-200 p-2.5 rounded-xl max-w-[85%] text-stone-500 whitespace-pre-wrap';
+      botDiv.textContent = '...';
+      chatMsgs.appendChild(botDiv);
+      chatMsgs.scrollTop = chatMsgs.scrollHeight;
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: q })
+        });
+        const data = await res.json();
+        botDiv.textContent = data.reply || data.error || 'Please email library@stm.edu.my.';
+        botDiv.classList.remove('text-stone-500');
+        botDiv.classList.add('text-stone-800');
+      } catch {
+        botDiv.textContent = 'Unable to reach AI right now. Please contact library@stm.edu.my or +606 632 2815.';
+      } finally {
+        chatSend.disabled = false;
+        chatMsgs.scrollTop = chatMsgs.scrollHeight;
+      }
+    };
+  </script>
+</body>
+</html>
