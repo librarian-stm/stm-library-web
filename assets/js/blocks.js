@@ -2,7 +2,7 @@ const STM_STYLE_MAP = {
   normal: "font-normal not-italic",
   bold: "font-bold not-italic",
   italic: "italic font-normal",
-  callout: "p-3 rounded-lg bg-amber-50/80 border-l-4 border-stm font-medium"
+  callout: "p-3.5 rounded-xl bg-[#FDF8EE] border-l-4 border-stm font-medium shadow-2xs"
 };
 const STM_SIZE_MAP = {
   sm: "text-xs",
@@ -34,12 +34,12 @@ function stmRenderParagraphs(paragraphs, lang, fallbackText = "", extraClass = "
       const sz = STM_SIZE_MAP[p.size] || STM_SIZE_MAP.normal;
       const co = STM_COLOR_MAP[p.color] || STM_COLOR_MAP.default;
       const al = STM_ALIGN_MAP[p.align] || STM_ALIGN_MAP.left;
-      return `<p class="${st} ${sz} ${co} ${al} leading-relaxed ${extraClass}">${txt}</p>`;
+      return `<p class="${st} ${sz} ${co} ${al} leading-[1.75] ${extraClass}">${txt}</p>`;
     }).filter(Boolean).join("");
   }
   if (fallbackText) {
     return fallbackText.split(/\n\s*\n/).filter(Boolean).map(c =>
-      `<p class="text-sm text-stone-700 leading-relaxed ${extraClass}">${c.trim()}</p>`
+      `<p class="text-sm text-stone-700 leading-[1.75] ${extraClass}">${c.trim()}</p>`
     ).join("");
   }
   return "";
@@ -55,10 +55,10 @@ function stmPlainParagraphs(paragraphs, lang, fallbackText = "") {
 function stmRenderLogo(containerId, logoImage) {
   const el = document.getElementById(containerId);
   if (!el) return;
-  const fallbackHtml = `<span class="w-9 h-9 rounded-lg bg-stm text-white font-extrabold flex items-center justify-center text-sm shadow-sm">STM</span>`;
+  const fallbackHtml = `<span class="w-10 h-10 rounded-xl bg-gradient-to-br from-stm to-stm-dark text-white font-serif font-bold flex items-center justify-center text-sm shadow-sm ring-1 ring-stm/20">STM</span>`;
   if (logoImage && logoImage.trim()) {
     const safeSrc = logoImage.trim().replace(/"/g, "&quot;");
-    el.innerHTML = `<img src="${safeSrc}" alt="STM Library Logo" class="h-9 w-auto max-w-[140px] object-contain" onerror="this.parentElement.innerHTML='<span class=\'w-9 h-9 rounded-lg bg-stm text-white font-extrabold flex items-center justify-center text-sm shadow-sm\'>STM</span>'" />`;
+    el.innerHTML = `<img src="${safeSrc}" alt="STM Library Logo" class="h-10 w-auto max-w-[150px] object-contain rounded-md" onerror="this.parentElement.innerHTML='<span class=\'w-10 h-10 rounded-xl bg-gradient-to-br from-stm to-stm-dark text-white font-serif font-bold flex items-center justify-center text-sm shadow-sm\'>STM</span>'" />`;
   } else {
     el.innerHTML = fallbackHtml;
   }

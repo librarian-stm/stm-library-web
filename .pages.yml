@@ -1,6 +1,6 @@
 settings:
   hide: true
-  
+
 media:
   input: assets/images
   output: /assets/images

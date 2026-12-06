@@ -4,15 +4,55 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Staff Admin Hub — STM Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config = { theme: { extend: { colors: { stm: '#8B1E24', 'stm-dark': '#6E161B', gold: '#B8860B', surface: '#FAF9F6' } } } };</script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stm: '#8B1E24',
+            'stm-dark': '#671318',
+            'stm-soft': '#FDF4F4',
+            gold: '#A87908',
+            'gold-soft': '#FDF8EB',
+            surface: '#FAF9F6',
+            parchment: '#F4F0E8',
+            line: '#E6E0D4'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', '"Noto Serif TC"', 'Georgia', 'serif']
+          },
+          boxShadow: {
+            card: '0 1px 3px 0 rgba(28, 25, 23, 0.04), 0 6px 16px -4px rgba(139, 30, 36, 0.06)',
+            'card-hover': '0 10px 24px -6px rgba(139, 30, 36, 0.14), 0 4px 10px -4px rgba(28, 25, 23, 0.06)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(255, 248, 220, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(245, 196, 81, 0.12) 0%, transparent 45%),
+        linear-gradient(135deg, #962621 0%, #8B1E24 48%, #5E1015 100%);
+    }
+    .subtle-grid {
+      background-image: radial-gradient(rgba(139, 30, 36, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
   <script src="/assets/js/blocks.js"></script>
 </head>
 <body class="bg-surface text-stone-800 min-h-screen font-sans antialiased">
-  <header class="bg-white border-b border-stone-200">
+  <header class="bg-white border-b border-line">
     <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <span id="site-logo" class="flex items-center"><span class="w-9 h-9 rounded-lg bg-stm text-white font-extrabold flex items-center justify-center text-sm">STM</span></span>
+        <span id="site-logo" class="flex items-center"><span class="w-10 h-10 rounded-xl bg-stm text-white font-serif font-bold flex items-center justify-center text-sm">STM</span></span>
         <div>
           <div class="font-bold text-stone-900">STM Library Staff Admin Hub</div>
           <div class="text-[11px] text-stone-500">Bookmark this page for daily website maintenance</div>
@@ -23,27 +63,27 @@
   </header>
   <main class="max-w-5xl mx-auto px-4 py-10 space-y-8">
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <a href="https://app.pagescms.org/github/librarian-stm/stm-library-web/main" target="_blank" rel="noopener" class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition">
+      <a href="https://app.pagescms.org/github/librarian-stm/stm-library-web/main" target="_blank" rel="noopener" class="bg-white p-6 rounded-2xl border border-line shadow-card hover:shadow-card-hover hover:border-stm/40 hover:-translate-y-0.5 transition-all">
         <div class="text-2xl mb-3">📝</div>
         <h2 class="font-bold text-stone-900 mb-1">Pages CMS (Content Editor) ↗</h2>
         <p class="text-xs text-stone-600 leading-relaxed">Upload logo, add/remove/reorder paragraphs, set text style/size/color/alignment, and auto-translate blank ZH/MS fields.</p>
       </a>
-      <a href="/admin/calendar.html" class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition">
+      <a href="/admin/calendar.html" class="bg-white p-6 rounded-2xl border border-line shadow-card hover:shadow-card-hover hover:border-stm/40 hover:-translate-y-0.5 transition-all">
         <div class="text-2xl mb-3">📅</div>
         <h2 class="font-bold text-stone-900 mb-1">Visual Holiday Calendar</h2>
         <p class="text-xs text-stone-600 leading-relaxed">Click directly on calendar dates to add, edit, or delete library closures and public holidays.</p>
       </a>
-      <a href="https://libopac.stm.edu.my/" target="_blank" rel="noopener" class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition">
+      <a href="https://libopac.stm.edu.my/" target="_blank" rel="noopener" class="bg-white p-6 rounded-2xl border border-line shadow-card hover:shadow-card-hover hover:border-stm/40 hover:-translate-y-0.5 transition-all">
         <div class="text-2xl mb-3">📚</div>
         <h2 class="font-bold text-stone-900 mb-1">Koha Library Catalogue ↗</h2>
         <p class="text-xs text-stone-600 leading-relaxed">Open STM Library OPAC (libopac.stm.edu.my).</p>
       </a>
-      <a href="https://libmembership.stm.edu.my/" target="_blank" rel="noopener" class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition">
+      <a href="https://libmembership.stm.edu.my/" target="_blank" rel="noopener" class="bg-white p-6 rounded-2xl border border-line shadow-card hover:shadow-card-hover hover:border-stm/40 hover:-translate-y-0.5 transition-all">
         <div class="text-2xl mb-3">🪪</div>
         <h2 class="font-bold text-stone-900 mb-1">Online Membership Portal ↗</h2>
         <p class="text-xs text-stone-600 leading-relaxed">Manage membership applications and renewals.</p>
       </a>
-      <a href="https://recommendation.stm.edu.my/" target="_blank" rel="noopener" class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition">
+      <a href="https://recommendation.stm.edu.my/" target="_blank" rel="noopener" class="bg-white p-6 rounded-2xl border border-line shadow-card hover:shadow-card-hover hover:border-stm/40 hover:-translate-y-0.5 transition-all">
         <div class="text-2xl mb-3">✨</div>
         <h2 class="font-bold text-stone-900 mb-1">Book Recommendation ↗</h2>
         <p class="text-xs text-stone-600 leading-relaxed">Review patron book recommendations.</p>

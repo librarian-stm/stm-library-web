@@ -6,33 +6,71 @@
   <title>STM Library — Seminari Theoloji Malaysia</title>
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#8B1E24" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { stm: '#8B1E24', 'stm-dark': '#6E161B', gold: '#B8860B', surface: '#FAF9F6' } } } };
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stm: '#8B1E24',
+            'stm-dark': '#671318',
+            'stm-soft': '#FDF4F4',
+            gold: '#A87908',
+            'gold-soft': '#FDF8EB',
+            surface: '#FAF9F6',
+            parchment: '#F4F0E8',
+            line: '#E6E0D4'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', '"Noto Serif TC"', 'Georgia', 'serif']
+          },
+          boxShadow: {
+            card: '0 1px 3px 0 rgba(28, 25, 23, 0.04), 0 6px 16px -4px rgba(139, 30, 36, 0.06)',
+            'card-hover': '0 10px 24px -6px rgba(139, 30, 36, 0.14), 0 4px 10px -4px rgba(28, 25, 23, 0.06)'
+          }
+        }
+      }
+    };
   </script>
+  <style>
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(255, 248, 220, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(245, 196, 81, 0.12) 0%, transparent 45%),
+        linear-gradient(135deg, #962621 0%, #8B1E24 48%, #5E1015 100%);
+    }
+    .subtle-grid {
+      background-image: radial-gradient(rgba(139, 30, 36, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
   <script src="/assets/js/blocks.js"></script>
 </head>
-<body class="bg-surface text-stone-800 pb-20 md:pb-0 font-sans antialiased">
+<body class="bg-surface text-stone-800 pb-20 md:pb-0 font-sans antialiased selection:bg-stm/15 selection:text-stm">
 
-  <div id="emergency-banner" class="hidden bg-amber-400 text-stone-950 py-2 px-4"></div>
+  <div id="emergency-banner" class="hidden bg-amber-300/95 border-b border-amber-400 text-stone-950 py-2.5 px-4"></div>
 
-  <header class="bg-white/95 backdrop-blur border-b border-stone-200 sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3">
-        <span id="site-logo" class="flex items-center"><span class="w-9 h-9 rounded-lg bg-stm text-white font-extrabold flex items-center justify-center text-sm shadow-sm">STM</span></span>
+  <header class="bg-white/95 backdrop-blur-md border-b border-line sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <span id="site-logo" class="flex items-center transition-transform group-hover:scale-[1.02]"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-stm to-stm-dark text-white font-serif font-bold flex items-center justify-center text-sm shadow-sm">STM</span></span>
         <div class="leading-tight">
-          <div class="font-bold text-stone-900 text-sm md:text-base" data-i18n="brand">STM Library</div>
+          <div class="font-bold text-stone-900 text-sm md:text-base tracking-tight" data-i18n="brand">STM Library</div>
           <div class="text-[11px] text-stone-500 hidden sm:block">Seminari Theoloji Malaysia</div>
         </div>
       </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
-        <a href="index.html" class="text-stm font-semibold border-b-2 border-stm pb-0.5" data-i18n="nav_home">Home</a>
-        <a href="pages/guide.html" class="hover:text-stm transition" data-i18n="nav_guide">Guide</a>
-        <a href="pages/resources.html" class="hover:text-stm transition" data-i18n="nav_res">Resources</a>
-        <a href="pages/policy.html" class="hover:text-stm transition" data-i18n="nav_policy">Policy</a>
-        <a href="pages/about.html" class="hover:text-stm transition" data-i18n="nav_about">About</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
+        <a href="index.html" class="text-stm font-semibold border-b-2 border-stm py-5 -mb-px" data-i18n="nav_home">Home</a>
+        <a href="pages/guide.html" class="hover:text-stm py-5 border-b-2 border-transparent hover:border-stm/30 transition" data-i18n="nav_guide">Guide</a>
+        <a href="pages/resources.html" class="hover:text-stm py-5 border-b-2 border-transparent hover:border-stm/30 transition" data-i18n="nav_res">Resources</a>
+        <a href="pages/policy.html" class="hover:text-stm py-5 border-b-2 border-transparent hover:border-stm/30 transition" data-i18n="nav_policy">Policy</a>
+        <a href="pages/about.html" class="hover:text-stm py-5 border-b-2 border-transparent hover:border-stm/30 transition" data-i18n="nav_about">About</a>
       </nav>
-      <div class="flex items-center gap-1 bg-stone-100 rounded-full p-1 text-xs font-semibold">
+      <div class="flex items-center gap-1 bg-parchment border border-line rounded-full p-1 text-xs font-semibold">
         <button onclick="setLang('en')" id="btn-en" class="px-2.5 py-1 rounded-full transition">EN</button>
         <button onclick="setLang('zh')" id="btn-zh" class="px-2.5 py-1 rounded-full transition">中文</button>
         <button onclick="setLang('ms')" id="btn-ms" class="px-2.5 py-1 rounded-full transition">BM</button>
@@ -40,90 +78,111 @@
     </div>
   </header>
 
-  <section class="bg-gradient-to-br from-[#9C2B23] via-stm to-stm-dark text-white py-14 md:py-20 px-4 text-center">
-    <div class="max-w-3xl mx-auto">
-      <div id="status-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-stone-800 text-xs font-semibold shadow-sm mb-6">
-        <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+  <section class="hero-pattern text-white py-16 md:py-24 px-4 text-center relative overflow-hidden border-b border-stm-dark/40">
+    <div class="max-w-3xl mx-auto relative z-10">
+      <div id="status-badge" class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/95 text-stone-800 text-xs font-semibold shadow-md ring-1 ring-white/40 mb-6">
+        <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
         <span id="status-text">Checking library status...</span>
       </div>
-      <h1 id="hero-title" class="text-3xl md:text-5xl font-serif font-bold tracking-tight mb-4">Seminari Theoloji Malaysia Library</h1>
-      <div id="hero-sub" class="text-white/85 max-w-2xl mx-auto mb-8 space-y-2"></div>
-      <div class="flex flex-wrap justify-center gap-3">
+      <h1 id="hero-title" class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold tracking-tight leading-tight mb-4 drop-shadow-xs">Seminari Theoloji Malaysia Library</h1>
+      <div id="hero-sub" class="text-white/90 max-w-2xl mx-auto mb-9 space-y-2"></div>
+      <div class="flex flex-wrap justify-center gap-3.5">
         <a id="link-opac" href="https://libopac.stm.edu.my/" target="_blank" rel="noopener"
-           class="bg-white text-stm font-bold px-6 py-3 rounded-lg shadow hover:bg-amber-50 transition inline-flex items-center gap-2 text-sm">
-          <span>🔍</span><span data-i18n="btn_opac">Search Library Catalogue (OPAC)</span><span>↗</span>
+           class="bg-white text-stm font-bold px-6 py-3 rounded-xl shadow-md hover:bg-gold-soft hover:-translate-y-0.5 transition inline-flex items-center gap-2 text-sm">
+          <span>🔍</span><span data-i18n="btn_opac">Search Library Catalogue (OPAC)</span><span class="opacity-75">↗</span>
         </a>
         <a id="link-member-hero" href="https://libmembership.stm.edu.my/" target="_blank" rel="noopener"
-           class="border border-white/60 bg-white/10 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/20 transition inline-flex items-center gap-2 text-sm">
-          <span data-i18n="btn_member">Online Membership Application</span><span>↗</span>
+           class="border border-white/60 bg-white/10 backdrop-blur-xs text-white font-semibold px-6 py-3 rounded-xl hover:bg-white/20 hover:-translate-y-0.5 transition inline-flex items-center gap-2 text-sm">
+          <span data-i18n="btn_member">Online Membership Application</span><span class="opacity-75">↗</span>
         </a>
       </div>
     </div>
   </section>
 
-  <main class="max-w-6xl mx-auto px-4 py-12 space-y-12">
+  <main class="max-w-6xl mx-auto px-4 py-12 md:py-14 space-y-14">
     <section>
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-5 mb-7 border-b border-line">
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-gold mb-1" data-i18n="sec_services_kicker">LIBRARY SERVICES</div>
-          <h2 class="text-2xl font-bold text-stone-900" data-i18n="sec_services">Quick Access &amp; Portals</h2>
+          <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-gold mb-1.5">
+            <span class="w-4 h-0.5 bg-gold inline-block rounded-full"></span>
+            <span data-i18n="sec_services_kicker">LIBRARY SERVICES</span>
+          </div>
+          <h2 class="text-2xl md:text-[26px] font-serif font-bold text-stone-900 tracking-tight" data-i18n="sec_services">Quick Access &amp; Portals</h2>
         </div>
-        <p class="text-xs text-stone-500 max-w-md" data-i18n="sec_services_sub">
+        <p class="text-xs sm:text-[13px] text-stone-500 max-w-md leading-relaxed" data-i18n="sec_services_sub">
           Direct access to online membership, electronic databases, archives, digital repository, floor plan &amp; borrowing policies.
         </p>
       </div>
       <div id="portals-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
     </section>
 
-    <section class="grid lg:grid-cols-3 gap-6">
-      <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
-        <h2 class="text-lg font-bold text-stm mb-4" data-i18n="sec_notices">Important Notices</h2>
-        <div id="notices-list" class="space-y-3 text-sm"></div>
+    <section class="grid lg:grid-cols-3 gap-6 items-stretch">
+      <div class="bg-white p-6 md:p-7 rounded-2xl border border-line shadow-card flex flex-col">
+        <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-parchment">
+          <h2 class="text-lg font-serif font-bold text-stm flex items-center gap-2">
+            <span class="w-2 h-5 rounded-full bg-stm inline-block"></span>
+            <span data-i18n="sec_notices">Important Notices</span>
+          </h2>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Bulletin</span>
+        </div>
+        <div id="notices-list" class="space-y-3.5 text-sm flex-1"></div>
       </div>
 
-      <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm flex flex-col">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="text-lg font-bold text-stm" data-i18n="sec_closures">Upcoming Library Closures</h2>
+      <div class="bg-white p-6 md:p-7 rounded-2xl border border-line shadow-card flex flex-col">
+        <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-parchment">
+          <h2 class="text-lg font-serif font-bold text-stm flex items-center gap-2">
+            <span class="w-2 h-5 rounded-full bg-gold inline-block"></span>
+            <span data-i18n="sec_closures">Upcoming Library Closures</span>
+          </h2>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">MYT</span>
         </div>
-        <div class="flex items-center justify-between bg-stone-50 rounded-lg px-2 py-1.5 mb-3 border border-stone-200">
-          <button type="button" onclick="shiftMonth(-1)" class="w-7 h-7 rounded hover:bg-stone-200 text-stone-700 font-bold">&lsaquo;</button>
-          <span id="cal-month-label" class="text-xs font-bold text-stone-800"></span>
-          <button type="button" onclick="shiftMonth(1)" class="w-7 h-7 rounded hover:bg-stone-200 text-stone-700 font-bold">&rsaquo;</button>
+        <div class="bg-parchment/70 rounded-xl p-3 border border-line/80 mb-3">
+          <div class="flex items-center justify-between mb-2.5">
+            <button type="button" onclick="shiftMonth(-1)" class="w-7 h-7 rounded-lg bg-white border border-line hover:border-stm hover:text-stm text-stone-700 font-bold text-sm transition">&lsaquo;</button>
+            <span id="cal-month-label" class="text-xs font-bold text-stone-800 tracking-wide"></span>
+            <button type="button" onclick="shiftMonth(1)" class="w-7 h-7 rounded-lg bg-white border border-line hover:border-stm hover:text-stm text-stone-700 font-bold text-sm transition">&rsaquo;</button>
+          </div>
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1.5">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div id="cal-grid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
         </div>
-        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-stone-400 mb-1">
-          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        <div id="cal-selected-info" class="hidden mb-3 p-2.5 rounded-xl bg-stm-soft border border-stm/25 text-xs text-stm font-medium"></div>
+        <div class="flex items-center gap-4 text-[11px] text-stone-500 mb-2.5 pb-2 border-b border-parchment">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-stm inline-block"></span> <span data-i18n="cal_leg_closed">Holiday / Closed</span></span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full ring-2 ring-gold inline-block"></span> <span data-i18n="cal_leg_today">Today</span></span>
         </div>
-        <div id="cal-grid" class="grid grid-cols-7 gap-1 text-center text-xs mb-3"></div>
-        <div id="cal-selected-info" class="hidden mb-3 p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-stm font-medium"></div>
-        <div class="flex items-center gap-3 text-[10px] text-stone-500 mb-2 pb-2 border-b border-stone-100">
-          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-stm inline-block"></span> <span data-i18n="cal_leg_closed">Holiday / Closed</span></span>
-          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded border-2 border-gold inline-block"></span> <span data-i18n="cal_leg_today">Today</span></span>
-        </div>
-        <ul id="closures-list" class="divide-y divide-stone-100 text-xs mt-auto"></ul>
+        <ul id="closures-list" class="divide-y divide-parchment text-xs mt-auto"></ul>
       </div>
 
-      <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
-        <h2 class="text-lg font-bold text-stm mb-4" data-i18n="hours_title">Library Hours</h2>
-        <ul id="hours-list" class="space-y-2.5 text-sm text-stone-700"></ul>
+      <div class="bg-white p-6 md:p-7 rounded-2xl border border-line shadow-card flex flex-col">
+        <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-parchment">
+          <h2 class="text-lg font-serif font-bold text-stm flex items-center gap-2">
+            <span class="w-2 h-5 rounded-full bg-stone-700 inline-block"></span>
+            <span data-i18n="hours_title">Library Hours</span>
+          </h2>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Schedule</span>
+        </div>
+        <div id="hours-list" class="space-y-3 text-sm text-stone-700 flex-1"></div>
       </div>
     </section>
   </main>
 
-  <footer class="bg-stone-900 text-stone-300 py-8 px-4 text-xs mt-12">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-4">
-      <div>
-        <div class="font-bold text-white text-sm mb-1">Seminari Theoloji Malaysia Library</div>
-        <div>Tel: <a id="footer-phone" href="tel:+6066322815" class="underline hover:text-white">+606 632 2815</a> · Email: <a id="footer-email" href="mailto:library@stm.edu.my" class="underline hover:text-white">library@stm.edu.my</a></div>
+  <footer class="bg-stone-900 text-stone-300 py-10 px-4 text-xs mt-16 border-t-4 border-stm">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
+      <div class="space-y-1">
+        <div class="font-serif font-bold text-white text-base">Seminari Theoloji Malaysia Library</div>
+        <div class="text-stone-400">Tel: <a id="footer-phone" href="tel:+6066322815" class="text-stone-200 underline hover:text-white">+606 632 2815</a> · Email: <a id="footer-email" href="mailto:library@stm.edu.my" class="text-stone-200 underline hover:text-white">library@stm.edu.my</a></div>
       </div>
-      <div class="flex flex-wrap gap-4 items-center">
-        <a id="footer-main" href="https://www.stm.edu.my/" target="_blank" rel="noopener" class="hover:text-white">STM Main Website ↗</a>
-        <a href="/admin/" class="hover:text-white opacity-70">Staff Admin</a>
-        <span>© 2026 STM Library</span>
+      <div class="flex flex-wrap gap-5 items-center text-stone-300">
+        <a id="footer-main" href="https://www.stm.edu.my/" target="_blank" rel="noopener" class="hover:text-white transition">STM Main Website ↗</a>
+        <a href="/admin/" class="hover:text-white text-stone-400 transition">Staff Admin</a>
+        <span class="text-stone-500">© 2026 STM Library</span>
       </div>
     </div>
   </footer>
 
-  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-stone-200 flex justify-around py-2 text-[11px] font-medium z-40">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-line flex justify-around py-2 text-[11px] font-medium z-40">
     <a href="index.html" class="text-stm font-bold flex flex-col items-center"><span>🏠</span><span data-i18n="nav_home">Home</span></a>
     <a href="pages/guide.html" class="text-stone-600 flex flex-col items-center"><span>🗺️</span><span data-i18n="nav_guide">Guide</span></a>
     <a href="pages/resources.html" class="text-stone-600 flex flex-col items-center"><span>🌐</span><span data-i18n="nav_res">Resources</span></a>
@@ -131,34 +190,34 @@
     <a href="pages/about.html" class="text-stone-600 flex flex-col items-center"><span>ℹ️</span><span data-i18n="nav_about">About</span></a>
   </nav>
 
-  <button id="chat-btn" class="fixed bottom-16 md:bottom-6 right-4 z-50 bg-stm hover:bg-stm-dark text-white px-4 py-2.5 rounded-full shadow-lg text-sm font-semibold flex items-center gap-2 transition">
+  <button id="chat-btn" class="fixed bottom-16 md:bottom-6 right-4 z-50 bg-stm hover:bg-stm-dark text-white px-4 py-2.5 rounded-full shadow-lg ring-1 ring-white/25 text-sm font-semibold flex items-center gap-2 transition hover:-translate-y-0.5">
     <span>💬</span> <span data-i18n="chat_btn">Ask Library</span>
   </button>
 
-  <div id="chat-box" class="hidden fixed bottom-28 md:bottom-20 right-4 z-50 w-80 sm:w-96 max-w-[calc(100vw-2rem)] h-[460px] bg-surface border border-stone-200 rounded-2xl shadow-2xl flex-col overflow-hidden">
+  <div id="chat-box" class="hidden fixed bottom-28 md:bottom-20 right-4 z-50 w-80 sm:w-96 max-w-[calc(100vw-2rem)] h-[460px] bg-surface border border-line rounded-2xl shadow-2xl flex-col overflow-hidden">
     <div class="bg-stm text-white px-4 py-3 flex justify-between items-center">
       <span class="font-bold text-sm" data-i18n="chat_title">STM Library Assistant</span>
       <button id="chat-close" class="text-xl leading-none hover:text-amber-200">&times;</button>
     </div>
     <div id="chat-msgs" class="flex-1 p-3 overflow-y-auto space-y-2 text-sm">
-      <div class="bg-white border border-stone-200 p-2.5 rounded-xl text-stone-700" data-i18n="chat_welcome">
+      <div class="bg-white border border-line p-3 rounded-xl text-stone-700 leading-relaxed" data-i18n="chat_welcome">
         Hello! Ask me about STM Library hours, membership, OPAC search, or electronic resources (English, Chinese, or Bahasa Malaysia).
       </div>
     </div>
-    <div class="bg-stone-100 text-[11px] text-stone-500 px-3 py-1.5 text-center" data-i18n="chat_privacy">
+    <div class="bg-parchment text-[11px] text-stone-500 px-3 py-1.5 text-center border-t border-line/70" data-i18n="chat_privacy">
       Powered by Cloudflare AI. Chats are not saved. Do not enter personal data.
     </div>
-    <form id="chat-form" class="flex p-2 bg-white border-t border-stone-200 gap-2">
+    <form id="chat-form" class="flex p-2 bg-white border-t border-line gap-2">
       <input id="chat-input" type="text" placeholder="Type a question..." class="flex-1 border border-stone-300 rounded-lg px-3 py-1.5 text-sm outline-none focus:border-stm" required />
-      <button id="chat-send" type="submit" class="bg-stm hover:bg-stm-dark text-white px-3 py-1.5 rounded-lg text-sm font-semibold">Send</button>
+      <button id="chat-send" type="submit" class="bg-stm hover:bg-stm-dark text-white px-3.5 py-1.5 rounded-lg text-sm font-semibold transition">Send</button>
     </form>
   </div>
 
   <script>
     const i18n = {
-      en: { brand:"STM Library", nav_home:"Home", nav_guide:"Guide", nav_res:"Resources", nav_policy:"Policy", nav_about:"About", btn_opac:"Search Library Catalogue (OPAC)", btn_member:"Online Membership Application", sec_services_kicker:"LIBRARY SERVICES", sec_services:"Quick Access & Portals", sec_services_sub:"Direct access to online membership, electronic databases, archives, digital repository, floor plan & borrowing policies.", sec_notices:"Important Notices", sec_closures:"Upcoming Library Closures", hours_title:"Library Hours", cal_leg_closed:"Holiday / Closed", cal_leg_today:"Today", cal_none_month:"No scheduled holidays this month.", lbl_sem:"Semester:", lbl_vac:"Vacation:", lbl_night:"Night Opening:", chat_btn:"Ask Library", chat_title:"STM Library Assistant", chat_welcome:"Hello! Ask me about STM Library hours, membership, OPAC search, or electronic resources (English, Chinese, or Bahasa Malaysia).", chat_privacy:"Powered by Cloudflare AI. Chats are not saved. Do not enter personal data.", open_now:"Open Now", closed_now:"Closed Now", closed_lunch:"Closed for Lunch (1:00–2:00 PM)", closed_weekend:"Closed Today · Weekends & Public Holidays" },
-      zh: { brand:"STM 圖書館", nav_home:"首頁", nav_guide:"導覽", nav_res:"資源", nav_policy:"規章", nav_about:"關於", btn_opac:"館藏目錄檢索 (OPAC)", btn_member:"線上入會申請", sec_services_kicker:"圖書館服務", sec_services:"快捷入口與服務", sec_services_sub:"快速前往線上入會、電子資源、歷史檔案、數位典藏庫、樓層平面圖與借閱規則。", sec_notices:"重要公告", sec_closures:"近期閉館日曆", hours_title:"開放時間", cal_leg_closed:"假期／閉館", cal_leg_today:"今天", cal_none_month:"本月無排定假期。", lbl_sem:"學期期間：", lbl_vac:"假期期間：", lbl_night:"夜間開放：", chat_btn:"圖書館小助手", chat_title:"STM 圖書館小助手", chat_welcome:"您好！歡迎詢問 STM 圖書館開放時間、入會申請、OPAC 查書或電子資源（支援中／英／馬來文）。", chat_privacy:"由 Cloudflare AI 驅動，本站不保存對話紀錄，請勿輸入個人資料。", open_now:"目前開放中", closed_now:"目前閉館中", closed_lunch:"午休閉館中 (1:00–2:00 PM)", closed_weekend:"今日閉館 · 週末／公共假期" },
-      ms: { brand:"Perpustakaan STM", nav_home:"Utama", nav_guide:"Panduan", nav_res:"Sumber", nav_policy:"Polisi", nav_about:"Mengenai", btn_opac:"Cari Katalog Perpustakaan (OPAC)", btn_member:"Permohonan Keahlian Dalam Talian", sec_services_kicker:"PERKHIDMATAN PERPUSTAKAAN", sec_services:"Akses Pantas & Portal", sec_services_sub:"Akses terus ke keahlian, sumber elektronik, arkib, repositori digital, pelan lantai & polisi.", sec_notices:"Notis Penting", sec_closures:"Kalendar Penutupan", hours_title:"Waktu Perpustakaan", cal_leg_closed:"Cuti / Tutup", cal_leg_today:"Hari Ini", cal_none_month:"Tiada cuti dijadualkan bulan ini.", lbl_sem:"Tempoh Semester:", lbl_vac:"Tempoh Cuti:", lbl_night:"Waktu Malam:", chat_btn:"Tanya Perpustakaan", chat_title:"Pembantu Perpustakaan STM", chat_welcome:"Helo! Tanya saya tentang waktu operasi, keahlian, OPAC atau sumber elektronik (English, Chinese, or Bahasa Malaysia).", chat_privacy:"Dikuasakan oleh Cloudflare AI. Perbualan tidak disimpan. Jangan masukkan data peribadi.", open_now:"Dibuka Sekarang", closed_now:"Ditutup Sekarang", closed_lunch:"Ditutup Waktu Rehat (1:00–2:00 ptg)", closed_weekend:"Ditutup Hari Ini · Hujung Minggu / Cuti Umum" }
+      en: { brand:"STM Library", nav_home:"Home", nav_guide:"Guide", nav_res:"Resources", nav_policy:"Policy", nav_about:"About", btn_opac:"Search Library Catalogue (OPAC)", btn_member:"Online Membership Application", sec_services_kicker:"LIBRARY SERVICES", sec_services:"Quick Access & Portals", sec_services_sub:"Direct access to online membership, electronic databases, archives, digital repository, floor plan & borrowing policies.", sec_notices:"Important Notices", sec_closures:"Upcoming Library Closures", hours_title:"Library Hours", cal_leg_closed:"Holiday / Closed", cal_leg_today:"Today", cal_none_month:"No scheduled holidays this month.", lbl_sem:"Semester", lbl_vac:"Vacation", lbl_night:"Night Opening", chat_btn:"Ask Library", chat_title:"STM Library Assistant", chat_welcome:"Hello! Ask me about STM Library hours, membership, OPAC search, or electronic resources (English, Chinese, or Bahasa Malaysia).", chat_privacy:"Powered by Cloudflare AI. Chats are not saved. Do not enter personal data.", open_now:"Open Now", closed_now:"Closed Now", closed_lunch:"Closed for Lunch (1:00–2:00 PM)", closed_weekend:"Closed Today · Weekends & Public Holidays" },
+      zh: { brand:"STM 圖書館", nav_home:"首頁", nav_guide:"導覽", nav_res:"資源", nav_policy:"規章", nav_about:"關於", btn_opac:"館藏目錄檢索 (OPAC)", btn_member:"線上入會申請", sec_services_kicker:"圖書館服務", sec_services:"快捷入口與服務", sec_services_sub:"快速前往線上入會、電子資源、歷史檔案、數位典藏庫、樓層平面圖與借閱規則。", sec_notices:"重要公告", sec_closures:"近期閉館日曆", hours_title:"開放時間", cal_leg_closed:"假期／閉館", cal_leg_today:"今天", cal_none_month:"本月無排定假期。", lbl_sem:"學期期間", lbl_vac:"假期期間", lbl_night:"夜間開放", chat_btn:"圖書館小助手", chat_title:"STM 圖書館小助手", chat_welcome:"您好！歡迎詢問 STM 圖書館開放時間、入會申請、OPAC 查書或電子資源（支援中／英／馬來文）。", chat_privacy:"由 Cloudflare AI 驅動，本站不保存對話紀錄，請勿輸入個人資料。", open_now:"目前開放中", closed_now:"目前閉館中", closed_lunch:"午休閉館中 (1:00–2:00 PM)", closed_weekend:"今日閉館 · 週末／公共假期" },
+      ms: { brand:"Perpustakaan STM", nav_home:"Utama", nav_guide:"Panduan", nav_res:"Sumber", nav_policy:"Polisi", nav_about:"Mengenai", btn_opac:"Cari Katalog Perpustakaan (OPAC)", btn_member:"Permohonan Keahlian Dalam Talian", sec_services_kicker:"PERKHIDMATAN PERPUSTAKAAN", sec_services:"Akses Pantas & Portal", sec_services_sub:"Akses terus ke keahlian, sumber elektronik, arkib, repositori digital, pelan lantai & polisi.", sec_notices:"Notis Penting", sec_closures:"Kalendar Penutupan", hours_title:"Waktu Perpustakaan", cal_leg_closed:"Cuti / Tutup", cal_leg_today:"Hari Ini", cal_none_month:"Tiada cuti dijadualkan bulan ini.", lbl_sem:"Tempoh Semester", lbl_vac:"Tempoh Cuti", lbl_night:"Waktu Malam", chat_btn:"Tanya Perpustakaan", chat_title:"Pembantu Perpustakaan STM", chat_welcome:"Helo! Tanya saya tentang waktu operasi, keahlian, OPAC atau sumber elektronik (English, Chinese, or Bahasa Malaysia).", chat_privacy:"Dikuasakan oleh Cloudflare AI. Perbualan tidak disimpan. Jangan masukkan data peribadi.", open_now:"Dibuka Sekarang", closed_now:"Ditutup Sekarang", closed_lunch:"Ditutup Waktu Rehat (1:00–2:00 ptg)", closed_weekend:"Ditutup Hari Ini · Hujung Minggu / Cuti Umum" }
     };
 
     let settingsData = { logo_image: "", operating_mode: "semester", banner_active: false, banner_paragraphs: [], hero_title_en: "Seminari Theoloji Malaysia Library", hero_sub_paragraphs: [], hours_semester_en: "Mon–Fri, 8:30 AM – 5:30 PM", hours_vacation_en: "Mon–Fri, 8:30 AM – 5:30 PM (Closed 1:00–2:00 PM)", hours_night_en: "Mon, Wed, Thu, 8:00 PM – 11:00 PM", hours_note_paragraphs: [], phone: "+606 632 2815", email: "library@stm.edu.my", opac_url: "https://libopac.stm.edu.my/", membership_url: "https://libmembership.stm.edu.my/", main_site_url: "https://www.stm.edu.my/" };
@@ -170,7 +229,7 @@
     function setLang(l) {
       lang = l; localStorage.setItem('stm_lib_lang', l);
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[l][k]) el.innerHTML = i18n[l][k]; });
-      ['en','zh','ms'].forEach(code => document.getElementById('btn-' + code).className = code === l ? 'px-2.5 py-1 rounded-full bg-stm text-white transition' : 'px-2.5 py-1 rounded-full text-stone-600 hover:text-stm transition');
+      ['en','zh','ms'].forEach(code => document.getElementById('btn-' + code).className = code === l ? 'px-2.5 py-1 rounded-full bg-stm text-white shadow-2xs transition' : 'px-2.5 py-1 rounded-full text-stone-600 hover:text-stm transition');
       renderDynamic(); updateStatus();
     }
 
@@ -197,10 +256,10 @@
         let cls = 'h-7 w-7 mx-auto rounded-full flex items-center justify-center transition ';
         if (closure) {
           const reason = stmPlainParagraphs(closure.reason_paragraphs, lang, stmPickLang(closure, 'reason', lang)).replace(/'/g, "\'");
-          cls += 'bg-stm text-white font-bold cursor-pointer hover:bg-stm-dark ' + (isToday ? 'ring-2 ring-gold ring-offset-1 ' : '');
+          cls += 'bg-stm text-white font-bold cursor-pointer hover:bg-stm-dark shadow-2xs ' + (isToday ? 'ring-2 ring-gold ring-offset-1 ' : '');
           cells.push(`<button type="button" title="${reason}" onclick="showDayClosure('${dateStr}','${reason}')" class="${cls}">${d}</button>`);
         } else {
-          cls += ((dow === 0 || dow === 6) ? 'text-stone-400 ' : 'text-stone-700 ') + (isToday ? 'ring-2 ring-gold font-bold text-stone-900 ' : '');
+          cls += ((dow === 0 || dow === 6) ? 'text-stone-400 ' : 'text-stone-700 ') + (isToday ? 'ring-2 ring-gold font-bold text-stone-900 bg-white ' : '');
           cells.push(`<div class="${cls}">${d}</div>`);
         }
       }
@@ -208,8 +267,8 @@
       const monthStartStr = `${monthPrefix}-01`, monthEndStr = `${monthPrefix}-${String(daysInMonth).padStart(2, '0')}`;
       const monthClosures = closuresData.filter(c => c.start <= monthEndStr && c.end >= monthStartStr);
       document.getElementById('closures-list').innerHTML = monthClosures.length
-        ? monthClosures.map(c => `<li class="py-1.5 flex justify-between gap-2"><span class="font-mono text-stm font-semibold whitespace-nowrap">${c.start === c.end ? c.start.slice(5) : c.start.slice(5) + '–' + c.end.slice(5)}</span><span class="text-stone-700 text-right">${stmPlainParagraphs(c.reason_paragraphs, lang, stmPickLang(c, 'reason', lang))}</span></li>`).join('')
-        : `<li class="py-1.5 text-stone-400">${i18n[lang].cal_none_month}</li>`;
+        ? monthClosures.map(c => `<li class="py-2 flex items-start justify-between gap-2.5"><span class="font-mono text-[11px] bg-stm-soft text-stm border border-stm/15 px-1.5 py-0.5 rounded font-semibold whitespace-nowrap">${c.start === c.end ? c.start.slice(5) : c.start.slice(5) + '–' + c.end.slice(5)}</span><span class="text-stone-700 text-right leading-snug">${stmPlainParagraphs(c.reason_paragraphs, lang, stmPickLang(c, 'reason', lang))}</span></li>`).join('')
+        : `<li class="py-2 text-stone-400">${i18n[lang].cal_none_month}</li>`;
     }
 
     function updateStatus() {
@@ -248,20 +307,35 @@
       document.getElementById('footer-main').href = settingsData.main_site_url;
 
       document.getElementById('portals-grid').innerHTML = portalsData.filter(p => p.active !== false).map(p => `
-        <a href="${p.url}" ${p.external ? 'target="_blank" rel="noopener"' : ''} class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition group">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-2xl">${p.icon || '🔗'}</span>
-            ${p.badge ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-gold border border-amber-200">${p.badge}</span>` : ''}
+        <a href="${p.url}" ${p.external ? 'target="_blank" rel="noopener"' : ''} class="bg-white p-6 rounded-2xl border border-line shadow-card hover:shadow-card-hover hover:border-stm/40 hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="w-11 h-11 rounded-xl bg-stm-soft border border-stm/15 text-xl flex items-center justify-center group-hover:bg-stm group-hover:text-white transition-colors">${p.icon || '🔗'}</span>
+              ${p.badge ? `<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold-soft text-gold border border-gold/25">${p.badge}</span>` : ''}
+            </div>
+            <h3 class="font-bold text-stone-900 group-hover:text-stm text-[15px] mb-1.5 transition-colors">${stmPickLang(p, 'title', lang)}</h3>
+            <div class="space-y-1">${stmRenderParagraphs(p.desc_paragraphs, lang, stmPickLang(p, 'desc', lang))}</div>
           </div>
-          <h3 class="font-bold text-stone-900 group-hover:text-stm mb-1.5">${stmPickLang(p, 'title', lang)}${p.external ? ' ↗' : ''}</h3>
-          <div class="space-y-1">${stmRenderParagraphs(p.desc_paragraphs, lang, stmPickLang(p, 'desc', lang))}</div>
+          <div class="mt-4 pt-3 border-t border-parchment flex items-center justify-between text-xs font-semibold text-stm/80 group-hover:text-stm">
+            <span>${p.external ? 'Open Portal' : 'Explore'}</span>
+            <span class="transition-transform group-hover:translate-x-0.5">${p.external ? '↗' : '→'}</span>
+          </div>
         </a>`).join('');
 
       document.getElementById('hours-list').innerHTML = `
-        <li><strong>${i18n[lang].lbl_sem}</strong> ${stmPickLang(settingsData, 'hours_semester', lang)}</li>
-        <li><strong>${i18n[lang].lbl_vac}</strong> ${stmPickLang(settingsData, 'hours_vacation', lang)}</li>
-        <li><strong>${i18n[lang].lbl_night}</strong> ${stmPickLang(settingsData, 'hours_night', lang)}</li>
-        <li class="pt-2 border-t border-stone-100 space-y-1">${stmRenderParagraphs(settingsData.hours_note_paragraphs, lang, stmPickLang(settingsData, 'hours_note', lang))}</li>
+        <div class="p-3 rounded-xl bg-parchment/60 border border-line/70">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-stm mb-0.5">${i18n[lang].lbl_sem}</div>
+          <div class="font-medium text-stone-800">${stmPickLang(settingsData, 'hours_semester', lang)}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-parchment/60 border border-line/70">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-gold mb-0.5">${i18n[lang].lbl_vac}</div>
+          <div class="font-medium text-stone-800">${stmPickLang(settingsData, 'hours_vacation', lang)}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-parchment/60 border border-line/70">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-0.5">${i18n[lang].lbl_night}</div>
+          <div class="font-medium text-stone-800">${stmPickLang(settingsData, 'hours_night', lang)}</div>
+        </div>
+        <div class="pt-2 border-t border-parchment space-y-1">${stmRenderParagraphs(settingsData.hours_note_paragraphs, lang, stmPickLang(settingsData, 'hours_note', lang))}</div>
       `;
 
       const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kuala_Lumpur' }));
@@ -273,8 +347,8 @@
         return true;
       });
       document.getElementById('notices-list').innerHTML = activeNotices.length
-        ? activeNotices.map(n => `<div class="p-3.5 rounded-lg bg-amber-50/70 border border-amber-200/80"><div class="font-bold text-stm mb-1.5">${stmPickLang(n, 'title', lang)}</div><div class="space-y-1.5">${stmRenderParagraphs(n.body_paragraphs, lang, stmPickLang(n, 'body', lang))}</div></div>`).join('')
-        : '<div class="text-xs text-stone-500">No active notices.</div>';
+        ? activeNotices.map(n => `<div class="p-4 rounded-xl bg-gold-soft/80 border border-gold/25"><div class="font-bold text-stm mb-1.5">${stmPickLang(n, 'title', lang)}</div><div class="space-y-1.5">${stmRenderParagraphs(n.body_paragraphs, lang, stmPickLang(n, 'body', lang))}</div></div>`).join('')
+        : '<div class="p-4 rounded-xl bg-parchment/60 text-xs text-stone-500">No active notices.</div>';
 
       renderCalendar();
     }
@@ -301,7 +375,7 @@
       e.preventDefault(); const q = chatInput.value.trim(); if (!q) return;
       chatInput.value = ''; chatSend.disabled = true;
       const u = document.createElement('div'); u.className = 'bg-stm text-white p-2.5 rounded-xl ml-auto max-w-[85%] whitespace-pre-wrap'; u.textContent = q; chatMsgs.appendChild(u);
-      const b = document.createElement('div'); b.className = 'bg-white border border-stone-200 p-2.5 rounded-xl max-w-[85%] text-stone-500 whitespace-pre-wrap'; b.textContent = '...'; chatMsgs.appendChild(b);
+      const b = document.createElement('div'); b.className = 'bg-white border border-line p-2.5 rounded-xl max-w-[85%] text-stone-500 whitespace-pre-wrap'; b.textContent = '...'; chatMsgs.appendChild(b);
       chatMsgs.scrollTop = chatMsgs.scrollHeight;
       try {
         const res = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: q }) });
