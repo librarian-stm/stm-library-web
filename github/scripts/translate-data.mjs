@@ -34,8 +34,6 @@ async function translateText(text, target) {
   return data.translation;
 }
 
-// Recursively fill any `*_zh` or `*_ms` string field that is empty/missing using `*_en`
-// Also handles arrays of strings (`rules_zh`, `rules_ms` paired with `rules_en`)
 async function fillTranslations(node) {
   if (!node || typeof node !== "object") return;
 
@@ -46,7 +44,6 @@ async function fillTranslations(node) {
     return;
   }
 
-  // Pair array fields like rules_en -> rules_zh / rules_ms
   for (const key of Object.keys(node)) {
     if (key.endsWith("_en") && Array.isArray(node[key])) {
       const base = key.slice(0, -3);
@@ -68,7 +65,6 @@ async function fillTranslations(node) {
     }
   }
 
-  // Pair string fields like title_en / body_en / reason_en / overview_en / text_en / banner_en
   for (const key of Object.keys(node)) {
     if (key.endsWith("_en") && typeof node[key] === "string" && node[key].trim()) {
       const base = key.slice(0, -3);
@@ -82,7 +78,6 @@ async function fillTranslations(node) {
     }
   }
 
-  // Recurse into child objects/arrays
   for (const key of Object.keys(node)) {
     if (node[key] && typeof node[key] === "object") {
       await fillTranslations(node[key]);
