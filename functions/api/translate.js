@@ -15,7 +15,7 @@ export async function onRequestPost(context) {
   try {
     const body = await request.json();
     const text = (body.text || "").trim();
-    const targetLang = (body.target || "zh").toLowerCase(); // 'zh' or 'ms'
+    const targetLang = (body.target || "zh").toLowerCase();
 
     if (!text) {
       return new Response(JSON.stringify({ error: "Missing text." }), {
