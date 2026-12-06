@@ -52,7 +52,7 @@ Current Malaysia time (MYT): ${nowMY}.
 - Collections & Resources: Reference (R), Reserve Books (Red Spot), Open Stacks, Periodicals, Theses, Multimedia, Archives, and subscribed e-resources (including HyRead Chinese e-books and OpenAthens remote access).
 - Finding Books: Collections use the Dewey Decimal Classification (DDC). Search the Call Number in OPAC first, then locate the shelf using the Floor Plan.`;
 
-    const aiResponse = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+    const aiResponse = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userMessage }
