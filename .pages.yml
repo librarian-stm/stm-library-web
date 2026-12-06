@@ -1,6 +1,6 @@
 settings:
   hide: true
-
+  
 media:
   input: assets/images
   output: /assets/images
@@ -11,6 +11,9 @@ content:
     type: file
     path: data/settings.json
     fields:
+      - name: logo_image
+        label: Library Logo Image (Leave Blank to Use Default STM Badge)
+        type: image
       - name: operating_mode
         label: Current Operating Mode (Controls Live Status Badge)
         type: select
