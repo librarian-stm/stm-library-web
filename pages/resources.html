@@ -6,6 +6,7 @@
   <title>Electronic Resources — STM Library</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { theme: { extend: { colors: { stm: '#8B1E24', 'stm-dark': '#6E161B', gold: '#B8860B', surface: '#FAF9F6' } } } };</script>
+  <script src="/assets/js/blocks.js"></script>
 </head>
 <body class="bg-surface text-stone-800 pb-20 md:pb-0">
   <header class="bg-white/95 backdrop-blur border-b border-stone-200 sticky top-0 z-40">
@@ -61,6 +62,7 @@
       zh: { brand:"STM 圖書館", nav_home:"首頁", nav_guide:"導覽", nav_res:"資源", nav_policy:"規章", nav_about:"關於", title:"電子與線上學術資源", subtitle:"館藏訂閱資料庫、歷史檔案與數位典藏庫、中英馬免費資源、報刊雜誌與外部目錄。" },
       ms: { brand:"Perpustakaan STM", nav_home:"Utama", nav_guide:"Panduan", nav_res:"Sumber", nav_policy:"Polisi", nav_about:"Mengenai", title:"Sumber Elektronik & Dalam Talian", subtitle:"Pangkalan data langganan, arkib, repositori digital, sumber percuma dan katalog perpustakaan luar." }
     };
+    let lang = localStorage.getItem('stm_lib_lang') || 'en';
     let items = [], currentCat = 'all';
     function setCat(c) {
       currentCat = c;
@@ -70,23 +72,27 @@
     }
     function renderList() {
       const q = document.getElementById('res-search').value.toLowerCase();
-      const filtered = items.filter(i => (currentCat === 'all' || i.cat === currentCat) && (i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q) || (i.tag||'').toLowerCase().includes(q)));
+      const filtered = items.filter(i => {
+        const plain = stmPlainParagraphs(i.desc_paragraphs, lang, i.desc || '');
+        return (currentCat === 'all' || i.cat === currentCat) && (i.name.toLowerCase().includes(q) || plain.toLowerCase().includes(q) || (i.tag||'').toLowerCase().includes(q));
+      });
       document.getElementById('res-grid').innerHTML = filtered.map(i => `
         <a href="${i.url}" ${i.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="bg-white p-5 rounded-xl border border-stone-200 hover:border-stm shadow-sm flex flex-col justify-between transition">
           <div>
             <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-gold border border-amber-200 mb-2">${i.tag}</span>
             <h3 class="font-bold text-stone-900 mb-1">${i.name}</h3>
-            <p class="text-xs text-stone-600">${i.desc}</p>
+            <div class="space-y-1">${stmRenderParagraphs(i.desc_paragraphs, lang, i.desc)}</div>
           </div>
           <div class="text-xs font-semibold text-stm mt-4">Open Resource ↗</div>
         </a>`).join('') || '<p class="text-sm text-stone-500">No matching resources found.</p>';
     }
     function setLang(l) {
-      localStorage.setItem('stm_lib_lang', l);
+      lang = l; localStorage.setItem('stm_lib_lang', l);
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[l][k]) el.textContent = i18n[l][k]; });
       ['en','zh','ms'].forEach(c => document.getElementById('btn-'+c).className = c===l ? 'px-2.5 py-1 rounded-full bg-stm text-white' : 'px-2.5 py-1 rounded-full text-stone-600 hover:text-stm');
+      renderList();
     }
-    setLang(localStorage.getItem('stm_lib_lang') || 'en');
+    setLang(lang);
     fetch('/data/resources.json').then(r => r.ok ? r.json() : null).then(d => { if (d && d.items) items = d.items; renderList(); }).catch(renderList);
   </script>
 </body>

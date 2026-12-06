@@ -4,77 +4,187 @@
       "cat": "sub",
       "tag": "Subscription",
       "name": "ATLA Religion Database / EBSCO",
-      "desc": "Full-text theological journals and research articles (OpenAthens login required).",
+      "desc_paragraphs": [
+        {
+          "text_en": "Full-text theological journals and research articles (OpenAthens login required).",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ],
       "url": "https://search.ebscohost.com/"
     },
     {
       "cat": "sub",
       "tag": "Subscription · Chinese",
       "name": "HyRead Chinese eBooks",
-      "desc": "Chinese theological and general e-books accessible via OpenAthens.",
+      "desc_paragraphs": [
+        {
+          "text_en": "Chinese theological and general e-books accessible via OpenAthens.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ],
       "url": "https://www.hyread.com.tw/"
     },
     {
       "cat": "arch",
       "tag": "Archives",
       "name": "STM Historical Archives & OMF Malaysia",
-      "desc": "Historical records of Christianity in Malaysia, OMF Malaysia archives, and Methodist periodicals. Update URL in Pages CMS once ArchivesSpace is live.",
+      "desc_paragraphs": [
+        {
+          "text_en": "Historical records of Christianity in Malaysia, OMF Malaysia archives, and Methodist periodicals.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ],
       "url": "../pages/guide.html#archives"
     },
     {
       "cat": "arch",
       "tag": "Repository",
       "name": "STM Digital Repository",
-      "desc": "Institutional digital repository for STM theses, conference records, and digitized periodicals. Update URL in Pages CMS once DSpace is live.",
+      "desc_paragraphs": [
+        {
+          "text_en": "Institutional digital repository for STM theses, conference records, and digitized periodicals.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ],
       "url": "../pages/guide.html#archives"
     },
     {
       "cat": "free",
       "tag": "Free · EN",
       "name": "CCEL (Christian Classics Ethereal Library)",
-      "desc": "Free classic Christian books, church fathers, and study materials.",
+      "desc_paragraphs": [
+        {
+          "text_en": "Free classic Christian books, church fathers, and study materials.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ],
       "url": "https://www.ccel.org/"
     },
     {
       "cat": "free",
       "tag": "Free · Chinese",
       "name": "Faith, Hope, Love Bible Tools (FHL)",
-      "desc": "Chinese theological journals, Bible study tools, and open-access Chinese scholarship.",
+      "desc_paragraphs": [
+        {
+          "text_en": "Chinese theological journals, Bible study tools, and open-access Chinese scholarship.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ],
       "url": "https://www.fhl.net/"
     },
     {
       "cat": "free",
       "tag": "Free · BM",
       "name": "PRPM & BM Open Resources",
-      "desc": "Online Bahasa Malaysia dictionary (DBP PRPM) and free Malay theological resources.",
+      "desc_paragraphs": [
+        {
+          "text_en": "Online Bahasa Malaysia dictionary (DBP PRPM) and free Malay theological resources.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ],
       "url": "https://prpm.dbp.gov.my/"
     },
     {
       "cat": "news",
       "tag": "News",
       "name": "Malaysian & International Newspapers",
-      "desc": "The Star, Sin Chew Daily, Berita Harian, and Christian news magazines.",
+      "desc_paragraphs": [
+        {
+          "text_en": "The Star, Sin Chew Daily, Berita Harian, and Christian news magazines.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ],
       "url": "https://www.thestar.com.my/"
     },
     {
       "cat": "cat",
       "tag": "Malaysia",
       "name": "Malaysia Libraries (PNM / UM / UKM)",
-      "desc": "Search national and Malaysian university library catalogues.",
+      "desc_paragraphs": [
+        {
+          "text_en": "Search national and Malaysian university library catalogues.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ],
       "url": "https://www.pnm.gov.my/"
     },
     {
       "cat": "cat",
       "tag": "Singapore",
       "name": "Singapore Libraries (TTC / SBC / NLB)",
-      "desc": "Trinity Theological College, Singapore Bible College, and NLB catalogues.",
+      "desc_paragraphs": [
+        {
+          "text_en": "Trinity Theological College, Singapore Bible College, and NLB catalogues.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ],
       "url": "https://www.nlb.gov.sg/"
     },
     {
       "cat": "cat",
       "tag": "International",
       "name": "WorldCat Global Catalogue",
-      "desc": "Search library collections worldwide across thousands of institutions.",
+      "desc_paragraphs": [
+        {
+          "text_en": "Search library collections worldwide across thousands of institutions.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ],
       "url": "https://search.worldcat.org/"
     }
   ]

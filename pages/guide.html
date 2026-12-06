@@ -6,6 +6,7 @@
   <title>Guide &amp; Collections — STM Library</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { theme: { extend: { colors: { stm: '#8B1E24', 'stm-dark': '#6E161B', gold: '#B8860B', surface: '#FAF9F6' } } } };</script>
+  <script src="/assets/js/blocks.js"></script>
 </head>
 <body class="bg-surface text-stone-800 pb-20 md:pb-0">
   <header class="bg-white/95 backdrop-blur border-b border-stone-200 sticky top-0 z-40">
@@ -91,17 +92,18 @@
       zh: { brand:"STM 圖書館", nav_home:"首頁", nav_guide:"導覽", nav_res:"資源", nav_policy:"規章", nav_about:"關於", title:"館舍導覽、平面圖與館藏介紹", subtitle:"瀏覽上下層配置、各類館藏、歷史檔案、設施服務與 DDC 索書號查詢方式。", fp_title:"圖書館樓層平面圖", fp_upper:"上層平面圖", fp_lower:"下層平面圖", col_title:"館藏分類與設施", ddc_title:"認識索書號（杜威十進位分類法 DDC）" },
       ms: { brand:"Perpustakaan STM", nav_home:"Utama", nav_guide:"Panduan", nav_res:"Sumber", nav_policy:"Polisi", nav_about:"Mengenai", title:"Orientasi, Pelan Lantai & Koleksi", subtitle:"Terokai aras perpustakaan, kategori koleksi, arkib, kemudahan dan nombor panggilan DDC.", fp_title:"Pelan Lantai Perpustakaan", fp_upper:"Aras Atas", fp_lower:"Aras Bawah", col_title:"Koleksi & Kemudahan", ddc_title:"Memahami Nombor Panggilan (DDC)" }
     };
-    let guideData = { upper_image: "", upper_desc: "", lower_image: "", lower_desc: "", collections: [] };
+    let lang = localStorage.getItem('stm_lib_lang') || 'en';
+    let guideData = { upper_image: "", upper_desc_paragraphs: [], lower_image: "", lower_desc_paragraphs: [], collections: [] };
     let currentTab = window.location.hash === '#archives' ? 'archives' : 'books';
 
     function renderGuide() {
-      const renderFloor = (img, title, desc) => `${img ? `<img src="${img}" alt="${title}" class="mx-auto rounded-lg mb-4 max-h-96 object-contain shadow-sm" />` : ''}<p class="font-bold text-stm mb-1">${title}</p><p>${desc}</p>`;
-      document.getElementById('fp-upper').innerHTML = renderFloor(guideData.upper_image, 'Upper Level Layout', guideData.upper_desc);
-      document.getElementById('fp-lower').innerHTML = renderFloor(guideData.lower_image, 'Lower Level Layout', guideData.lower_desc);
+      const renderFloor = (img, title, paras, fallback) => `${img ? `<img src="${img}" alt="${title}" class="mx-auto rounded-lg mb-4 max-h-96 object-contain shadow-sm" />` : ''}<p class="font-bold text-stm mb-2">${title}</p><div class="space-y-1.5">${stmRenderParagraphs(paras, lang, fallback)}</div>`;
+      document.getElementById('fp-upper').innerHTML = renderFloor(guideData.upper_image, 'Upper Level Layout', guideData.upper_desc_paragraphs, guideData.upper_desc);
+      document.getElementById('fp-lower').innerHTML = renderFloor(guideData.lower_image, 'Lower Level Layout', guideData.lower_desc_paragraphs, guideData.lower_desc);
       document.querySelectorAll('.tab-btn').forEach(b => b.className = 'tab-btn px-3 py-2 rounded-lg bg-stone-100 text-stone-700');
       document.getElementById('t-' + currentTab).className = 'tab-btn px-3 py-2 rounded-lg bg-stm text-white';
       const items = (guideData.collections || []).filter(c => c.tab === currentTab);
-      document.getElementById('col-grid').innerHTML = items.map(i => `<div class="p-4 rounded-lg bg-surface border border-stone-200"><strong>${i.title}</strong><p class="text-stone-600 mt-1">${i.desc}</p></div>`).join('') || '<p class="text-stone-500">No items listed.</p>';
+      document.getElementById('col-grid').innerHTML = items.map(i => `<div class="p-4 rounded-lg bg-surface border border-stone-200"><strong>${i.title}</strong><div class="mt-1.5 space-y-1">${stmRenderParagraphs(i.desc_paragraphs, lang, i.desc)}</div></div>`).join('') || '<p class="text-stone-500">No items listed.</p>';
     }
     function showFloor(f) {
       document.getElementById('fp-upper').classList.toggle('hidden', f !== 'upper'); document.getElementById('fp-lower').classList.toggle('hidden', f !== 'lower');
@@ -110,11 +112,12 @@
     }
     function showTab(t) { currentTab = t; renderGuide(); }
     function setLang(l) {
-      localStorage.setItem('stm_lib_lang', l);
+      lang = l; localStorage.setItem('stm_lib_lang', l);
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[l][k]) el.textContent = i18n[l][k]; });
       ['en','zh','ms'].forEach(c => document.getElementById('btn-'+c).className = c===l ? 'px-2.5 py-1 rounded-full bg-stm text-white' : 'px-2.5 py-1 rounded-full text-stone-600 hover:text-stm');
+      renderGuide();
     }
-    setLang(localStorage.getItem('stm_lib_lang') || 'en');
+    setLang(lang);
     fetch('/data/guide.json').then(r => r.ok ? r.json() : null).then(d => { if (d) guideData = d; renderGuide(); }).catch(renderGuide);
   </script>
 </body>

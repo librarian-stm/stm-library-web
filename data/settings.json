@@ -1,27 +1,51 @@
 {
   "operating_mode": "vacation",
   "banner_active": false,
-  "banner_en": "Library Stock-Check in progress. Some borrowing services may be limited.",
-  "banner_zh": "圖書館盤點進行中，部分借閱服務可能暫停。",
-  "banner_ms": "Semakan stok perpustakaan sedang dijalankan.",
+  "banner_paragraphs": [
+    {
+      "text_en": "Library Stock-Check in progress. Some borrowing services may be limited.",
+      "text_zh": "",
+      "text_ms": "",
+      "style": "bold",
+      "size": "sm",
+      "color": "default",
+      "align": "center"
+    }
+  ],
   "hero_title_en": "Seminari Theoloji Malaysia Library",
   "hero_title_zh": "馬來西亞神學院圖書館",
   "hero_title_ms": "Perpustakaan Seminari Theoloji Malaysia",
-  "hero_sub_en": "Equipping theological scholarship, ministry formation, and lifelong learning with curated print collections and digital resources.",
-  "hero_sub_zh": "透過精選實體館藏與數位學術資源，裝備神學研究、牧養培育與終身學習。",
-  "hero_sub_ms": "Memperlengkapkan kesarjanaan teologi, pembentukan pelayanan dan pembelajaran sepanjang hayat melalui koleksi cetak dan digital.",
+  "hero_sub_paragraphs": [
+    {
+      "text_en": "Equipping theological scholarship, ministry formation, and lifelong learning with curated print collections and digital resources.",
+      "text_zh": "",
+      "text_ms": "",
+      "style": "normal",
+      "size": "lg",
+      "color": "default",
+      "align": "center"
+    }
+  ],
   "hours_semester_en": "Mon–Fri, 8:30 AM – 5:30 PM",
-  "hours_semester_zh": "週一至週五 8:30 AM – 5:30 PM",
-  "hours_semester_ms": "Isn–Jum, 8:30 pg – 5:30 ptg",
+  "hours_semester_zh": "",
+  "hours_semester_ms": "",
   "hours_vacation_en": "Mon–Fri, 8:30 AM – 5:30 PM (Closed 1:00–2:00 PM)",
-  "hours_vacation_zh": "週一至週五 8:30 AM – 5:30 PM（午休 1:00–2:00 PM）",
-  "hours_vacation_ms": "Isn–Jum, 8:30 pg – 5:30 ptg (Tutup 1:00–2:00 ptg)",
+  "hours_vacation_zh": "",
+  "hours_vacation_ms": "",
   "hours_night_en": "Mon, Wed, Thu, 8:00 PM – 11:00 PM (as scheduled)",
-  "hours_night_zh": "週一、三、四 8:00 PM – 11:00 PM（依學期公告）",
-  "hours_night_ms": "Isn, Rab, Kha, 8:00 mlm – 11:00 mlm",
-  "hours_note_en": "Closed on weekends, public holidays & Mon 8:30–9:00 AM (Staff Devotions).",
-  "hours_note_zh": "週末、公共假期及每週一 8:30–9:00 AM（同工靈修）閉館。",
-  "hours_note_ms": "Tutup hujung minggu, cuti umum & Isnin 8:30–9:00 pg (Kebaktian Staf).",
+  "hours_night_zh": "",
+  "hours_night_ms": "",
+  "hours_note_paragraphs": [
+    {
+      "text_en": "Closed on weekends, public holidays & Mon 8:30–9:00 AM (Staff Devotions).",
+      "text_zh": "",
+      "text_ms": "",
+      "style": "normal",
+      "size": "sm",
+      "color": "muted",
+      "align": "left"
+    }
+  ],
   "address": "Lot 3011, Taman South East, 70100 Seremban, Negeri Sembilan, Malaysia",
   "phone": "+606 632 2815",
   "email": "library@stm.edu.my",
@@ -30,5 +54,24 @@
   "archives_url": "pages/guide.html#archives",
   "repository_url": "pages/resources.html",
   "main_site_url": "https://www.stm.edu.my/",
-  "ai_extra_faq": "- Book Recommendation: Patrons can recommend new books at https://recommendation.stm.edu.my/.\n- Archives & Digital Repository: STM Library houses historical archives (including OMF Malaysia historical archives and Malaysian Methodist periodicals) and digital repository collections. Contact library@stm.edu.my to schedule an archival visit."
+  "ai_extra_faq_paragraphs": [
+    {
+      "text_en": "Book Recommendation: Patrons can recommend new books at https://recommendation.stm.edu.my/.",
+      "text_zh": "",
+      "text_ms": "",
+      "style": "normal",
+      "size": "normal",
+      "color": "default",
+      "align": "left"
+    },
+    {
+      "text_en": "Archives & Digital Repository: STM Library houses historical archives (including OMF Malaysia historical archives and Malaysian Methodist periodicals) and digital repository collections. Contact library@stm.edu.my to schedule an archival visit.",
+      "text_zh": "",
+      "text_ms": "",
+      "style": "normal",
+      "size": "normal",
+      "color": "default",
+      "align": "left"
+    }
+  ]
 }

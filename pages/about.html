@@ -6,9 +6,10 @@
   <title>About &amp; Contact — STM Library</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { theme: { extend: { colors: { stm: '#8B1E24', 'stm-dark': '#6E161B', gold: '#B8860B', surface: '#FAF9F6' } } } };</script>
+  <script src="/assets/js/blocks.js"></script>
 </head>
 <body class="bg-surface text-stone-800 pb-20 md:pb-0">
-  <div id="emergency-banner" class="hidden bg-amber-400 text-stone-950 text-xs font-bold text-center py-2 px-4"></div>
+  <div id="emergency-banner" class="hidden bg-amber-400 text-stone-950 py-2 px-4"></div>
   <header class="bg-white/95 backdrop-blur border-b border-stone-200 sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
       <a href="../index.html" class="flex items-center gap-3"><span class="w-9 h-9 rounded-lg bg-stm text-white font-extrabold flex items-center justify-center text-sm shadow-sm">STM</span><span class="font-bold text-stone-900 text-sm md:text-base" data-i18n="brand">STM Library</span></a>
@@ -28,11 +29,12 @@
   </header>
 
   <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
-    <section class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm space-y-3">
+    <section class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm space-y-4">
       <h1 class="text-2xl font-bold text-stm" data-i18n="title">About STM Library</h1>
-      <p id="about-overview" class="text-sm text-stone-700 leading-relaxed"></p>
-      <div class="p-4 rounded-lg bg-amber-50/70 border border-amber-200 text-sm">
-        <strong class="text-stm" data-i18n="purpose_t">Statement of Purpose:</strong> <span id="about-purpose"></span>
+      <div id="about-overview" class="space-y-3"></div>
+      <div class="p-4 rounded-lg bg-amber-50/70 border border-amber-200 text-sm space-y-1">
+        <div class="font-bold text-stm" data-i18n="purpose_t">Statement of Purpose:</div>
+        <div id="about-purpose" class="space-y-1.5"></div>
       </div>
     </section>
 
@@ -77,27 +79,39 @@
       ms: { brand:"Perpustakaan STM", nav_home:"Utama", nav_guide:"Panduan", nav_res:"Sumber", nav_policy:"Polisi", nav_about:"Mengenai", title:"Mengenai Perpustakaan STM", purpose_t:"Pernyataan Tujuan:", staff_t:"Direktori Staf Perpustakaan", hist_t:"Sejarah Perpustakaan STM", contact_t:"Hubungi Kami", contact_org:"Perpustakaan Seminari Theoloji Malaysia", tel_l:"Tel:", email_l:"E-mel:", main_site:"Lawati Laman Utama STM ↗", hours_t:"Waktu Perpustakaan", lbl_sem:"Tempoh Semester:", lbl_vac:"Tempoh Cuti:", lbl_night:"Waktu Malam:" }
     };
     let lang = localStorage.getItem('stm_lib_lang') || 'en';
-    let aboutData = { overview_en: "", purpose_en: "", staff: [], timeline: [] };
-    let settingsData = { banner_active: false, address: "", phone: "", email: "", main_site_url: "#", hours_semester_en: "", hours_vacation_en: "", hours_night_en: "", hours_note_en: "" };
-    const pick = (obj, base) => obj[base + '_' + lang] || obj[base + '_en'] || '';
+    let aboutData = { overview_paragraphs: [], purpose_paragraphs: [], staff: [], timeline: [] };
+    let settingsData = { banner_active: false, banner_paragraphs: [], address: "", phone: "", email: "", main_site_url: "#", hours_semester_en: "", hours_vacation_en: "", hours_night_en: "", hours_note_paragraphs: [] };
 
     function renderAbout() {
       const b = document.getElementById('emergency-banner');
-      if (settingsData.banner_active && pick(settingsData, 'banner')) { b.textContent = '⚠️ ' + pick(settingsData, 'banner'); b.classList.remove('hidden'); } else b.classList.add('hidden');
-      document.getElementById('about-overview').textContent = pick(aboutData, 'overview');
-      document.getElementById('about-purpose').textContent = pick(aboutData, 'purpose');
+      const bHtml = stmRenderParagraphs(settingsData.banner_paragraphs, lang, stmPickLang(settingsData, 'banner', lang));
+      if (settingsData.banner_active && bHtml) { b.innerHTML = bHtml; b.classList.remove('hidden'); } else b.classList.add('hidden');
+
+      document.getElementById('about-overview').innerHTML = stmRenderParagraphs(aboutData.overview_paragraphs, lang, stmPickLang(aboutData, 'overview', lang));
+      document.getElementById('about-purpose').innerHTML = stmRenderParagraphs(aboutData.purpose_paragraphs, lang, stmPickLang(aboutData, 'purpose', lang));
+
       document.getElementById('staff-grid').innerHTML = (aboutData.staff || []).map(s => `
         <div class="p-4 rounded-lg bg-surface border border-stone-200">
           <div class="font-bold text-stone-900">${s.name}</div>
           <div class="text-xs text-stm font-semibold mt-0.5">${s.role}</div>
           ${s.email ? `<a href="mailto:${s.email}" class="text-xs text-stone-500 underline mt-1 inline-block">${s.email}</a>` : ''}
         </div>`).join('');
-      document.getElementById('hist-list').innerHTML = (aboutData.timeline || []).map(t => `<li><strong class="text-stm">${t.year}</strong> — ${pick(t, 'text')}</li>`).join('');
+
+      document.getElementById('hist-list').innerHTML = (aboutData.timeline || []).map(t => `
+        <li>
+          <strong class="text-stm">${t.year}</strong>
+          <div class="mt-1 space-y-1">${stmRenderParagraphs(t.text_paragraphs, lang, stmPickLang(t, 'text', lang))}</div>
+        </li>`).join('');
+
       document.getElementById('c-address').textContent = settingsData.address;
       document.getElementById('c-phone').textContent = settingsData.phone; document.getElementById('c-phone').href = 'tel:' + (settingsData.phone || '').replace(/\s+/g, '');
       document.getElementById('c-email').textContent = settingsData.email; document.getElementById('c-email').href = 'mailto:' + settingsData.email;
       document.getElementById('c-main').href = settingsData.main_site_url;
-      document.getElementById('about-hours').innerHTML = `<p><strong>${i18n[lang].lbl_sem}</strong> ${pick(settingsData, 'hours_semester')}</p><p><strong>${i18n[lang].lbl_vac}</strong> ${pick(settingsData, 'hours_vacation')}</p><p><strong>${i18n[lang].lbl_night}</strong> ${pick(settingsData, 'hours_night')}</p><p class="text-xs text-stone-500 pt-1">${pick(settingsData, 'hours_note')}</p>`;
+      document.getElementById('about-hours').innerHTML = `
+        <p><strong>${i18n[lang].lbl_sem}</strong> ${stmPickLang(settingsData, 'hours_semester', lang)}</p>
+        <p><strong>${i18n[lang].lbl_vac}</strong> ${stmPickLang(settingsData, 'hours_vacation', lang)}</p>
+        <p><strong>${i18n[lang].lbl_night}</strong> ${stmPickLang(settingsData, 'hours_night', lang)}</p>
+        <div class="pt-1 space-y-1">${stmRenderParagraphs(settingsData.hours_note_paragraphs, lang, stmPickLang(settingsData, 'hours_note', lang))}</div>`;
     }
     function setLang(l) {
       lang = l; localStorage.setItem('stm_lib_lang', l);

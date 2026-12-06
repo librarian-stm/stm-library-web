@@ -1,8 +1,35 @@
 {
-  "overview_en": "The Library is an integral part of the ministry of STM, providing the necessary support facilities for theological education and research. In line with STM’s mission and objectives, the Library aims to provide relevant resources, facilities and services to meet the academic and ministry needs of the STM community and researchers. We also aim to serve as a research centre on church history and mission history in Malaysia. \n\nBesides a sizeable collection of print resources in English, Chinese, Malay and Tamil, the Library provides access to many online databases and resources, including ATLAS Plus, Brill Religious Studies Journals, EBSCO eBooks (Religion), Global DTL, JSTOR, ProQuest eBooks Central (Religion & Philosophy collection), Theology & Religion Online, Ariti Library (华艺线上图书馆) and CNKI (中国知网), to name several. Broadband internet facilities are available campus-wide to enable research. Our Archives holds a growing collection of materials on Malaysian and regional church history. As STM continues to develop and expand its community and programmes, the Library plans to similarly develop and expand its print and online collections in order to provide up-to-date resources and wider access to research resources. (Search our Online Public Access Catalogue). \n\nLibrary external membership is open to STM associates, such as part-time STM students, TEE students, and STM alumni, as well as lecturers and students from other theological seminaries, clergy, full-time church workers and researchers (subject to terms and conditions).\n\nFor enquiries, please contact the Library.\n\n[Updated September 2026]",
-  "purpose_en": "To equip theological reflection, pastoral ministry, and Christian scholarship across Southeast Asia through accessible physical and digital collections.",
-  "purpose_zh": "透過完善的實體典藏與數位資源，裝備東南亞神學反思、牧養事奉與基督教研究。",
-  "purpose_ms": "Memperlengkapkan refleksi teologi, pelayanan pastoral dan kesarjanaan Kristian melalui koleksi fizikal dan digital.",
+  "overview_paragraphs": [
+    {
+      "text_en": "The Seminari Theoloji Malaysia (STM) Library serves the teaching, learning, and research needs of STM faculty, students, alumni, and the wider Malaysian church community, with over 60,000 volumes in English, Chinese, Bahasa Malaysia, and Tamil.",
+      "text_zh": "",
+      "text_ms": "",
+      "style": "normal",
+      "size": "normal",
+      "color": "default",
+      "align": "left"
+    },
+    {
+      "text_en": "In line with STM's mission and objectives, the Library provides print and electronic resources, quiet study spaces, and archival collections supporting theological education, pastoral ministry, and research on Malaysian church and mission history.",
+      "text_zh": "",
+      "text_ms": "",
+      "style": "normal",
+      "size": "normal",
+      "color": "default",
+      "align": "left"
+    }
+  ],
+  "purpose_paragraphs": [
+    {
+      "text_en": "To equip theological reflection, pastoral ministry, and Christian scholarship across Southeast Asia through accessible physical and digital collections.",
+      "text_zh": "",
+      "text_ms": "",
+      "style": "normal",
+      "size": "normal",
+      "color": "default",
+      "align": "left"
+    }
+  ],
   "staff": [
     {
       "name": "Chan Eik Kent",
@@ -33,29 +60,45 @@
   "timeline": [
     {
       "year": "1979",
-      "text_en": "Founded alongside Seminari Theoloji Malaysia in Kuala Lumpur.",
-      "text_zh": "隨馬來西亞神學院於吉隆坡創校同步成立。",
-      "text_ms": "Ditubuhkan bersama Seminari Theoloji Malaysia di Kuala Lumpur."
+      "text_paragraphs": [
+        {
+          "text_en": "Founded alongside Seminari Theoloji Malaysia in Kuala Lumpur.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "default",
+          "align": "left"
+        }
+      ]
     },
     {
       "year": "2003",
-      "text_en": "Relocated to the permanent Seremban campus with expanded multilingual stacks.",
-      "text_zh": "遷入芙蓉永久校區，大幅擴建多語書庫與閱覽空間。",
-      "text_ms": "Berpindah ke kampus tetap di Seremban dengan ruang koleksi pelbagai bahasa yang lebih luas."
+      "text_paragraphs": [
+        {
+          "text_en": "Relocated to the permanent Seremban campus with expanded multilingual stacks.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "default",
+          "align": "left"
+        }
+      ]
     },
     {
       "year": "2026",
-      "text_en": "Migrated to Koha ILS (libopac.stm.edu.my), integrated HyRead & OpenAthens, became custodian of OMF Malaysia archives, and launched digital archival initiatives.",
-      "text_zh": "全面升級至 Koha 系統（libopac.stm.edu.my）、整合 HyRead 與 OpenAthens、承接 OMF 馬來西亞歷史檔案並推動數位典藏。",
-      "text_ms": "Berhijrah ke Koha ILS (libopac.stm.edu.my), menyepadukan HyRead & OpenAthens serta memulakan inisiatif pendigitalan arkib."
-    },
-    {
-      "year": "Yesterday",
-      "text_en": "Glasses",
-      "text_zh": "眼鏡",
-      "text_ms": "Kaca Mata"
+      "text_paragraphs": [
+        {
+          "text_en": "Migrated to Koha ILS (libopac.stm.edu.my), integrated HyRead & OpenAthens, became custodian of OMF Malaysia archives, and launched digital archival initiatives.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "default",
+          "align": "left"
+        }
+      ]
     }
-  ],
-  "overview_zh": "圖書館是STM的重要組成部分，為神學教育和研究提供必要的支持設施。圖書館的使命和目標與STM一致，旨在為STM社群和研究人員提供相關的資源、設施和服務，以滿足其學術和事工需求。同時，我們也致力於成為馬來西亞教會史和宣教史的研究中心。\n\n除了擁有一批可觀的英文、中文、馬來文和淡米爾文印刷資源外，圖書館還提供許多線上數據庫和資源，包括ATLAS Plus、Brill Religious Studies Journals、EBSCO eBooks（宗教）、Global DTL、JSTOR、ProQuest eBooks Central（宗教與哲學收藏）、Theology & Religion Online、Ariti Library（华艺线上图书馆）和CNKI（中国知网）等。校園內提供寬頻網路設施，以便研究。圖書館檔案館收藏了馬來西亞和區域教會史的材料。隨著STM繼續發展和擴展其社群和課程，圖書館也計劃發展和擴展其印刷和線上收藏，以提供最新的資源和更廣泛的研究資源。（查詢我們的線上公共存取目錄）。\n\n圖書館的外部會籍對STM的聯繫人開放，包括兼讀STM的學生、TEE學生、STM校友，以及其他神學學院的講師和學生、牧師、全職教會工作者和研究人員（須遵守條款和條件）。\n\n如有查詢，請聯繫圖書館。\n\n[更新於2026年9月]",
-  "overview_ms": "Perpustakaan merupakan sebahagian integral dari kementerian Seminari Theoloji Malaysia (STM), menyediakan kemudahan sokongan yang diperlukan untuk pendidikan teologi dan penyelidikan. Sejajar dengan misi dan objektif STM, Perpustakaan bertujuan menyediakan sumber, kemudahan dan perkhidmatan yang relevan untuk memenuhi keperluan akademik dan pelayanan masyarakat STM dan penyelidik. Kami juga bertujuan untuk berkhidmat sebagai pusat penyelidikan sejarah gereja dan sejarah misi di Malaysia.\n\nSelain koleksi sumber cetak yang besar dalam bahasa Inggeris, Cina, Melayu dan Tamil, Perpustakaan menyediakan akses kepada banyak pangkalan data dan sumber dalam talian, termasuk ATLAS Plus, Brill Religious Studies Journals, EBSCO eBooks (Agama), Global DTL, JSTOR, ProQuest eBooks Central (Koleksi Agama & Falsafah), Theology & Religion Online, Ariti Library (华艺线上图书馆) dan CNKI (中国知网), untuk menyebut beberapa. Kemudahan internet jalur lebar tersedia di seluruh kampus untuk memudahkan penyelidikan. Arkib kami memegang koleksi bahan yang semakin meningkat tentang sejarah gereja Malaysia dan serantau. Seiring dengan STM terus berkembang dan mengembangkan komuniti dan programnya, Perpustakaan merancang untuk mengembangkan dan memperluas koleksi cetak dan dalam talian untuk menyediakan sumber terkini dan akses yang lebih luas kepada sumber penyelidikan. (Cari di Katalog Akses Awam Dalam Talian kami).\n\nKeahlian luar Perpustakaan terbuka kepada rakan STM, seperti pelajar STM separuh masa, pelajar TEE, dan alumni STM, serta pensyarah dan pelajar dari seminari teologi lain, paderi, pekerja gereja sepenuh masa dan penyelidik (tertakluk kepada terma dan syarat).\n\nUntuk pertanyaan, sila hubungi Perpustakaan.\n\n[Kemaskini September 2026]"
+  ]
 }

@@ -1,19 +1,11 @@
 export async function onRequestPost(context) {
   const { request, env } = context;
-
   try {
     const body = await request.json();
     const userMessage = (body.message || "").trim();
-
-    if (!userMessage) {
-      return new Response(JSON.stringify({ error: "Please enter a question." }), { status: 400, headers: { "Content-Type": "application/json" } });
-    }
-    if (userMessage.length > 500) {
-      return new Response(JSON.stringify({ error: "Your question is too long. Please keep it under 500 characters." }), { status: 400, headers: { "Content-Type": "application/json" } });
-    }
-    if (!env || !env.AI) {
-      return new Response(JSON.stringify({ error: "AI service is not bound yet. Please contact library@stm.edu.my." }), { status: 500, headers: { "Content-Type": "application/json" } });
-    }
+    if (!userMessage) return new Response(JSON.stringify({ error: "Please enter a question." }), { status: 400, headers: { "Content-Type": "application/json" } });
+    if (userMessage.length > 500) return new Response(JSON.stringify({ error: "Your question is too long. Please keep it under 500 characters." }), { status: 400, headers: { "Content-Type": "application/json" } });
+    if (!env || !env.AI) return new Response(JSON.stringify({ error: "AI service is not bound yet. Please contact library@stm.edu.my." }), { status: 500, headers: { "Content-Type": "application/json" } });
 
     let settings = null, notices = null, closures = null;
     try {
@@ -30,12 +22,7 @@ export async function onRequestPost(context) {
       }
     } catch (_) {}
 
-    const nowMY = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Kuala_Lumpur",
-      dateStyle: "full",
-      timeStyle: "short"
-    }).format(new Date());
-
+    const nowMY = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kuala_Lumpur", dateStyle: "full", timeStyle: "short" }).format(new Date());
     const phone = settings?.phone || "+606 632 2815";
     const email = settings?.email || "library@stm.edu.my";
     const opacUrl = settings?.opac_url || "https://libopac.stm.edu.my/";
@@ -44,18 +31,18 @@ export async function onRequestPost(context) {
     const semHours = settings?.hours_semester_en || "Mon–Fri, 8:30 AM – 5:30 PM";
     const vacHours = settings?.hours_vacation_en || "Mon–Fri, 8:30 AM – 5:30 PM (Closed 1:00–2:00 PM)";
     const nightHours = settings?.hours_night_en || "Mon, Wed, Thu, 8:00 PM – 11:00 PM (as scheduled)";
-    const closureNote = settings?.hours_note_en || "Closed on weekends, public holidays & Mon 8:30–9:00 AM (Staff Devotions).";
-    const extraFaq = settings?.ai_extra_faq || "";
-    const banner = (settings?.banner_active && settings?.banner_en) ? `ALERT: ${settings.banner_en}` : "";
+    const closureNote = (settings?.hours_note_paragraphs || []).map(p => p.text_en).join(" ") || "Closed on weekends, public holidays & Mon 8:30–9:00 AM (Staff Devotions).";
+    const extraFaq = (settings?.ai_extra_faq_paragraphs || []).map(p => p.text_en).join("\n") || "";
+    const banner = (settings?.banner_active && settings?.banner_paragraphs?.length) ? `ALERT: ${settings.banner_paragraphs.map(p => p.text_en).join(" ")}` : "";
 
     const activeNoticesText = (notices?.items || [])
       .filter(n => n.active !== false)
-      .map(n => `- ${n.title_en}: ${n.body_en}`)
+      .map(n => `- ${n.title_en}: ${(n.body_paragraphs || []).map(p => p.text_en).join(" ")}`)
       .join("\n");
 
     const closuresText = (closures?.dates || [])
       .slice(0, 12)
-      .map(c => `- ${c.start === c.end ? c.start : c.start + " to " + c.end}: ${c.reason_en}`)
+      .map(c => `- ${c.start === c.end ? c.start : c.start + " to " + c.end}: ${(c.reason_paragraphs || []).map(p => p.text_en).join(" ")}`)
       .join("\n");
 
     const systemPrompt = `You are the official AI Assistant for the Seminari Theoloji Malaysia (STM) Library.
@@ -82,10 +69,7 @@ ${activeNoticesText ? "\n[Current Notices]\n" + activeNoticesText : ""}
 ${closuresText ? "\n[Scheduled Closures]\n" + closuresText : ""}`;
 
     const aiResponse = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
-      messages: [
-        { role: "system", content: systemPrompt },
-        { role: "user", content: userMessage }
-      ],
+      messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userMessage }],
       max_tokens: 512,
       temperature: 0.3
     });
@@ -93,9 +77,6 @@ ${closuresText ? "\n[Scheduled Closures]\n" + closuresText : ""}`;
     const replyText = aiResponse?.response || `Sorry, I could not generate a response. Please email ${email}.`;
     return new Response(JSON.stringify({ reply: replyText }), { headers: { "Content-Type": "application/json" } });
   } catch (err) {
-    return new Response(
-      JSON.stringify({ error: `The Library Assistant is temporarily unavailable (${err.message || "unknown error"}). Please email library@stm.edu.my.` }),
-      { status: 500, headers: { "Content-Type": "application/json" } }
-    );
+    return new Response(JSON.stringify({ error: `The Library Assistant is temporarily unavailable (${err.message || "unknown error"}). Please email library@stm.edu.my.` }), { status: 500, headers: { "Content-Type": "application/json" } });
   }
 }

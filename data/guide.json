@@ -1,73 +1,223 @@
 {
   "upper_image": "",
-  "upper_desc": "Open Shelf Collection (Open Stacks), Study Carrels, Quiet Reading Areas & Periodicals Back Issues.",
+  "upper_desc_paragraphs": [
+    {
+      "text_en": "Open Shelf Collection (Open Stacks), Study Carrels, Quiet Reading Areas & Periodicals Back Issues.",
+      "text_zh": "",
+      "text_ms": "",
+      "style": "normal",
+      "size": "normal",
+      "color": "default",
+      "align": "center"
+    }
+  ],
   "lower_image": "",
-  "lower_desc": "Circulation Desk, Reference Collection, Reserve Books (Red Spot), Current Periodicals, Theses, Library Office & Multimedia.",
+  "lower_desc_paragraphs": [
+    {
+      "text_en": "Circulation Desk, Reference Collection, Reserve Books (Red Spot), Current Periodicals, Theses, Library Office & Multimedia.",
+      "text_zh": "",
+      "text_ms": "",
+      "style": "normal",
+      "size": "normal",
+      "color": "default",
+      "align": "center"
+    }
+  ],
   "collections": [
     {
       "tab": "books",
       "title": "Reference Collection (R)",
-      "desc": "Dictionaries, encyclopaedias, commentaries & atlases for in-library use only."
+      "desc_paragraphs": [
+        {
+          "text_en": "Dictionaries, encyclopaedias, commentaries & atlases for in-library use only.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ]
     },
     {
       "tab": "books",
       "title": "Reserve Books (Red Spot) & Current Course Notes",
-      "desc": "High-demand course readings kept behind the Circulation Desk for short-term loan."
+      "desc_paragraphs": [
+        {
+          "text_en": "High-demand course readings kept behind the Circulation Desk for short-term loan.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ]
     },
     {
       "tab": "books",
       "title": "Open Shelf Collection (Open Stacks)",
-      "desc": "Main circulating collection in English, Chinese, Bahasa Malaysia & Tamil."
+      "desc_paragraphs": [
+        {
+          "text_en": "Main circulating collection in English, Chinese, Bahasa Malaysia & Tamil.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ]
     },
     {
       "tab": "books",
       "title": "Theses, Grove Booklets, Fiction & Other Books",
-      "desc": "STM student theses, Grove Series booklets, Christian fiction, and special donations."
+      "desc_paragraphs": [
+        {
+          "text_en": "STM student theses, Grove Series booklets, Christian fiction, and special donations.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ]
     },
     {
       "tab": "periodicals",
       "title": "Current Periodicals",
-      "desc": "Latest issues of theological journals and magazines displayed on sloped shelves."
+      "desc_paragraphs": [
+        {
+          "text_en": "Latest issues of theological journals and magazines displayed on sloped shelves.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ]
     },
     {
       "tab": "periodicals",
       "title": "Back Issues & Bound Volumes",
-      "desc": "Archived journal volumes arranged alphabetically by title for reference use."
+      "desc_paragraphs": [
+        {
+          "text_en": "Archived journal volumes arranged alphabetically by title for reference use.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ]
     },
     {
       "tab": "periodicals",
       "title": "News Clippings & Past Course Notes",
-      "desc": "Vertical files containing church history clippings, articles, and past notes."
+      "desc_paragraphs": [
+        {
+          "text_en": "Vertical files containing church history clippings, articles, and past notes.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ]
     },
     {
       "tab": "multimedia",
       "title": "Audio & Visual Resources",
-      "desc": "CDs, DVDs, and recorded lectures available upon request at the Circulation Desk."
+      "desc_paragraphs": [
+        {
+          "text_en": "CDs, DVDs, and recorded lectures available upon request at the Circulation Desk.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ]
     },
     {
       "tab": "multimedia",
       "title": "Electronic & Digital Resources",
-      "desc": "Subscribed e-journals, HyRead Chinese e-books, and OpenAthens remote access."
+      "desc_paragraphs": [
+        {
+          "text_en": "Subscribed e-journals, HyRead Chinese e-books, and OpenAthens remote access.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ]
     },
     {
       "tab": "archives",
       "title": "STM & OMF Malaysia Historical Archives",
-      "desc": "Official custodian of OMF Malaysia's historical archives, alongside Malaysian church history records and Methodist periodicals (Malaysia Message, Methodist Message). Access is by appointment with the Librarian."
+      "desc_paragraphs": [
+        {
+          "text_en": "Official custodian of OMF Malaysia's historical archives, alongside Malaysian church history records and Methodist periodicals (Malaysia Message, Methodist Message). Access is by appointment with the Librarian.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "default",
+          "align": "left"
+        }
+      ]
     },
     {
       "tab": "archives",
       "title": "Digital Repository & Digitization Projects",
-      "desc": "Ongoing digitization of rare Malaysian Christian periodicals, conference records, and institutional theses."
+      "desc_paragraphs": [
+        {
+          "text_en": "Ongoing digitization of rare Malaysian Christian periodicals, conference records, and institutional theses.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "sm",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ]
     },
     {
       "tab": "facilities",
       "title": "Circulation Desk & Library Office",
-      "desc": "Borrowing, returns, renewals, Red Spot requests, and reference inquiries."
+      "desc_paragraphs": [
+        {
+          "text_en": "Borrowing, returns, renewals, Red Spot requests, and reference inquiries.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ]
     },
     {
       "tab": "facilities",
       "title": "Seating Areas & Discussion Rooms",
-      "desc": "Individual study carrels, reading tables, OPAC terminals, Wi-Fi, and library discussion rooms."
+      "desc_paragraphs": [
+        {
+          "text_en": "Individual study carrels, reading tables, OPAC terminals, Wi-Fi, and library discussion rooms.",
+          "text_zh": "",
+          "text_ms": "",
+          "style": "normal",
+          "size": "sm",
+          "color": "muted",
+          "align": "left"
+        }
+      ]
     }
   ]
 }

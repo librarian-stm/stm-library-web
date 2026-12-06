@@ -10,10 +10,11 @@
   <script>
     tailwind.config = { theme: { extend: { colors: { stm: '#8B1E24', 'stm-dark': '#6E161B', gold: '#B8860B', surface: '#FAF9F6' } } } };
   </script>
+  <script src="/assets/js/blocks.js"></script>
 </head>
 <body class="bg-surface text-stone-800 pb-20 md:pb-0 font-sans antialiased">
 
-  <div id="emergency-banner" class="hidden bg-amber-400 text-stone-950 text-xs font-bold text-center py-2 px-4"></div>
+  <div id="emergency-banner" class="hidden bg-amber-400 text-stone-950 py-2 px-4"></div>
 
   <header class="bg-white/95 backdrop-blur border-b border-stone-200 sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
@@ -46,9 +47,7 @@
         <span id="status-text">Checking library status...</span>
       </div>
       <h1 id="hero-title" class="text-3xl md:text-5xl font-serif font-bold tracking-tight mb-4">Seminari Theoloji Malaysia Library</h1>
-      <p id="hero-sub" class="text-white/85 text-sm md:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
-        Equipping theological scholarship, ministry formation, and lifelong learning with curated print collections and digital resources.
-      </p>
+      <div id="hero-sub" class="text-white/85 max-w-2xl mx-auto mb-8 space-y-2"></div>
       <div class="flex flex-wrap justify-center gap-3">
         <a id="link-opac" href="https://libopac.stm.edu.my/" target="_blank" rel="noopener"
            class="bg-white text-stm font-bold px-6 py-3 rounded-lg shadow hover:bg-amber-50 transition inline-flex items-center gap-2 text-sm">
@@ -157,53 +156,16 @@
 
   <script>
     const i18n = {
-      en: {
-        brand: "STM Library", nav_home: "Home", nav_guide: "Guide", nav_res: "Resources", nav_policy: "Policy", nav_about: "About",
-        btn_opac: "Search Library Catalogue (OPAC)", btn_member: "Online Membership Application",
-        sec_services_kicker: "LIBRARY SERVICES", sec_services: "Quick Access & Portals",
-        sec_services_sub: "Direct access to online membership, electronic databases, archives, digital repository, floor plan & borrowing policies.",
-        sec_notices: "Important Notices", sec_closures: "Upcoming Library Closures", hours_title: "Library Hours",
-        cal_leg_closed: "Holiday / Closed", cal_leg_today: "Today", cal_none_month: "No scheduled holidays this month.",
-        lbl_sem: "Semester:", lbl_vac: "Vacation:", lbl_night: "Night Opening:",
-        chat_btn: "Ask Library", chat_title: "STM Library Assistant",
-        chat_welcome: "Hello! Ask me about STM Library hours, membership, OPAC search, or electronic resources (English, Chinese, or Bahasa Malaysia).",
-        chat_privacy: "Powered by Cloudflare AI. Chats are not saved. Do not enter personal data.",
-        open_now: "Open Now", closed_now: "Closed Now", closed_lunch: "Closed for Lunch (1:00–2:00 PM)", closed_weekend: "Closed Today · Weekends & Public Holidays"
-      },
-      zh: {
-        brand: "STM 圖書館", nav_home: "首頁", nav_guide: "導覽", nav_res: "資源", nav_policy: "規章", nav_about: "關於",
-        btn_opac: "館藏目錄檢索 (OPAC)", btn_member: "線上入會申請",
-        sec_services_kicker: "圖書館服務", sec_services: "快捷入口與服務",
-        sec_services_sub: "快速前往線上入會、電子資源、歷史檔案、數位典藏庫、樓層平面圖與借閱規則。",
-        sec_notices: "重要公告", sec_closures: "近期閉館日曆", hours_title: "開放時間",
-        cal_leg_closed: "假期／閉館", cal_leg_today: "今天", cal_none_month: "本月無排定假期。",
-        lbl_sem: "學期期間：", lbl_vac: "假期期間：", lbl_night: "夜間開放：",
-        chat_btn: "圖書館小助手", chat_title: "STM 圖書館小助手",
-        chat_welcome: "您好！歡迎詢問 STM 圖書館開放時間、入會申請、OPAC 查書或電子資源（支援中／英／馬來文）。",
-        chat_privacy: "由 Cloudflare AI 驅動，本站不保存對話紀錄，請勿輸入個人資料。",
-        open_now: "目前開放中", closed_now: "目前閉館中", closed_lunch: "午休閉館中 (1:00–2:00 PM)", closed_weekend: "今日閉館 · 週末／公共假期"
-      },
-      ms: {
-        brand: "Perpustakaan STM", nav_home: "Utama", nav_guide: "Panduan", nav_res: "Sumber", nav_policy: "Polisi", nav_about: "Mengenai",
-        btn_opac: "Cari Katalog Perpustakaan (OPAC)", btn_member: "Permohonan Keahlian Dalam Talian",
-        sec_services_kicker: "PERKHIDMATAN PERPUSTAKAAN", sec_services: "Akses Pantas & Portal",
-        sec_services_sub: "Akses terus ke keahlian, sumber elektronik, arkib, repositori digital, pelan lantai & polisi.",
-        sec_notices: "Notis Penting", sec_closures: "Kalendar Penutupan", hours_title: "Waktu Perpustakaan",
-        cal_leg_closed: "Cuti / Tutup", cal_leg_today: "Hari Ini", cal_none_month: "Tiada cuti dijadualkan bulan ini.",
-        lbl_sem: "Tempoh Semester:", lbl_vac: "Tempoh Cuti:", lbl_night: "Waktu Malam:",
-        chat_btn: "Tanya Perpustakaan", chat_title: "Pembantu Perpustakaan STM",
-        chat_welcome: "Helo! Tanya saya tentang waktu operasi, keahlian, OPAC atau sumber elektronik (English, Chinese, or Bahasa Malaysia).",
-        chat_privacy: "Dikuasakan oleh Cloudflare AI. Perbualan tidak disimpan. Jangan masukkan data peribadi.",
-        open_now: "Dibuka Sekarang", closed_now: "Ditutup Sekarang", closed_lunch: "Ditutup Waktu Rehat (1:00–2:00 ptg)", closed_weekend: "Ditutup Hari Ini · Hujung Minggu / Cuti Umum"
-      }
+      en: { brand:"STM Library", nav_home:"Home", nav_guide:"Guide", nav_res:"Resources", nav_policy:"Policy", nav_about:"About", btn_opac:"Search Library Catalogue (OPAC)", btn_member:"Online Membership Application", sec_services_kicker:"LIBRARY SERVICES", sec_services:"Quick Access & Portals", sec_services_sub:"Direct access to online membership, electronic databases, archives, digital repository, floor plan & borrowing policies.", sec_notices:"Important Notices", sec_closures:"Upcoming Library Closures", hours_title:"Library Hours", cal_leg_closed:"Holiday / Closed", cal_leg_today:"Today", cal_none_month:"No scheduled holidays this month.", lbl_sem:"Semester:", lbl_vac:"Vacation:", lbl_night:"Night Opening:", chat_btn:"Ask Library", chat_title:"STM Library Assistant", chat_welcome:"Hello! Ask me about STM Library hours, membership, OPAC search, or electronic resources (English, Chinese, or Bahasa Malaysia).", chat_privacy:"Powered by Cloudflare AI. Chats are not saved. Do not enter personal data.", open_now:"Open Now", closed_now:"Closed Now", closed_lunch:"Closed for Lunch (1:00–2:00 PM)", closed_weekend:"Closed Today · Weekends & Public Holidays" },
+      zh: { brand:"STM 圖書館", nav_home:"首頁", nav_guide:"導覽", nav_res:"資源", nav_policy:"規章", nav_about:"關於", btn_opac:"館藏目錄檢索 (OPAC)", btn_member:"線上入會申請", sec_services_kicker:"圖書館服務", sec_services:"快捷入口與服務", sec_services_sub:"快速前往線上入會、電子資源、歷史檔案、數位典藏庫、樓層平面圖與借閱規則。", sec_notices:"重要公告", sec_closures:"近期閉館日曆", hours_title:"開放時間", cal_leg_closed:"假期／閉館", cal_leg_today:"今天", cal_none_month:"本月無排定假期。", lbl_sem:"學期期間：", lbl_vac:"假期期間：", lbl_night:"夜間開放：", chat_btn:"圖書館小助手", chat_title:"STM 圖書館小助手", chat_welcome:"您好！歡迎詢問 STM 圖書館開放時間、入會申請、OPAC 查書或電子資源（支援中／英／馬來文）。", chat_privacy:"由 Cloudflare AI 驅動，本站不保存對話紀錄，請勿輸入個人資料。", open_now:"目前開放中", closed_now:"目前閉館中", closed_lunch:"午休閉館中 (1:00–2:00 PM)", closed_weekend:"今日閉館 · 週末／公共假期" },
+      ms: { brand:"Perpustakaan STM", nav_home:"Utama", nav_guide:"Panduan", nav_res:"Sumber", nav_policy:"Polisi", nav_about:"Mengenai", btn_opac:"Cari Katalog Perpustakaan (OPAC)", btn_member:"Permohonan Keahlian Dalam Talian", sec_services_kicker:"PERKHIDMATAN PERPUSTAKAAN", sec_services:"Akses Pantas & Portal", sec_services_sub:"Akses terus ke keahlian, sumber elektronik, arkib, repositori digital, pelan lantai & polisi.", sec_notices:"Notis Penting", sec_closures:"Kalendar Penutupan", hours_title:"Waktu Perpustakaan", cal_leg_closed:"Cuti / Tutup", cal_leg_today:"Hari Ini", cal_none_month:"Tiada cuti dijadualkan bulan ini.", lbl_sem:"Tempoh Semester:", lbl_vac:"Tempoh Cuti:", lbl_night:"Waktu Malam:", chat_btn:"Tanya Perpustakaan", chat_title:"Pembantu Perpustakaan STM", chat_welcome:"Helo! Tanya saya tentang waktu operasi, keahlian, OPAC atau sumber elektronik (English, Chinese, or Bahasa Malaysia).", chat_privacy:"Dikuasakan oleh Cloudflare AI. Perbualan tidak disimpan. Jangan masukkan data peribadi.", open_now:"Dibuka Sekarang", closed_now:"Ditutup Sekarang", closed_lunch:"Ditutup Waktu Rehat (1:00–2:00 ptg)", closed_weekend:"Ditutup Hari Ini · Hujung Minggu / Cuti Umum" }
     };
 
-    let settingsData = { operating_mode: "semester", banner_active: false, hero_title_en: "Seminari Theoloji Malaysia Library", hero_sub_en: "", hours_semester_en: "Mon–Fri, 8:30 AM – 5:30 PM", hours_vacation_en: "Mon–Fri, 8:30 AM – 5:30 PM (Closed 1:00–2:00 PM)", hours_night_en: "Mon, Wed, Thu, 8:00 PM – 11:00 PM", hours_note_en: "", phone: "+606 632 2815", email: "library@stm.edu.my", opac_url: "https://libopac.stm.edu.my/", membership_url: "https://libmembership.stm.edu.my/", main_site_url: "https://www.stm.edu.my/" };
+    let settingsData = { operating_mode: "semester", banner_active: false, banner_paragraphs: [], hero_title_en: "Seminari Theoloji Malaysia Library", hero_sub_paragraphs: [], hours_semester_en: "Mon–Fri, 8:30 AM – 5:30 PM", hours_vacation_en: "Mon–Fri, 8:30 AM – 5:30 PM (Closed 1:00–2:00 PM)", hours_night_en: "Mon, Wed, Thu, 8:00 PM – 11:00 PM", hours_note_paragraphs: [], phone: "+606 632 2815", email: "library@stm.edu.my", opac_url: "https://libopac.stm.edu.my/", membership_url: "https://libmembership.stm.edu.my/", main_site_url: "https://www.stm.edu.my/" };
     let portalsData = [], noticesData = [], closuresData = [];
     let lang = localStorage.getItem('stm_lib_lang') || 'en';
     const myNowInit = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kuala_Lumpur' }));
     let calYear = myNowInit.getFullYear(), calMonth = myNowInit.getMonth();
-    const pick = (obj, base) => obj[base + '_' + lang] || obj[base + '_en'] || '';
 
     function setLang(l) {
       lang = l; localStorage.setItem('stm_lib_lang', l);
@@ -234,7 +196,7 @@
         const isToday = dateStr === todayStr;
         let cls = 'h-7 w-7 mx-auto rounded-full flex items-center justify-center transition ';
         if (closure) {
-          const reason = pick(closure, 'reason').replace(/'/g, "\'");
+          const reason = stmPlainParagraphs(closure.reason_paragraphs, lang, stmPickLang(closure, 'reason', lang)).replace(/'/g, "\'");
           cls += 'bg-stm text-white font-bold cursor-pointer hover:bg-stm-dark ' + (isToday ? 'ring-2 ring-gold ring-offset-1 ' : '');
           cells.push(`<button type="button" title="${reason}" onclick="showDayClosure('${dateStr}','${reason}')" class="${cls}">${d}</button>`);
         } else {
@@ -246,7 +208,7 @@
       const monthStartStr = `${monthPrefix}-01`, monthEndStr = `${monthPrefix}-${String(daysInMonth).padStart(2, '0')}`;
       const monthClosures = closuresData.filter(c => c.start <= monthEndStr && c.end >= monthStartStr);
       document.getElementById('closures-list').innerHTML = monthClosures.length
-        ? monthClosures.map(c => `<li class="py-1.5 flex justify-between gap-2"><span class="font-mono text-stm font-semibold whitespace-nowrap">${c.start === c.end ? c.start.slice(5) : c.start.slice(5) + '–' + c.end.slice(5)}</span><span class="text-stone-700 text-right">${pick(c, 'reason')}</span></li>`).join('')
+        ? monthClosures.map(c => `<li class="py-1.5 flex justify-between gap-2"><span class="font-mono text-stm font-semibold whitespace-nowrap">${c.start === c.end ? c.start.slice(5) : c.start.slice(5) + '–' + c.end.slice(5)}</span><span class="text-stone-700 text-right">${stmPlainParagraphs(c.reason_paragraphs, lang, stmPickLang(c, 'reason', lang))}</span></li>`).join('')
         : `<li class="py-1.5 text-stone-400">${i18n[lang].cal_none_month}</li>`;
     }
 
@@ -270,11 +232,11 @@
 
     function renderDynamic() {
       const b = document.getElementById('emergency-banner');
-      if (settingsData.banner_active && pick(settingsData, 'banner')) { b.textContent = '⚠️ ' + pick(settingsData, 'banner'); b.classList.remove('hidden'); }
-      else b.classList.add('hidden');
+      const bHtml = stmRenderParagraphs(settingsData.banner_paragraphs, lang, stmPickLang(settingsData, 'banner', lang));
+      if (settingsData.banner_active && bHtml) { b.innerHTML = bHtml; b.classList.remove('hidden'); } else b.classList.add('hidden');
 
-      document.getElementById('hero-title').textContent = pick(settingsData, 'hero_title');
-      document.getElementById('hero-sub').textContent = pick(settingsData, 'hero_sub');
+      document.getElementById('hero-title').textContent = stmPickLang(settingsData, 'hero_title', lang);
+      document.getElementById('hero-sub').innerHTML = stmRenderParagraphs(settingsData.hero_sub_paragraphs, lang, stmPickLang(settingsData, 'hero_sub', lang), 'text-white/90');
       document.getElementById('link-opac').href = settingsData.opac_url;
       document.getElementById('link-member-hero').href = settingsData.membership_url;
       document.getElementById('footer-phone').textContent = settingsData.phone;
@@ -289,15 +251,15 @@
             <span class="text-2xl">${p.icon || '🔗'}</span>
             ${p.badge ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-gold border border-amber-200">${p.badge}</span>` : ''}
           </div>
-          <h3 class="font-bold text-stone-900 group-hover:text-stm mb-1.5">${pick(p, 'title')}${p.external ? ' ↗' : ''}</h3>
-          <p class="text-xs text-stone-600 leading-relaxed">${pick(p, 'desc')}</p>
+          <h3 class="font-bold text-stone-900 group-hover:text-stm mb-1.5">${stmPickLang(p, 'title', lang)}${p.external ? ' ↗' : ''}</h3>
+          <div class="space-y-1">${stmRenderParagraphs(p.desc_paragraphs, lang, stmPickLang(p, 'desc', lang))}</div>
         </a>`).join('');
 
       document.getElementById('hours-list').innerHTML = `
-        <li><strong>${i18n[lang].lbl_sem}</strong> ${pick(settingsData, 'hours_semester')}</li>
-        <li><strong>${i18n[lang].lbl_vac}</strong> ${pick(settingsData, 'hours_vacation')}</li>
-        <li><strong>${i18n[lang].lbl_night}</strong> ${pick(settingsData, 'hours_night')}</li>
-        <li class="text-xs text-stone-500 pt-2 border-t border-stone-100">${pick(settingsData, 'hours_note')}</li>
+        <li><strong>${i18n[lang].lbl_sem}</strong> ${stmPickLang(settingsData, 'hours_semester', lang)}</li>
+        <li><strong>${i18n[lang].lbl_vac}</strong> ${stmPickLang(settingsData, 'hours_vacation', lang)}</li>
+        <li><strong>${i18n[lang].lbl_night}</strong> ${stmPickLang(settingsData, 'hours_night', lang)}</li>
+        <li class="pt-2 border-t border-stone-100 space-y-1">${stmRenderParagraphs(settingsData.hours_note_paragraphs, lang, stmPickLang(settingsData, 'hours_note', lang))}</li>
       `;
 
       const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kuala_Lumpur' }));
@@ -309,7 +271,7 @@
         return true;
       });
       document.getElementById('notices-list').innerHTML = activeNotices.length
-        ? activeNotices.map(n => `<div class="p-3.5 rounded-lg bg-amber-50/70 border border-amber-200/80"><div class="font-bold text-stm mb-1">${pick(n, 'title')}</div><div class="text-stone-700 text-xs leading-relaxed">${pick(n, 'body')}</div></div>`).join('')
+        ? activeNotices.map(n => `<div class="p-3.5 rounded-lg bg-amber-50/70 border border-amber-200/80"><div class="font-bold text-stm mb-1.5">${stmPickLang(n, 'title', lang)}</div><div class="space-y-1.5">${stmRenderParagraphs(n.body_paragraphs, lang, stmPickLang(n, 'body', lang))}</div></div>`).join('')
         : '<div class="text-xs text-stone-500">No active notices.</div>';
 
       renderCalendar();
