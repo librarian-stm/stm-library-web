@@ -6,6 +6,135 @@ media:
   output: /assets/images
 
 content:
+  - name: settings
+    label: Site Settings, Hours & Contact
+    type: file
+    path: data/settings.json
+    fields:
+      - name: hero_title_en
+        label: Homepage Title (English)
+        type: string
+        required: true
+      - name: hero_title_zh
+        label: Homepage Title (Chinese - Optional)
+        type: string
+      - name: hero_title_ms
+        label: Homepage Title (Bahasa Malaysia - Optional)
+        type: string
+      - name: hero_sub_en
+        label: Homepage Subtitle (English)
+        type: text
+        required: true
+      - name: hero_sub_zh
+        label: Homepage Subtitle (Chinese - Optional)
+        type: text
+      - name: hero_sub_ms
+        label: Homepage Subtitle (Bahasa Malaysia - Optional)
+        type: text
+      - name: hours_semester_en
+        label: Semester Hours (English)
+        type: string
+        required: true
+      - name: hours_semester_zh
+        label: Semester Hours (Chinese - Optional)
+        type: string
+      - name: hours_semester_ms
+        label: Semester Hours (Bahasa Malaysia - Optional)
+        type: string
+      - name: hours_vacation_en
+        label: Vacation Hours (English)
+        type: string
+        required: true
+      - name: hours_vacation_zh
+        label: Vacation Hours (Chinese - Optional)
+        type: string
+      - name: hours_vacation_ms
+        label: Vacation Hours (Bahasa Malaysia - Optional)
+        type: string
+      - name: hours_night_en
+        label: Night Opening Hours (English)
+        type: string
+        required: true
+      - name: hours_night_zh
+        label: Night Opening Hours (Chinese - Optional)
+        type: string
+      - name: hours_night_ms
+        label: Night Opening Hours (Bahasa Malaysia - Optional)
+        type: string
+      - name: hours_note_en
+        label: Closure Note (English)
+        type: text
+        required: true
+      - name: hours_note_zh
+        label: Closure Note (Chinese - Optional)
+        type: text
+      - name: hours_note_ms
+        label: Closure Note (Bahasa Malaysia - Optional)
+        type: text
+      - name: address
+        label: Library Address
+        type: string
+        required: true
+      - name: phone
+        label: Phone Number
+        type: string
+        required: true
+      - name: email
+        label: Contact Email
+        type: string
+        required: true
+      - name: opac_url
+        label: Library Catalogue (OPAC) URL
+        type: string
+        required: true
+      - name: membership_url
+        label: Online Membership Portal URL
+        type: string
+        required: true
+      - name: main_site_url
+        label: STM Main Website URL
+        type: string
+        required: true
+
+  - name: notices
+    label: Homepage Notices
+    type: file
+    path: data/notices.json
+    fields:
+      - name: items
+        label: Notice List
+        type: object
+        list: true
+        fields:
+          - name: active
+            label: Show on Homepage
+            type: boolean
+            default: true
+          - name: pinned
+            label: Pin as Important Notice
+            type: boolean
+            default: false
+          - name: title_en
+            label: Title (English)
+            type: string
+            required: true
+          - name: title_zh
+            label: Title (Chinese - Optional)
+            type: string
+          - name: title_ms
+            label: Title (Bahasa Malaysia - Optional)
+            type: string
+          - name: body_en
+            label: Content (English)
+            type: text
+            required: true
+          - name: body_zh
+            label: Content (Chinese - Optional)
+            type: text
+          - name: body_ms
+            label: Content (Bahasa Malaysia - Optional)
+            type: text
+
   - name: closures
     label: Library Closures & Holidays
     type: file
@@ -35,41 +164,176 @@ content:
           - name: reason_zh
             label: Reason (Chinese - Optional)
             type: string
-            required: false
           - name: reason_ms
-            label: Reason (Bahasa Malaysia)
+            label: Reason (Bahasa Malaysia - Optional)
             type: string
-            required: true
 
-  - name: notices
-    label: Homepage Notices
+  - name: resources
+    label: Electronic & Online Resources
     type: file
-    path: data/notices.json
+    path: data/resources.json
     fields:
       - name: items
-        label: Notice List
+        label: Resource Links
         type: object
         list: true
         fields:
-          - name: active
-            label: Show on Homepage
-            type: boolean
-            default: true
-          - name: pinned
-            label: Pin as Important Notice
-            type: boolean
-            default: false
-          - name: title_en
-            label: Title (English)
+          - name: cat
+            label: Category
+            type: select
+            required: true
+            options:
+              values:
+                - value: sub
+                  label: STM Subscriptions
+                - value: free
+                  label: Free Resources (EN/ZH/BM)
+                - value: news
+                  label: Newspapers & Magazines
+                - value: cat
+                  label: Other Library Catalogues
+          - name: tag
+            label: Badge Label (e.g. Subscription, Free · EN)
             type: string
             required: true
-          - name: title_zh
-            label: Title (Chinese - Optional)
+          - name: name
+            label: Resource Name
             type: string
-          - name: body_en
-            label: Content (English)
+            required: true
+          - name: desc
+            label: Short Description
             type: text
             required: true
-          - name: body_zh
-            label: Content (Chinese - Optional)
+          - name: url
+            label: Link URL
+            type: string
+            required: true
+
+  - name: policy
+    label: Policy & Membership
+    type: file
+    path: data/policy.json
+    fields:
+      - name: memberships
+        label: Membership Categories & Loan Quotas
+        type: object
+        list: true
+        fields:
+          - name: category
+            label: Membership Category
+            type: string
+            required: true
+          - name: fee
+            label: Annual Fee
+            type: string
+            required: true
+          - name: quota
+            label: Loan Quota & Period
+            type: string
+            required: true
+      - name: rules_en
+        label: Library Rules (English)
+        type: string
+        list: true
+      - name: rules_zh
+        label: Library Rules (Chinese - Optional)
+        type: string
+        list: true
+      - name: rules_ms
+        label: Library Rules (Bahasa Malaysia - Optional)
+        type: string
+        list: true
+
+  - name: guide
+    label: Floor Plans & Collections Guide
+    type: file
+    path: data/guide.json
+    fields:
+      - name: upper_image
+        label: Upper Level Floor Plan Image (Optional)
+        type: image
+      - name: upper_desc
+        label: Upper Level Description
+        type: text
+        required: true
+      - name: lower_image
+        label: Lower Level Floor Plan Image (Optional)
+        type: image
+      - name: lower_desc
+        label: Lower Level Description
+        type: text
+        required: true
+      - name: collections
+        label: Collection & Facility Items
+        type: object
+        list: true
+        fields:
+          - name: tab
+            label: Section Tab
+            type: select
+            required: true
+            options:
+              values:
+                - value: books
+                  label: Books
+                - value: periodicals
+                  label: Periodicals
+                - value: multimedia
+                  label: Multimedia
+                - value: archives
+                  label: Archives
+                - value: facilities
+                  label: Services & Facilities
+          - name: title
+            label: Item Title
+            type: string
+            required: true
+          - name: desc
+            label: Description
+            type: text
+            required: true
+
+  - name: about
+    label: About & Library History
+    type: file
+    path: data/about.json
+    fields:
+      - name: overview_en
+        label: Library Overview (English)
+        type: text
+        required: true
+      - name: overview_zh
+        label: Library Overview (Chinese - Optional)
+        type: text
+      - name: overview_ms
+        label: Library Overview (Bahasa Malaysia - Optional)
+        type: text
+      - name: purpose_en
+        label: Statement of Purpose (English)
+        type: text
+        required: true
+      - name: purpose_zh
+        label: Statement of Purpose (Chinese - Optional)
+        type: text
+      - name: purpose_ms
+        label: Statement of Purpose (Bahasa Malaysia - Optional)
+        type: text
+      - name: timeline
+        label: History Timeline
+        type: object
+        list: true
+        fields:
+          - name: year
+            label: Year
+            type: string
+            required: true
+          - name: text_en
+            label: Milestone Description (English)
+            type: text
+            required: true
+          - name: text_zh
+            label: Milestone Description (Chinese - Optional)
+            type: text
+          - name: text_ms
+            label: Milestone Description (Bahasa Malaysia - Optional)
             type: text
