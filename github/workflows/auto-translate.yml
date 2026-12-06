@@ -13,7 +13,6 @@ permissions:
 jobs:
   translate:
     runs-on: ubuntu-latest
-    # Prevent infinite loop when this bot commits translated JSON back to main
     if: "!startsWith(github.event.head_commit.message, 'chore(i18n): auto-translate')"
 
     steps:
