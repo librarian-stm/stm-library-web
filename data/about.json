@@ -53,7 +53,9 @@
     },
     {
       "year": "Yesterday",
-      "text_en": "Glasses"
+      "text_en": "Glasses",
+      "text_zh": "眼鏡",
+      "text_ms": "Kaca Mata"
     }
   ]
 }
