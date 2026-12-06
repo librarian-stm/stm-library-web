@@ -25,15 +25,72 @@ content:
         label: Show Site-Wide Emergency Banner
         type: boolean
         default: false
-      - name: banner_en
-        label: Emergency Banner Text (English)
-        type: string
-      - name: banner_zh
-        label: Emergency Banner Text (Chinese - Optional)
-        type: string
-      - name: banner_ms
-        label: Emergency Banner Text (Bahasa Malaysia - Optional)
-        type: string
+      - name: banner_paragraphs
+        label: Emergency Banner Paragraphs
+        type: object
+        list: true
+        fields:
+          - name: text_en
+            label: Paragraph (English)
+            type: text
+          - name: text_zh
+            label: Paragraph (Chinese - Auto-Translated if Blank)
+            type: text
+          - name: text_ms
+            label: Paragraph (Bahasa Malaysia - Auto-Translated if Blank)
+            type: text
+          - name: style
+            label: Text Style
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: bold
+                  label: Bold
+                - value: italic
+                  label: Italic
+                - value: callout
+                  label: Highlight Box
+          - name: size
+            label: Font Size
+            type: select
+            default: normal
+            options:
+              values:
+                - value: sm
+                  label: Small
+                - value: normal
+                  label: Normal
+                - value: lg
+                  label: Large
+                - value: xl
+                  label: Extra Large
+          - name: color
+            label: Text Color
+            type: select
+            default: default
+            options:
+              values:
+                - value: default
+                  label: Default (Dark Charcoal)
+                - value: stm
+                  label: STM Crimson (#8B1E24)
+                - value: gold
+                  label: Gold Accent (#B8860B)
+                - value: muted
+                  label: Muted Grey
+          - name: align
+            label: Alignment
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: Left
+                - value: center
+                  label: Center
       - name: hero_title_en
         label: Homepage Title (English)
         type: string
@@ -44,16 +101,73 @@ content:
       - name: hero_title_ms
         label: Homepage Title (Bahasa Malaysia - Optional)
         type: string
-      - name: hero_sub_en
-        label: Homepage Subtitle (English)
-        type: text
-        required: true
-      - name: hero_sub_zh
-        label: Homepage Subtitle (Chinese - Optional)
-        type: text
-      - name: hero_sub_ms
-        label: Homepage Subtitle (Bahasa Malaysia - Optional)
-        type: text
+      - name: hero_sub_paragraphs
+        label: Homepage Subtitle Paragraphs
+        type: object
+        list: true
+        fields:
+          - name: text_en
+            label: Paragraph (English)
+            type: text
+            required: true
+          - name: text_zh
+            label: Paragraph (Chinese - Auto-Translated if Blank)
+            type: text
+          - name: text_ms
+            label: Paragraph (Bahasa Malaysia - Auto-Translated if Blank)
+            type: text
+          - name: style
+            label: Text Style
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: bold
+                  label: Bold
+                - value: italic
+                  label: Italic
+                - value: callout
+                  label: Highlight Box
+          - name: size
+            label: Font Size
+            type: select
+            default: normal
+            options:
+              values:
+                - value: sm
+                  label: Small
+                - value: normal
+                  label: Normal
+                - value: lg
+                  label: Large
+                - value: xl
+                  label: Extra Large
+          - name: color
+            label: Text Color
+            type: select
+            default: default
+            options:
+              values:
+                - value: default
+                  label: Default (Dark Charcoal)
+                - value: stm
+                  label: STM Crimson (#8B1E24)
+                - value: gold
+                  label: Gold Accent (#B8860B)
+                - value: muted
+                  label: Muted Grey
+          - name: align
+            label: Alignment
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: Left
+                - value: center
+                  label: Center
       - name: hours_semester_en
         label: Semester Hours (English)
         type: string
@@ -84,16 +198,73 @@ content:
       - name: hours_night_ms
         label: Night Opening Hours (Bahasa Malaysia - Optional)
         type: string
-      - name: hours_note_en
-        label: Closure Note (English)
-        type: text
-        required: true
-      - name: hours_note_zh
-        label: Closure Note (Chinese - Optional)
-        type: text
-      - name: hours_note_ms
-        label: Closure Note (Bahasa Malaysia - Optional)
-        type: text
+      - name: hours_note_paragraphs
+        label: Closure Note Paragraphs
+        type: object
+        list: true
+        fields:
+          - name: text_en
+            label: Paragraph (English)
+            type: text
+            required: true
+          - name: text_zh
+            label: Paragraph (Chinese - Auto-Translated if Blank)
+            type: text
+          - name: text_ms
+            label: Paragraph (Bahasa Malaysia - Auto-Translated if Blank)
+            type: text
+          - name: style
+            label: Text Style
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: bold
+                  label: Bold
+                - value: italic
+                  label: Italic
+                - value: callout
+                  label: Highlight Box
+          - name: size
+            label: Font Size
+            type: select
+            default: normal
+            options:
+              values:
+                - value: sm
+                  label: Small
+                - value: normal
+                  label: Normal
+                - value: lg
+                  label: Large
+                - value: xl
+                  label: Extra Large
+          - name: color
+            label: Text Color
+            type: select
+            default: default
+            options:
+              values:
+                - value: default
+                  label: Default (Dark Charcoal)
+                - value: stm
+                  label: STM Crimson (#8B1E24)
+                - value: gold
+                  label: Gold Accent (#B8860B)
+                - value: muted
+                  label: Muted Grey
+          - name: align
+            label: Alignment
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: Left
+                - value: center
+                  label: Center
       - name: address
         label: Library Address
         type: string
@@ -124,9 +295,72 @@ content:
         label: STM Main Website URL
         type: string
         required: true
-      - name: ai_extra_faq
-        label: AI Assistant Extra Knowledge / FAQ (English)
-        type: text
+      - name: ai_extra_faq_paragraphs
+        label: AI Assistant Extra FAQ Paragraphs (English)
+        type: object
+        list: true
+        fields:
+          - name: text_en
+            label: Paragraph (English)
+            type: text
+          - name: text_zh
+            label: Paragraph (Chinese - Auto-Translated if Blank)
+            type: text
+          - name: text_ms
+            label: Paragraph (Bahasa Malaysia - Auto-Translated if Blank)
+            type: text
+          - name: style
+            label: Text Style
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: bold
+                  label: Bold
+                - value: italic
+                  label: Italic
+                - value: callout
+                  label: Highlight Box
+          - name: size
+            label: Font Size
+            type: select
+            default: normal
+            options:
+              values:
+                - value: sm
+                  label: Small
+                - value: normal
+                  label: Normal
+                - value: lg
+                  label: Large
+                - value: xl
+                  label: Extra Large
+          - name: color
+            label: Text Color
+            type: select
+            default: default
+            options:
+              values:
+                - value: default
+                  label: Default (Dark Charcoal)
+                - value: stm
+                  label: STM Crimson (#8B1E24)
+                - value: gold
+                  label: Gold Accent (#B8860B)
+                - value: muted
+                  label: Muted Grey
+          - name: align
+            label: Alignment
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: Left
+                - value: center
+                  label: Center
 
   - name: portals
     label: Homepage Quick Access Portals
@@ -143,11 +377,11 @@ content:
             type: boolean
             default: true
           - name: icon
-            label: Emoji Icon (e.g. 🪪, 🌐, 🏛️)
+            label: Emoji Icon
             type: string
             required: true
           - name: badge
-            label: Optional Badge (e.g. OpenAthens, New)
+            label: Optional Badge
             type: string
           - name: title_en
             label: Title (English)
@@ -159,18 +393,75 @@ content:
           - name: title_ms
             label: Title (Bahasa Malaysia - Optional)
             type: string
-          - name: desc_en
-            label: Description (English)
+      - name: desc_paragraphs
+        label: Description Paragraphs
+        type: object
+        list: true
+        fields:
+          - name: text_en
+            label: Paragraph (English)
             type: text
             required: true
-          - name: desc_zh
-            label: Description (Chinese - Optional)
+          - name: text_zh
+            label: Paragraph (Chinese - Auto-Translated if Blank)
             type: text
-          - name: desc_ms
-            label: Description (Bahasa Malaysia - Optional)
+          - name: text_ms
+            label: Paragraph (Bahasa Malaysia - Auto-Translated if Blank)
             type: text
+          - name: style
+            label: Text Style
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: bold
+                  label: Bold
+                - value: italic
+                  label: Italic
+                - value: callout
+                  label: Highlight Box
+          - name: size
+            label: Font Size
+            type: select
+            default: normal
+            options:
+              values:
+                - value: sm
+                  label: Small
+                - value: normal
+                  label: Normal
+                - value: lg
+                  label: Large
+                - value: xl
+                  label: Extra Large
+          - name: color
+            label: Text Color
+            type: select
+            default: default
+            options:
+              values:
+                - value: default
+                  label: Default (Dark Charcoal)
+                - value: stm
+                  label: STM Crimson (#8B1E24)
+                - value: gold
+                  label: Gold Accent (#B8860B)
+                - value: muted
+                  label: Muted Grey
+          - name: align
+            label: Alignment
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: Left
+                - value: center
+                  label: Center
           - name: url
-            label: Link URL (Internal e.g. pages/guide.html or External https://...)
+            label: Link URL
             type: string
             required: true
           - name: external
@@ -193,10 +484,10 @@ content:
             type: boolean
             default: true
           - name: publish_date
-            label: Auto-Show From Date (Optional, YYYY-MM-DD)
+            label: Auto-Show From Date (Optional)
             type: date
           - name: expiry_date
-            label: Auto-Hide After Date (Optional, YYYY-MM-DD)
+            label: Auto-Hide After Date (Optional)
             type: date
           - name: title_en
             label: Title (English)
@@ -208,16 +499,73 @@ content:
           - name: title_ms
             label: Title (Bahasa Malaysia - Optional)
             type: string
-          - name: body_en
-            label: Content (English)
+      - name: body_paragraphs
+        label: Content Paragraphs
+        type: object
+        list: true
+        fields:
+          - name: text_en
+            label: Paragraph (English)
             type: text
             required: true
-          - name: body_zh
-            label: Content (Chinese - Optional)
+          - name: text_zh
+            label: Paragraph (Chinese - Auto-Translated if Blank)
             type: text
-          - name: body_ms
-            label: Content (Bahasa Malaysia - Optional)
+          - name: text_ms
+            label: Paragraph (Bahasa Malaysia - Auto-Translated if Blank)
             type: text
+          - name: style
+            label: Text Style
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: bold
+                  label: Bold
+                - value: italic
+                  label: Italic
+                - value: callout
+                  label: Highlight Box
+          - name: size
+            label: Font Size
+            type: select
+            default: normal
+            options:
+              values:
+                - value: sm
+                  label: Small
+                - value: normal
+                  label: Normal
+                - value: lg
+                  label: Large
+                - value: xl
+                  label: Extra Large
+          - name: color
+            label: Text Color
+            type: select
+            default: default
+            options:
+              values:
+                - value: default
+                  label: Default (Dark Charcoal)
+                - value: stm
+                  label: STM Crimson (#8B1E24)
+                - value: gold
+                  label: Gold Accent (#B8860B)
+                - value: muted
+                  label: Muted Grey
+          - name: align
+            label: Alignment
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: Left
+                - value: center
+                  label: Center
 
   - name: closures
     label: Library Closures & Holidays
@@ -225,7 +573,7 @@ content:
     path: data/closures.json
     fields:
       - name: year
-        label: Academic Year (e.g. 2026-2027)
+        label: Academic Year
         type: string
         required: true
       - name: dates
@@ -234,23 +582,80 @@ content:
         list: true
         fields:
           - name: start
-            label: Start Date (YYYY-MM-DD)
+            label: Start Date
             type: date
             required: true
           - name: end
-            label: End Date (YYYY-MM-DD)
+            label: End Date
             type: date
             required: true
-          - name: reason_en
-            label: Reason (English)
-            type: string
+      - name: reason_paragraphs
+        label: Reason Paragraphs
+        type: object
+        list: true
+        fields:
+          - name: text_en
+            label: Paragraph (English)
+            type: text
             required: true
-          - name: reason_zh
-            label: Reason (Chinese - Optional)
-            type: string
-          - name: reason_ms
-            label: Reason (Bahasa Malaysia - Optional)
-            type: string
+          - name: text_zh
+            label: Paragraph (Chinese - Auto-Translated if Blank)
+            type: text
+          - name: text_ms
+            label: Paragraph (Bahasa Malaysia - Auto-Translated if Blank)
+            type: text
+          - name: style
+            label: Text Style
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: bold
+                  label: Bold
+                - value: italic
+                  label: Italic
+                - value: callout
+                  label: Highlight Box
+          - name: size
+            label: Font Size
+            type: select
+            default: normal
+            options:
+              values:
+                - value: sm
+                  label: Small
+                - value: normal
+                  label: Normal
+                - value: lg
+                  label: Large
+                - value: xl
+                  label: Extra Large
+          - name: color
+            label: Text Color
+            type: select
+            default: default
+            options:
+              values:
+                - value: default
+                  label: Default (Dark Charcoal)
+                - value: stm
+                  label: STM Crimson (#8B1E24)
+                - value: gold
+                  label: Gold Accent (#B8860B)
+                - value: muted
+                  label: Muted Grey
+          - name: align
+            label: Alignment
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: Left
+                - value: center
+                  label: Center
 
   - name: resources
     label: Electronic & Online Resources
@@ -279,17 +684,80 @@ content:
                 - value: cat
                   label: Other Library Catalogues
           - name: tag
-            label: Badge Label (e.g. Subscription, Repository)
+            label: Badge Label
             type: string
             required: true
           - name: name
             label: Resource Name
             type: string
             required: true
-          - name: desc
-            label: Short Description
+      - name: desc_paragraphs
+        label: Description Paragraphs
+        type: object
+        list: true
+        fields:
+          - name: text_en
+            label: Paragraph (English)
             type: text
             required: true
+          - name: text_zh
+            label: Paragraph (Chinese - Auto-Translated if Blank)
+            type: text
+          - name: text_ms
+            label: Paragraph (Bahasa Malaysia - Auto-Translated if Blank)
+            type: text
+          - name: style
+            label: Text Style
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: bold
+                  label: Bold
+                - value: italic
+                  label: Italic
+                - value: callout
+                  label: Highlight Box
+          - name: size
+            label: Font Size
+            type: select
+            default: normal
+            options:
+              values:
+                - value: sm
+                  label: Small
+                - value: normal
+                  label: Normal
+                - value: lg
+                  label: Large
+                - value: xl
+                  label: Extra Large
+          - name: color
+            label: Text Color
+            type: select
+            default: default
+            options:
+              values:
+                - value: default
+                  label: Default (Dark Charcoal)
+                - value: stm
+                  label: STM Crimson (#8B1E24)
+                - value: gold
+                  label: Gold Accent (#B8860B)
+                - value: muted
+                  label: Muted Grey
+          - name: align
+            label: Alignment
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: Left
+                - value: center
+                  label: Center
           - name: url
             label: Link URL
             type: string
@@ -338,17 +806,143 @@ content:
       - name: upper_image
         label: Upper Level Floor Plan Image (Optional)
         type: image
-      - name: upper_desc
-        label: Upper Level Description
-        type: text
-        required: true
+      - name: upper_desc_paragraphs
+        label: Upper Level Description Paragraphs
+        type: object
+        list: true
+        fields:
+          - name: text_en
+            label: Paragraph (English)
+            type: text
+            required: true
+          - name: text_zh
+            label: Paragraph (Chinese - Auto-Translated if Blank)
+            type: text
+          - name: text_ms
+            label: Paragraph (Bahasa Malaysia - Auto-Translated if Blank)
+            type: text
+          - name: style
+            label: Text Style
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: bold
+                  label: Bold
+                - value: italic
+                  label: Italic
+                - value: callout
+                  label: Highlight Box
+          - name: size
+            label: Font Size
+            type: select
+            default: normal
+            options:
+              values:
+                - value: sm
+                  label: Small
+                - value: normal
+                  label: Normal
+                - value: lg
+                  label: Large
+                - value: xl
+                  label: Extra Large
+          - name: color
+            label: Text Color
+            type: select
+            default: default
+            options:
+              values:
+                - value: default
+                  label: Default (Dark Charcoal)
+                - value: stm
+                  label: STM Crimson (#8B1E24)
+                - value: gold
+                  label: Gold Accent (#B8860B)
+                - value: muted
+                  label: Muted Grey
+          - name: align
+            label: Alignment
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: Left
+                - value: center
+                  label: Center
       - name: lower_image
         label: Lower Level Floor Plan Image (Optional)
         type: image
-      - name: lower_desc
-        label: Lower Level Description
-        type: text
-        required: true
+      - name: lower_desc_paragraphs
+        label: Lower Level Description Paragraphs
+        type: object
+        list: true
+        fields:
+          - name: text_en
+            label: Paragraph (English)
+            type: text
+            required: true
+          - name: text_zh
+            label: Paragraph (Chinese - Auto-Translated if Blank)
+            type: text
+          - name: text_ms
+            label: Paragraph (Bahasa Malaysia - Auto-Translated if Blank)
+            type: text
+          - name: style
+            label: Text Style
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: bold
+                  label: Bold
+                - value: italic
+                  label: Italic
+                - value: callout
+                  label: Highlight Box
+          - name: size
+            label: Font Size
+            type: select
+            default: normal
+            options:
+              values:
+                - value: sm
+                  label: Small
+                - value: normal
+                  label: Normal
+                - value: lg
+                  label: Large
+                - value: xl
+                  label: Extra Large
+          - name: color
+            label: Text Color
+            type: select
+            default: default
+            options:
+              values:
+                - value: default
+                  label: Default (Dark Charcoal)
+                - value: stm
+                  label: STM Crimson (#8B1E24)
+                - value: gold
+                  label: Gold Accent (#B8860B)
+                - value: muted
+                  label: Muted Grey
+          - name: align
+            label: Alignment
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: Left
+                - value: center
+                  label: Center
       - name: collections
         label: Collection & Facility Items
         type: object
@@ -374,36 +968,213 @@ content:
             label: Item Title
             type: string
             required: true
-          - name: desc
-            label: Description
+      - name: desc_paragraphs
+        label: Description Paragraphs
+        type: object
+        list: true
+        fields:
+          - name: text_en
+            label: Paragraph (English)
             type: text
             required: true
+          - name: text_zh
+            label: Paragraph (Chinese - Auto-Translated if Blank)
+            type: text
+          - name: text_ms
+            label: Paragraph (Bahasa Malaysia - Auto-Translated if Blank)
+            type: text
+          - name: style
+            label: Text Style
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: bold
+                  label: Bold
+                - value: italic
+                  label: Italic
+                - value: callout
+                  label: Highlight Box
+          - name: size
+            label: Font Size
+            type: select
+            default: normal
+            options:
+              values:
+                - value: sm
+                  label: Small
+                - value: normal
+                  label: Normal
+                - value: lg
+                  label: Large
+                - value: xl
+                  label: Extra Large
+          - name: color
+            label: Text Color
+            type: select
+            default: default
+            options:
+              values:
+                - value: default
+                  label: Default (Dark Charcoal)
+                - value: stm
+                  label: STM Crimson (#8B1E24)
+                - value: gold
+                  label: Gold Accent (#B8860B)
+                - value: muted
+                  label: Muted Grey
+          - name: align
+            label: Alignment
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: Left
+                - value: center
+                  label: Center
 
   - name: about
     label: About, History & Staff Directory
     type: file
     path: data/about.json
     fields:
-      - name: overview_en
-        label: Library Overview (English)
-        type: text
-        required: true
-      - name: overview_zh
-        label: Library Overview (Chinese - Optional)
-        type: text
-      - name: overview_ms
-        label: Library Overview (Bahasa Malaysia - Optional)
-        type: text
-      - name: purpose_en
-        label: Statement of Purpose (English)
-        type: text
-        required: true
-      - name: purpose_zh
-        label: Statement of Purpose (Chinese - Optional)
-        type: text
-      - name: purpose_ms
-        label: Statement of Purpose (Bahasa Malaysia - Optional)
-        type: text
+      - name: overview_paragraphs
+        label: Library Overview Paragraphs
+        type: object
+        list: true
+        fields:
+          - name: text_en
+            label: Paragraph (English)
+            type: text
+            required: true
+          - name: text_zh
+            label: Paragraph (Chinese - Auto-Translated if Blank)
+            type: text
+          - name: text_ms
+            label: Paragraph (Bahasa Malaysia - Auto-Translated if Blank)
+            type: text
+          - name: style
+            label: Text Style
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: bold
+                  label: Bold
+                - value: italic
+                  label: Italic
+                - value: callout
+                  label: Highlight Box
+          - name: size
+            label: Font Size
+            type: select
+            default: normal
+            options:
+              values:
+                - value: sm
+                  label: Small
+                - value: normal
+                  label: Normal
+                - value: lg
+                  label: Large
+                - value: xl
+                  label: Extra Large
+          - name: color
+            label: Text Color
+            type: select
+            default: default
+            options:
+              values:
+                - value: default
+                  label: Default (Dark Charcoal)
+                - value: stm
+                  label: STM Crimson (#8B1E24)
+                - value: gold
+                  label: Gold Accent (#B8860B)
+                - value: muted
+                  label: Muted Grey
+          - name: align
+            label: Alignment
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: Left
+                - value: center
+                  label: Center
+      - name: purpose_paragraphs
+        label: Statement of Purpose Paragraphs
+        type: object
+        list: true
+        fields:
+          - name: text_en
+            label: Paragraph (English)
+            type: text
+            required: true
+          - name: text_zh
+            label: Paragraph (Chinese - Auto-Translated if Blank)
+            type: text
+          - name: text_ms
+            label: Paragraph (Bahasa Malaysia - Auto-Translated if Blank)
+            type: text
+          - name: style
+            label: Text Style
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: bold
+                  label: Bold
+                - value: italic
+                  label: Italic
+                - value: callout
+                  label: Highlight Box
+          - name: size
+            label: Font Size
+            type: select
+            default: normal
+            options:
+              values:
+                - value: sm
+                  label: Small
+                - value: normal
+                  label: Normal
+                - value: lg
+                  label: Large
+                - value: xl
+                  label: Extra Large
+          - name: color
+            label: Text Color
+            type: select
+            default: default
+            options:
+              values:
+                - value: default
+                  label: Default (Dark Charcoal)
+                - value: stm
+                  label: STM Crimson (#8B1E24)
+                - value: gold
+                  label: Gold Accent (#B8860B)
+                - value: muted
+                  label: Muted Grey
+          - name: align
+            label: Alignment
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: Left
+                - value: center
+                  label: Center
       - name: staff
         label: Library Staff Directory
         type: object
@@ -429,13 +1200,70 @@ content:
             label: Year
             type: string
             required: true
+      - name: text_paragraphs
+        label: Milestone Description Paragraphs
+        type: object
+        list: true
+        fields:
           - name: text_en
-            label: Milestone Description (English)
+            label: Paragraph (English)
             type: text
             required: true
           - name: text_zh
-            label: Milestone Description (Chinese - Optional)
+            label: Paragraph (Chinese - Auto-Translated if Blank)
             type: text
           - name: text_ms
-            label: Milestone Description (Bahasa Malaysia - Optional)
+            label: Paragraph (Bahasa Malaysia - Auto-Translated if Blank)
             type: text
+          - name: style
+            label: Text Style
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: bold
+                  label: Bold
+                - value: italic
+                  label: Italic
+                - value: callout
+                  label: Highlight Box
+          - name: size
+            label: Font Size
+            type: select
+            default: normal
+            options:
+              values:
+                - value: sm
+                  label: Small
+                - value: normal
+                  label: Normal
+                - value: lg
+                  label: Large
+                - value: xl
+                  label: Extra Large
+          - name: color
+            label: Text Color
+            type: select
+            default: default
+            options:
+              values:
+                - value: default
+                  label: Default (Dark Charcoal)
+                - value: stm
+                  label: STM Crimson (#8B1E24)
+                - value: gold
+                  label: Gold Accent (#B8860B)
+                - value: muted
+                  label: Muted Grey
+          - name: align
+            label: Alignment
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: Left
+                - value: center
+                  label: Center
