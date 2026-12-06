@@ -6,11 +6,12 @@
   <title>Policy &amp; Membership — STM Library</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { theme: { extend: { colors: { stm: '#8B1E24', 'stm-dark': '#6E161B', gold: '#B8860B', surface: '#FAF9F6' } } } };</script>
+  <script src="/assets/js/blocks.js"></script>
 </head>
 <body class="bg-surface text-stone-800 pb-20 md:pb-0">
   <header class="bg-white/95 backdrop-blur border-b border-stone-200 sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="../index.html" class="flex items-center gap-3"><span class="w-9 h-9 rounded-lg bg-stm text-white font-extrabold flex items-center justify-center text-sm shadow-sm">STM</span><span class="font-bold text-stone-900 text-sm md:text-base" data-i18n="brand">STM Library</span></a>
+      <a href="../index.html" class="flex items-center gap-3"><span id="site-logo" class="flex items-center"><span class="w-9 h-9 rounded-lg bg-stm text-white font-extrabold flex items-center justify-center text-sm shadow-sm">STM</span></span><span class="font-bold text-stone-900 text-sm md:text-base" data-i18n="brand">STM Library</span></a>
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
         <a href="../index.html" class="hover:text-stm" data-i18n="nav_home">Home</a>
         <a href="guide.html" class="hover:text-stm" data-i18n="nav_guide">Guide</a>
@@ -77,7 +78,7 @@
     Promise.all([
       fetch('/data/policy.json').then(r => r.ok ? r.json() : null).catch(() => null),
       fetch('/data/settings.json').then(r => r.ok ? r.json() : null).catch(() => null)
-    ]).then(([p, s]) => { if (p) policyData = p; if (s && s.membership_url) document.getElementById('btn-member-link').href = s.membership_url; renderPolicy(); });
+    ]).then(([p, s]) => { if (p) policyData = p; if (s) { if (s.membership_url) document.getElementById('btn-member-link').href = s.membership_url; if (s.logo_image) stmRenderLogo('site-logo', s.logo_image); } renderPolicy(); });
   </script>
 </body>
 </html>

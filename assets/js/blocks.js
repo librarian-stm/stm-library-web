@@ -51,3 +51,15 @@ function stmPlainParagraphs(paragraphs, lang, fallbackText = "") {
   }
   return fallbackText || "";
 }
+
+function stmRenderLogo(containerId, logoImage) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  const fallbackHtml = `<span class="w-9 h-9 rounded-lg bg-stm text-white font-extrabold flex items-center justify-center text-sm shadow-sm">STM</span>`;
+  if (logoImage && logoImage.trim()) {
+    const safeSrc = logoImage.trim().replace(/"/g, "&quot;");
+    el.innerHTML = `<img src="${safeSrc}" alt="STM Library Logo" class="h-9 w-auto max-w-[140px] object-contain" onerror="this.parentElement.innerHTML='<span class=\'w-9 h-9 rounded-lg bg-stm text-white font-extrabold flex items-center justify-center text-sm shadow-sm\'>STM</span>'" />`;
+  } else {
+    el.innerHTML = fallbackHtml;
+  }
+}

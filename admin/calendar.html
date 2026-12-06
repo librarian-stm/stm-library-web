@@ -6,12 +6,13 @@
   <title>Closure Calendar Admin — STM Library</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { theme: { extend: { colors: { stm: '#8B1E24', 'stm-dark': '#6E161B', gold: '#B8860B', surface: '#FAF9F6' } } } };</script>
+  <script src="/assets/js/blocks.js"></script>
 </head>
 <body class="bg-surface text-stone-800 min-h-screen font-sans antialiased">
   <header class="bg-white border-b border-stone-200 sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-lg bg-stm text-white font-extrabold flex items-center justify-center text-sm">STM</span>
+        <span id="site-logo" class="flex items-center"><span class="w-9 h-9 rounded-lg bg-stm text-white font-extrabold flex items-center justify-center text-sm">STM</span></span>
         <div>
           <div class="font-bold text-stone-900 text-sm md:text-base">Library Closure Calendar Admin</div>
           <div class="text-[11px] text-stone-500">Click any date on the calendar to add or edit a holiday</div>
@@ -79,6 +80,7 @@
     </div>
   </main>
   <script>
+    fetch('/data/settings.json').then(r => r.ok ? r.json() : null).then(s => { if (s && s.logo_image) stmRenderLogo('site-logo', s.logo_image); }).catch(() => {});
     let adminPass = sessionStorage.getItem('stm_admin_pass') || '';
     let closuresPayload = { year: '2026-2027', dates: [] };
     let editingIndex = -1, dirty = false;

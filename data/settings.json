@@ -1,11 +1,12 @@
 {
+  "logo_image": "",
   "operating_mode": "vacation",
   "banner_active": false,
   "banner_paragraphs": [
     {
       "text_en": "Library Stock-Check in progress. Some borrowing services may be limited.",
-      "text_zh": "圖書館進行庫存盤點中，部分借閱服務可能受到限制。",
-      "text_ms": "Semakan Stok Perpustakaan sedang dijalankan. Sesetengah perkhidmatan pinjaman mungkin terhad.",
+      "text_zh": "",
+      "text_ms": "",
       "style": "bold",
       "size": "sm",
       "color": "default",
@@ -18,8 +19,8 @@
   "hero_sub_paragraphs": [
     {
       "text_en": "Equipping theological scholarship, ministry formation, and lifelong learning with curated print collections and digital resources.",
-      "text_zh": "裝備神學學術研究、牧職培訓及終身學習，提供精選的印刷藏品及數位資源。",
-      "text_ms": "Membekalkan ilmu teologi, pembentukan pelayanan, dan pembelajaran sepanjang hayat dengan koleksi cetak tercurated dan sumber digital.",
+      "text_zh": "",
+      "text_ms": "",
       "style": "normal",
       "size": "lg",
       "color": "default",
@@ -27,19 +28,19 @@
     }
   ],
   "hours_semester_en": "Mon–Fri, 8:30 AM – 5:30 PM",
-  "hours_semester_zh": "星期一至星期五，早上8:30 – 晚上5:30",
-  "hours_semester_ms": "Isnin–Jumaat, 8:30 PG – 5:30 PTG",
+  "hours_semester_zh": "",
+  "hours_semester_ms": "",
   "hours_vacation_en": "Mon–Fri, 8:30 AM – 5:30 PM (Closed 1:00–2:00 PM)",
-  "hours_vacation_zh": "星期一至星期五，早上8:30 – 下午5:30 （下午1:00–2:00休息）",
-  "hours_vacation_ms": "Isnin–Jumaat, 8:30 PG – 5:30 PT (Tutup 1:00–2:00 PT)",
+  "hours_vacation_zh": "",
+  "hours_vacation_ms": "",
   "hours_night_en": "Mon, Wed, Thu, 8:00 PM – 11:00 PM (as scheduled)",
-  "hours_night_zh": "星期一、星期三、星期四，8:00 PM – 11:00 PM（按預定時間）",
-  "hours_night_ms": "Isn, Rab, Kha, 8:00 ML – 11:00 ML (seperti yang dijadualkan)",
+  "hours_night_zh": "",
+  "hours_night_ms": "",
   "hours_note_paragraphs": [
     {
       "text_en": "Closed on weekends, public holidays & Mon 8:30–9:00 AM (Staff Devotions).",
-      "text_zh": "週末、公眾假期休館，星期一8:30–9:00 AM（員工團契禱告會）休館。",
-      "text_ms": "Ditutup pada hujung minggu, hari kelepasan am & Isnin 8:30–9:00 PG (Semadi Staf).",
+      "text_zh": "",
+      "text_ms": "",
       "style": "normal",
       "size": "sm",
       "color": "muted",
@@ -57,8 +58,8 @@
   "ai_extra_faq_paragraphs": [
     {
       "text_en": "Book Recommendation: Patrons can recommend new books at https://recommendation.stm.edu.my/.",
-      "text_zh": "書籍推薦：讀者可在 https://recommendation.stm.edu.my/ 網站推薦新書。",
-      "text_ms": "Cadangan Buku: Peminjam boleh mencadangkan buku baru di https://recommendation.stm.edu.my/.",
+      "text_zh": "",
+      "text_ms": "",
       "style": "normal",
       "size": "normal",
       "color": "default",
@@ -66,8 +67,8 @@
     },
     {
       "text_en": "Archives & Digital Repository: STM Library houses historical archives (including OMF Malaysia historical archives and Malaysian Methodist periodicals) and digital repository collections. Contact library@stm.edu.my to schedule an archival visit.",
-      "text_zh": "檔案館與數位儲藏庫：STM 圖書館收藏了歷史檔案（包括 OMF Malaysia 歷史檔案和馬來西亞衛理公會期刊）以及數位儲藏庫藏品。如需安排檔案館參觀，請聯繫 library@stm.edu.my 。",
-      "text_ms": "Arkib & Repositori Digital: Perpustakaan STM menempatkan arkib sejarah (termasuk arkib sejarah OMF Malaysia dan periodikal Methodist Malaysia) dan koleksi repositori digital. Hubungi library@stm.edu.my untuk menjadualkan lawatan arkib.",
+      "text_zh": "",
+      "text_ms": "",
       "style": "normal",
       "size": "normal",
       "color": "default",

@@ -12,7 +12,7 @@
   <div id="emergency-banner" class="hidden bg-amber-400 text-stone-950 py-2 px-4"></div>
   <header class="bg-white/95 backdrop-blur border-b border-stone-200 sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="../index.html" class="flex items-center gap-3"><span class="w-9 h-9 rounded-lg bg-stm text-white font-extrabold flex items-center justify-center text-sm shadow-sm">STM</span><span class="font-bold text-stone-900 text-sm md:text-base" data-i18n="brand">STM Library</span></a>
+      <a href="../index.html" class="flex items-center gap-3"><span id="site-logo" class="flex items-center"><span class="w-9 h-9 rounded-lg bg-stm text-white font-extrabold flex items-center justify-center text-sm shadow-sm">STM</span></span><span class="font-bold text-stone-900 text-sm md:text-base" data-i18n="brand">STM Library</span></a>
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
         <a href="../index.html" class="hover:text-stm" data-i18n="nav_home">Home</a>
         <a href="guide.html" class="hover:text-stm" data-i18n="nav_guide">Guide</a>
@@ -80,9 +80,11 @@
     };
     let lang = localStorage.getItem('stm_lib_lang') || 'en';
     let aboutData = { overview_paragraphs: [], purpose_paragraphs: [], staff: [], timeline: [] };
-    let settingsData = { banner_active: false, banner_paragraphs: [], address: "", phone: "", email: "", main_site_url: "#", hours_semester_en: "", hours_vacation_en: "", hours_night_en: "", hours_note_paragraphs: [] };
+    let settingsData = { logo_image: "", banner_active: false, banner_paragraphs: [], address: "", phone: "", email: "", main_site_url: "#", hours_semester_en: "", hours_vacation_en: "", hours_night_en: "", hours_note_paragraphs: [] };
 
     function renderAbout() {
+      stmRenderLogo('site-logo', settingsData.logo_image);
+
       const b = document.getElementById('emergency-banner');
       const bHtml = stmRenderParagraphs(settingsData.banner_paragraphs, lang, stmPickLang(settingsData, 'banner', lang));
       if (settingsData.banner_active && bHtml) { b.innerHTML = bHtml; b.classList.remove('hidden'); } else b.classList.add('hidden');
