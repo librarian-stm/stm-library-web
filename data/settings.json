@@ -52,8 +52,6 @@
   "email": "library@stm.edu.my",
   "opac_url": "https://libopac.stm.edu.my/",
   "membership_url": "https://libmembership.stm.edu.my/",
-  "archives_url": "pages/view.html?p=archives-guide",
-  "repository_url": "pages/resources.html",
   "main_site_url": "https://www.stm.edu.my/",
   "ai_extra_faq_paragraphs": [
     {
@@ -66,13 +64,15 @@
       "align": "left"
     },
     {
-      "text_en": "Archives & Digital Repository: STM Library houses historical archives (including OMF Malaysia historical archives and Malaysian Methodist periodicals) and digital repository collections. Contact library@stm.edu.my to schedule an archival visit.",
-      "text_zh": "檔案館與數位典藏：STM 圖書館收藏了歷史檔案（包括 OMF Malaysia 歷史檔案和馬來西亞衛理公會期刊）以及數位典藏文獻。若需安排檔案館參觀，請聯繫 library@stm.edu.my",
-      "text_ms": "Arkib & Repositori Digital: Perpustakaan STM menempatkan arkib sejarah (termasuk arkib sejarah OMF Malaysia dan periodikal Methodist Malaysia) dan koleksi repositori digital. Hubungi library@stm.edu.my untuk menjadualkan lawatan arkib.",
+      "text_en": "Archives & Digital Repository: STM Library houses historical archives and digital repository collections. Contact library@stm.edu.my to schedule an archival visit.",
+      "text_zh": "",
+      "text_ms": "",
       "style": "normal",
       "size": "normal",
       "color": "default",
       "align": "left"
     }
-  ]
+  ],
+  "archives_url": "pages/view.html?p=archives-guide",
+  "repository_url": "pages/resources.html"
 }
