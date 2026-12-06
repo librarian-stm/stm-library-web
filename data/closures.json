@@ -1,0 +1,82 @@
+{
+  "year": "2026-2027",
+  "dates": [
+    {
+      "start": "2026-12-21",
+      "end": "2026-12-24",
+      "reason_en": "Christmas Week (TBC)",
+      "reason_zh": "聖誕週（待定）",
+      "reason_ms": "Minggu Krismas (TBC)"
+    },
+    {
+      "start": "2026-12-25",
+      "end": "2026-12-25",
+      "reason_en": "Christmas Day",
+      "reason_zh": "聖誕節",
+      "reason_ms": "Hari Krismas"
+    },
+    {
+      "start": "2027-01-01",
+      "end": "2027-01-01",
+      "reason_en": "New Year's Day",
+      "reason_zh": "元旦",
+      "reason_ms": "Tahun Baru"
+    },
+    {
+      "start": "2027-01-06",
+      "end": "2027-01-06",
+      "reason_en": "Israk & Mikraj",
+      "reason_zh": "先知登宵節",
+      "reason_ms": "Israk & Mikraj"
+    },
+    {
+      "start": "2027-01-07",
+      "end": "2027-01-08",
+      "reason_en": "STM Annual Retreat (TBC)",
+      "reason_zh": "學院年度退修會（待定）",
+      "reason_ms": "Retret Tahunan STM (TBC)"
+    },
+    {
+      "start": "2027-01-14",
+      "end": "2027-01-14",
+      "reason_en": "NS Yang Dipertuan Besar's Birthday",
+      "reason_zh": "森美蘭州最高統治者華誕",
+      "reason_ms": "Hari Keputeraan Yang Dipertuan Besar NS"
+    },
+    {
+      "start": "2027-01-22",
+      "end": "2027-01-22",
+      "reason_en": "Thaipusam",
+      "reason_zh": "大寶森節",
+      "reason_ms": "Hari Thaipusam"
+    },
+    {
+      "start": "2027-02-08",
+      "end": "2027-02-08",
+      "reason_en": "Chinese New Year (Replacement)",
+      "reason_zh": "農曆新年（補假）",
+      "reason_ms": "Tahun Baru Cina (Cuti Ganti)"
+    },
+    {
+      "start": "2027-03-10",
+      "end": "2027-03-11",
+      "reason_en": "Hari Raya Aidilfitri",
+      "reason_zh": "開齋節",
+      "reason_ms": "Hari Raya Aidilfitri"
+    },
+    {
+      "start": "2027-03-18",
+      "end": "2027-03-18",
+      "reason_en": "STM Day of Prayer & Fasting",
+      "reason_zh": "學院禁食禱告日",
+      "reason_ms": "Hari Doa & Puasa STM"
+    },
+    {
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "reason_en": "Good Friday",
+      "reason_zh": "受難節",
+      "reason_ms": "Good Friday"
+    }
+  ]
+}

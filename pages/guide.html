@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide &amp; Collections — STM Library</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { stm: '#8B1E24', 'stm-dark': '#6E161B', gold: '#B8860B', surface: '#FAF9F6' } } } };
+  </script>
+</head>
+<body class="bg-surface text-stone-800 pb-20 md:pb-0">
+
+  <header class="bg-stm text-white sticky top-0 z-40 shadow">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="../index.html" class="font-bold text-lg flex items-center gap-2">
+        <span class="w-8 h-8 rounded bg-white text-stm font-extrabold flex items-center justify-center text-sm">STM</span>
+        <span data-i18n="brand">STM Library</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="../index.html" class="hover:text-amber-200" data-i18n="nav_home">Home</a>
+        <a href="guide.html" class="underline underline-offset-4" data-i18n="nav_guide">Guide &amp; Collections</a>
+        <a href="resources.html" class="hover:text-amber-200" data-i18n="nav_res">Resources</a>
+        <a href="policy.html" class="hover:text-amber-200" data-i18n="nav_policy">Policy &amp; Membership</a>
+        <a href="about.html" class="hover:text-amber-200" data-i18n="nav_about">About &amp; Contact</a>
+      </nav>
+      <div class="flex items-center gap-1 bg-stm-dark rounded-full p-1 text-xs font-semibold">
+        <button onclick="setLang('en')" id="btn-en" class="px-2.5 py-1 rounded-full">EN</button>
+        <button onclick="setLang('zh')" id="btn-zh" class="px-2.5 py-1 rounded-full">中文</button>
+        <button onclick="setLang('ms')" id="btn-ms" class="px-2.5 py-1 rounded-full">BM</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-10">
+    <div>
+      <h1 class="text-2xl md:text-3xl font-bold text-stm" data-i18n="title">Orientation, Floor Plan &amp; Collections</h1>
+      <p class="text-sm text-stone-600 mt-1" data-i18n="subtitle">Explore library levels, collection categories, facilities, and how to read DDC call numbers.</p>
+    </div>
+
+    <!-- Floor Plan -->
+    <section class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h2 class="text-lg font-bold text-stm" data-i18n="fp_title">Library Floor Plan</h2>
+        <div class="flex gap-2 text-xs font-semibold">
+          <button onclick="showFloor('upper')" id="fp-upper-btn" class="px-3 py-1.5 rounded-lg bg-stm text-white" data-i18n="fp_upper">Upper Level</button>
+          <button onclick="showFloor('lower')" id="fp-lower-btn" class="px-3 py-1.5 rounded-lg bg-stone-100 text-stone-700" data-i18n="fp_lower">Lower Level</button>
+        </div>
+      </div>
+      <div id="fp-upper" class="bg-stone-50 border border-dashed border-stone-300 rounded-xl p-6 text-center text-sm text-stone-600">
+        <!-- Replace with: <img src="../assets/images/floorplan-upper.png" alt="Upper Level Floor Plan" class="mx-auto rounded-lg" /> -->
+        <p class="font-bold text-stm mb-1">Upper Level Layout</p>
+        <p>Open Shelf Collection (Open Stacks), Study Carrels, Quiet Reading Areas &amp; Periodicals Back Issues.</p>
+      </div>
+      <div id="fp-lower" class="hidden bg-stone-50 border border-dashed border-stone-300 rounded-xl p-6 text-center text-sm text-stone-600">
+        <!-- Replace with: <img src="../assets/images/floorplan-lower.png" alt="Lower Level Floor Plan" class="mx-auto rounded-lg" /> -->
+        <p class="font-bold text-stm mb-1">Lower Level Layout</p>
+        <p>Circulation Desk, Reference Collection, Reserve Books (Red Spot), Current Periodicals, Theses, Library Office &amp; Multimedia.</p>
+      </div>
+    </section>
+
+    <!-- 5 Collection Tabs -->
+    <section class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+      <h2 class="text-lg font-bold text-stm mb-4" data-i18n="col_title">Collections &amp; Facilities</h2>
+      <div class="flex flex-wrap gap-2 mb-5 text-xs font-semibold">
+        <button onclick="showTab('books')" id="t-books" class="tab-btn px-3 py-2 rounded-lg bg-stm text-white">Books</button>
+        <button onclick="showTab('periodicals')" id="t-periodicals" class="tab-btn px-3 py-2 rounded-lg bg-stone-100 text-stone-700">Periodicals</button>
+        <button onclick="showTab('multimedia')" id="t-multimedia" class="tab-btn px-3 py-2 rounded-lg bg-stone-100 text-stone-700">Multimedia</button>
+        <button onclick="showTab('archives')" id="t-archives" class="tab-btn px-3 py-2 rounded-lg bg-stone-100 text-stone-700">Archives</button>
+        <button onclick="showTab('facilities')" id="t-facilities" class="tab-btn px-3 py-2 rounded-lg bg-stone-100 text-stone-700">Services &amp; Facilities</button>
+      </div>
+      <div id="tab-books" class="tab-panel grid md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-lg bg-surface border border-stone-200"><strong>Reference Collection (R)</strong><p class="text-stone-600 mt-1">Dictionaries, encyclopaedias, commentaries &amp; atlases for in-library use only.</p></div>
+        <div class="p-4 rounded-lg bg-surface border border-stone-200"><strong>Reserve Books (Red Spot) &amp; Current Course Notes</strong><p class="text-stone-600 mt-1">High-demand course readings kept behind the Circulation Desk for short-term loan.</p></div>
+        <div class="p-4 rounded-lg bg-surface border border-stone-200"><strong>Open Shelf Collection (Open Stacks)</strong><p class="text-stone-600 mt-1">Main circulating collection in English, Chinese, Bahasa Malaysia &amp; Tamil.</p></div>
+        <div class="p-4 rounded-lg bg-surface border border-stone-200"><strong>Theses, Grove Booklets, Fiction &amp; Other Books</strong><p class="text-stone-600 mt-1">STM student theses, Grove Series booklets, Christian fiction, and special donations.</p></div>
+      </div>
+      <div id="tab-periodicals" class="tab-panel hidden grid md:grid-cols-3 gap-4 text-sm">
+        <div class="p-4 rounded-lg bg-surface border border-stone-200"><strong>Current Periodicals</strong><p class="text-stone-600 mt-1">Latest issues of theological journals and magazines displayed on sloped shelves.</p></div>
+        <div class="p-4 rounded-lg bg-surface border border-stone-200"><strong>Back Issues &amp; Bound Volumes</strong><p class="text-stone-600 mt-1">Archived journal volumes arranged alphabetically by title for reference use.</p></div>
+        <div class="p-4 rounded-lg bg-surface border border-stone-200"><strong>News Clippings &amp; Past Course Notes</strong><p class="text-stone-600 mt-1">Vertical files containing church history clippings, articles, and past notes.</p></div>
+      </div>
+      <div id="tab-multimedia" class="tab-panel hidden grid md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-lg bg-surface border border-stone-200"><strong>Audio &amp; Visual Resources</strong><p class="text-stone-600 mt-1">CDs, DVDs, and recorded lectures available upon request at the Circulation Desk.</p></div>
+        <div class="p-4 rounded-lg bg-surface border border-stone-200"><strong>Electronic &amp; Digital Resources</strong><p class="text-stone-600 mt-1">Subscribed e-journals, HyRead Chinese e-books, and OpenAthens remote access.</p></div>
+      </div>
+      <div id="tab-archives" class="tab-panel hidden text-sm p-4 rounded-lg bg-surface border border-stone-200">
+        <strong>Archival Collection</strong>
+        <p class="text-stone-600 mt-1">Historical records of Christianity in Malaysia, denomination conference journals, and rare periodicals. Access is by appointment with the Librarian.</p>
+      </div>
+      <div id="tab-facilities" class="tab-panel hidden grid md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-lg bg-surface border border-stone-200"><strong>Circulation Desk &amp; Library Office</strong><p class="text-stone-600 mt-1">Borrowing, returns, renewals, Red Spot requests, and reference inquiries.</p></div>
+        <div class="p-4 rounded-lg bg-surface border border-stone-200">
