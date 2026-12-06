@@ -1,0 +1,73 @@
+settings:
+  hide: true
+
+media:
+  input: assets/images
+  output: /assets/images
+
+content:
+  - name: closures
+    label: 閉館與午休日期 (Closures)
+    type: file
+    path: data/closures.json
+    fields:
+      - name: year
+        label: 學年度 (例如 2026-2027)
+        type: string
+        required: true
+      - name: dates
+        label: 閉館日期清單
+        type: object
+        list: true
+        fields:
+          - name: start
+            label: 開始日期 (YYYY-MM-DD)
+            type: date
+            required: true
+          - name: end
+            label: 結束日期 (YYYY-MM-DD)
+            type: date
+            required: true
+          - name: reason_en
+            label: 英文事由 (EN)
+            type: string
+            required: true
+          - name: reason_zh
+            label: 中文事由 (ZH)
+            type: string
+            required: true
+          - name: reason_ms
+            label: 馬來文事由 (BM)
+            type: string
+            required: true
+
+  - name: notices
+    label: 最新公告 (Notices)
+    type: file
+    path: data/notices.json
+    fields:
+      - name: items
+        label: 公告列表
+        type: object
+        list: true
+        fields:
+          - name: active
+            label: 顯示於首頁
+            type: boolean
+            default: true
+          - name: pinned
+            label: 置頂重要公告
+            type: boolean
+            default: false
+          - name: title_en
+            label: 標題 (EN)
+            type: string
+          - name: title_zh
+            label: 標題 (中文)
+            type: string
+          - name: body_en
+            label: 內容 (EN)
+            type: text
+          - name: body_zh
+            label: 內容 (中文)
+            type: text
