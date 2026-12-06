@@ -7,8 +7,8 @@
       "desc_paragraphs": [
         {
           "text_en": "Full-text theological journals and research articles (OpenAthens login required).",
-          "text_zh": "",
-          "text_ms": "",
+          "text_zh": "全文神學期刊及研究文章（需使用OpenAthens登入）",
+          "text_ms": "Jurnal teologi penuh teks dan artikel penyelidikan (log masuk OpenAthens diperlukan).",
           "style": "normal",
           "size": "sm",
           "color": "muted",
@@ -24,8 +24,8 @@
       "desc_paragraphs": [
         {
           "text_en": "Chinese theological and general e-books accessible via OpenAthens.",
-          "text_zh": "",
-          "text_ms": "",
+          "text_zh": "透過OpenAthens存取的中文神學及一般電子書。",
+          "text_ms": "Buku elektronik teologi dan umum dalam bahasa Cina yang boleh diakses melalui OpenAthens.",
           "style": "normal",
           "size": "sm",
           "color": "muted",
@@ -41,8 +41,8 @@
       "desc_paragraphs": [
         {
           "text_en": "Historical records of Christianity in Malaysia, OMF Malaysia archives, and Methodist periodicals.",
-          "text_zh": "",
-          "text_ms": "",
+          "text_zh": "馬來西亞基督教的歷史記錄，OMF Malaysia檔案館，以及循道宗期刊。",
+          "text_ms": "Rekod sejarah Kristian di Malaysia, arkib OMF Malaysia, dan periodikal Methodist.",
           "style": "normal",
           "size": "sm",
           "color": "muted",
@@ -58,8 +58,8 @@
       "desc_paragraphs": [
         {
           "text_en": "Institutional digital repository for STM theses, conference records, and digitized periodicals.",
-          "text_zh": "",
-          "text_ms": "",
+          "text_zh": "STM 機構數位典藏庫，收藏STM論文、會議記錄及數位化期刊。",
+          "text_ms": "Repoitori digital institusi untuk tesis STM, rekod persidangan, dan periodikal digital.",
           "style": "normal",
           "size": "sm",
           "color": "muted",
@@ -75,8 +75,8 @@
       "desc_paragraphs": [
         {
           "text_en": "Free classic Christian books, church fathers, and study materials.",
-          "text_zh": "",
-          "text_ms": "",
+          "text_zh": "免費的經典基督教書籍、教會先賢著作及研讀資料。",
+          "text_ms": "Buku-buku klasik Kristian percuma, bapa gereja, dan bahan kajian.",
           "style": "normal",
           "size": "sm",
           "color": "muted",
@@ -92,8 +92,8 @@
       "desc_paragraphs": [
         {
           "text_en": "Chinese theological journals, Bible study tools, and open-access Chinese scholarship.",
-          "text_zh": "",
-          "text_ms": "",
+          "text_zh": "中國神學期刊、聖經研讀工具及開放存取的中國學術研究",
+          "text_ms": "Jurnal teologi Cina, alat kajian Alkitab, dan karya ilmiah terbuka Cina.",
           "style": "normal",
           "size": "sm",
           "color": "muted",
@@ -109,8 +109,8 @@
       "desc_paragraphs": [
         {
           "text_en": "Online Bahasa Malaysia dictionary (DBP PRPM) and free Malay theological resources.",
-          "text_zh": "",
-          "text_ms": "",
+          "text_zh": "線上巴哈沙馬來語字典（DBP PRPM）及免費馬來神學資源。",
+          "text_ms": "Kamus dalam talian Bahasa Malaysia (DBP PRPM) dan sumber teologi Melayu percuma.",
           "style": "normal",
           "size": "sm",
           "color": "muted",
@@ -126,8 +126,8 @@
       "desc_paragraphs": [
         {
           "text_en": "The Star, Sin Chew Daily, Berita Harian, and Christian news magazines.",
-          "text_zh": "",
-          "text_ms": "",
+          "text_zh": "星報，星洲日報，伯尼特日報，以及基督教新聞雜誌。",
+          "text_ms": "The Star, Sin Chew Daily, Berita Harian, dan majalah berita Kristian.",
           "style": "normal",
           "size": "sm",
           "color": "muted",
@@ -143,8 +143,8 @@
       "desc_paragraphs": [
         {
           "text_en": "Search national and Malaysian university library catalogues.",
-          "text_zh": "",
-          "text_ms": "",
+          "text_zh": "搜尋全國及馬來西亞大學圖書館目錄。",
+          "text_ms": "Cari katalog perpustakaan universiti kebangsaan dan Malaysia.",
           "style": "normal",
           "size": "sm",
           "color": "muted",
@@ -160,8 +160,8 @@
       "desc_paragraphs": [
         {
           "text_en": "Trinity Theological College, Singapore Bible College, and NLB catalogues.",
-          "text_zh": "",
-          "text_ms": "",
+          "text_zh": "三一神學院、Singapore Bible College及NLB目錄。",
+          "text_ms": "Katalog Trinity Theological College, Singapore Bible College, dan NLB.",
           "style": "normal",
           "size": "sm",
           "color": "muted",
@@ -177,8 +177,8 @@
       "desc_paragraphs": [
         {
           "text_en": "Search library collections worldwide across thousands of institutions.",
-          "text_zh": "",
-          "text_ms": "",
+          "text_zh": "透過數千個機構搜索全球圖書館藏書。",
+          "text_ms": "Cari koleksi perpustakaan di seluruh dunia merentasi ribuan institusi.",
           "style": "normal",
           "size": "sm",
           "color": "muted",

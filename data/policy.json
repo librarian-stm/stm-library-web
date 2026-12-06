@@ -23,6 +23,18 @@
     "Reference books (R), periodicals, and theses are for in-library use only.",
     "Borrowers are responsible for returning items on time; overdue fines apply for late returns."
   ],
-  "rules_zh": [],
-  "rules_ms": []
+  "rules_zh": [
+    "所有閱讀區域必須保持靜默，手機必須設為靜音模式。",
+    "食物和飲料嚴格禁止在圖書館內消費。",
+    "手提袋、雨傘及個人物品必須放在外面的指定掛物架上。",
+    "參考書籍（R）、期刊和論文僅供館內使用。",
+    "借閱者須負責按時歸還圖書資料，逾期歸還將會被收取罰款。"
+  ],
+  "rules_ms": [
+    "Kesunyian harus dipraktekan di semua kawasan bacaan; telefon bimbit mesti dikekalkan dalam mod senyap.",
+    "Makanan dan minuman adalah dilarang secara ketat di dalam perpustakaan.",
+    "Beg, payung, dan barangan peribadi hendaklah diletakkan di rak beg yang ditetapkan di luar.",
+    "Buku rujukan (R), penerbitan berkala, dan tesis adalah untuk kegunaan di dalam perpustakaan sahaja.",
+    "Peminjam bertanggungjawab untuk mengembalikan bahan pada masa yang ditetapkan; denda lewat dikenaan untuk pengembalian lewat."
+  ]
 }
