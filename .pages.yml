@@ -7,10 +7,33 @@ media:
 
 content:
   - name: settings
-    label: Site Settings, Hours & Contact
+    label: Site Settings, Hours & Alerts
     type: file
     path: data/settings.json
     fields:
+      - name: operating_mode
+        label: Current Operating Mode (Controls Live Status Badge)
+        type: select
+        required: true
+        options:
+          values:
+            - value: semester
+              label: Semester Mode (Open 8:30 AM - 5:30 PM)
+            - value: vacation
+              label: Vacation Mode (Closed 1:00 PM - 2:00 PM for Lunch)
+      - name: banner_active
+        label: Show Site-Wide Emergency Banner
+        type: boolean
+        default: false
+      - name: banner_en
+        label: Emergency Banner Text (English)
+        type: string
+      - name: banner_zh
+        label: Emergency Banner Text (Chinese - Optional)
+        type: string
+      - name: banner_ms
+        label: Emergency Banner Text (Bahasa Malaysia - Optional)
+        type: string
       - name: hero_title_en
         label: Homepage Title (English)
         type: string
@@ -91,13 +114,72 @@ content:
         label: Online Membership Portal URL
         type: string
         required: true
+      - name: archives_url
+        label: Archives Portal URL
+        type: string
+      - name: repository_url
+        label: Digital Repository URL
+        type: string
       - name: main_site_url
         label: STM Main Website URL
         type: string
         required: true
+      - name: ai_extra_faq
+        label: AI Assistant Extra Knowledge / FAQ (English)
+        type: text
+
+  - name: portals
+    label: Homepage Quick Access Portals
+    type: file
+    path: data/portals.json
+    fields:
+      - name: items
+        label: Portal Cards
+        type: object
+        list: true
+        fields:
+          - name: active
+            label: Show on Homepage
+            type: boolean
+            default: true
+          - name: icon
+            label: Emoji Icon (e.g. 🪪, 🌐, 🏛️)
+            type: string
+            required: true
+          - name: badge
+            label: Optional Badge (e.g. OpenAthens, New)
+            type: string
+          - name: title_en
+            label: Title (English)
+            type: string
+            required: true
+          - name: title_zh
+            label: Title (Chinese - Optional)
+            type: string
+          - name: title_ms
+            label: Title (Bahasa Malaysia - Optional)
+            type: string
+          - name: desc_en
+            label: Description (English)
+            type: text
+            required: true
+          - name: desc_zh
+            label: Description (Chinese - Optional)
+            type: text
+          - name: desc_ms
+            label: Description (Bahasa Malaysia - Optional)
+            type: text
+          - name: url
+            label: Link URL (Internal e.g. pages/guide.html or External https://...)
+            type: string
+            required: true
+          - name: external
+            label: Open in New Tab
+            type: boolean
+            default: false
 
   - name: notices
-    label: Homepage Notices
+    label: Homepage Notices (Auto-Schedule)
     type: file
     path: data/notices.json
     fields:
@@ -110,10 +192,12 @@ content:
             label: Show on Homepage
             type: boolean
             default: true
-          - name: pinned
-            label: Pin as Important Notice
-            type: boolean
-            default: false
+          - name: publish_date
+            label: Auto-Show From Date (Optional, YYYY-MM-DD)
+            type: date
+          - name: expiry_date
+            label: Auto-Hide After Date (Optional, YYYY-MM-DD)
+            type: date
           - name: title_en
             label: Title (English)
             type: string
@@ -186,6 +270,8 @@ content:
               values:
                 - value: sub
                   label: STM Subscriptions
+                - value: arch
+                  label: Archives & Digital Repository
                 - value: free
                   label: Free Resources (EN/ZH/BM)
                 - value: news
@@ -193,7 +279,7 @@ content:
                 - value: cat
                   label: Other Library Catalogues
           - name: tag
-            label: Badge Label (e.g. Subscription, Free · EN)
+            label: Badge Label (e.g. Subscription, Repository)
             type: string
             required: true
           - name: name
@@ -294,7 +380,7 @@ content:
             required: true
 
   - name: about
-    label: About & Library History
+    label: About, History & Staff Directory
     type: file
     path: data/about.json
     fields:
@@ -318,6 +404,22 @@ content:
       - name: purpose_ms
         label: Statement of Purpose (Bahasa Malaysia - Optional)
         type: text
+      - name: staff
+        label: Library Staff Directory
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Staff Name
+            type: string
+            required: true
+          - name: role
+            label: Job Title / Role
+            type: string
+            required: true
+          - name: email
+            label: Email (Optional)
+            type: string
       - name: timeline
         label: History Timeline
         type: object
