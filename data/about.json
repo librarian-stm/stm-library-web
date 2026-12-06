@@ -2,8 +2,8 @@
   "overview_paragraphs": [
     {
       "text_en": "The Seminari Theoloji Malaysia (STM) Library serves the teaching, learning, and research needs of STM faculty, students, alumni, and the wider Malaysian church community, with over 60,000 volumes in English, Chinese, Bahasa Malaysia, and Tamil.",
-      "text_zh": "馬來西亞神學研修院（Seminari Theoloji Malaysia, STM）圖書館為STM的教師、學生、校友及馬來西亞更廣泛的教會社群提供教學、學習及研究的資源，館藏超過六萬冊，包括英文、中文、馬來文（Bahasa Malaysia）及淡米爾文（Tamil）等語言的書籍。",
-      "text_ms": "Perpustakaan Seminari Theoloji Malaysia (STM) berkhidmat untuk memenuhi keperluan pengajaran, pembelajaran, dan penyelidikan bagi fakulti, pelajar, alumni STM, serta masyarakat gereja Malaysia yang lebih luas, dengan lebih daripada 60,000 jilid dalam bahasa Inggeris, Cina, Bahasa Malaysia, dan Tamil.",
+      "text_zh": "",
+      "text_ms": "",
       "style": "normal",
       "size": "normal",
       "color": "default",
@@ -11,8 +11,8 @@
     },
     {
       "text_en": "In line with STM's mission and objectives, the Library provides print and electronic resources, quiet study spaces, and archival collections supporting theological education, pastoral ministry, and research on Malaysian church and mission history.",
-      "text_zh": "與STM的使命和目標相符，圖書館提供印刷和電子資源、安靜的學習空間以及檔案館藏，以支持神學教育、牧靈事工以及馬來西亞教會和宣教史的研究。",
-      "text_ms": "Selari dengan misi dan objektif STM, Perpustakaan menyediakan sumber cetak dan elektronik, ruang kajian sunyi, dan koleksi arkib yang menyokong pendidikan teologi, pelayanan pastoral, dan penyelidikan mengenai sejarah gereja dan misi di Malaysia.",
+      "text_zh": "",
+      "text_ms": "",
       "style": "normal",
       "size": "normal",
       "color": "default",
@@ -22,8 +22,8 @@
   "purpose_paragraphs": [
     {
       "text_en": "To equip theological reflection, pastoral ministry, and Christian scholarship across Southeast Asia through accessible physical and digital collections.",
-      "text_zh": "為了裝備東南亞的神學反思、牧養事工及基督教學術研究，透過可及的實體及數位藏品。",
-      "text_ms": "Untuk memperkukuh refleksi teologi, pelayanan pastoral, dan ilmu kajian Kristian di seluruh Asia Tenggara melalui koleksi fizikal dan digital yang boleh diakses.",
+      "text_zh": "",
+      "text_ms": "",
       "style": "normal",
       "size": "normal",
       "color": "default",
@@ -63,8 +63,8 @@
       "text_paragraphs": [
         {
           "text_en": "Founded alongside Seminari Theoloji Malaysia in Kuala Lumpur.",
-          "text_zh": "於吉隆坡與Seminari Theoloji Malaysia同時成立。",
-          "text_ms": "Ditubuhkan bersama-sama Seminari Theoloji Malaysia di Kuala Lumpur.",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "default",
@@ -77,8 +77,8 @@
       "text_paragraphs": [
         {
           "text_en": "Relocated to the permanent Seremban campus with expanded multilingual stacks.",
-          "text_zh": "遷移至永久的芙蓉校區，並擁有擴充的多語言書架。",
-          "text_ms": "Dipindahkan ke kampus tetap Seremban dengan rak-rak berbahasa pelbagai yang diperluas.",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "default",
@@ -91,8 +91,8 @@
       "text_paragraphs": [
         {
           "text_en": "Migrated to Koha ILS (libopac.stm.edu.my), integrated HyRead & OpenAthens, became custodian of OMF Malaysia archives, and launched digital archival initiatives.",
-          "text_zh": "遷移至Koha ILS（libopac.stm.edu.my），整合HyRead與OpenAthens，成為OMF Malaysia檔案館的保管者，並推出數位檔案保存計畫。",
-          "text_ms": "Berpindah ke Koha ILS (libopac.stm.edu.my), mengintegrasikan HyRead & OpenAthens, menjadi penjaga arkib OMF Malaysia, dan melancarkan inisiatif arkib digital.",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "default",

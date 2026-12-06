@@ -1,0 +1,876 @@
+backend:
+  name: github
+  repo: librarian-stm/stm-library-web
+  branch: main
+  base_url: https://stm-library-web.pages.dev
+  auth_endpoint: api/auth
+
+media_folder: "assets/images"
+public_folder: "/assets/images"
+
+site_url: "https://stm-library-web.pages.dev"
+display_url: "https://stm-library-web.pages.dev"
+
+collections:
+  - name: "custom_pages"
+    label: "Pages (Custom Pages)"
+    label_singular: "Page"
+    folder: "data/custom_pages"
+    create: true
+    extension: "json"
+    format: "json"
+    slug: "{{slug}}"
+    summary: "{{title_en}} (/pages/view.html?p={{slug}})"
+    fields:
+      - { label: "Published", name: "published", widget: "boolean", default: true }
+      - { label: "Slug (URL ID, lowercase no spaces)", name: "slug", widget: "string", pattern: ["^[a-z0-9-]+$", "Lowercase letters, numbers, and hyphens only"] }
+      - { label: "Top Kicker (EN)", name: "kicker_en", widget: "string", default: "STM LIBRARY", required: false }
+      - { label: "Top Kicker (ZH - Auto)", name: "kicker_zh", widget: "string", required: false }
+      - { label: "Top Kicker (BM - Auto)", name: "kicker_ms", widget: "string", required: false }
+      - { label: "Page Title (EN) *", name: "title_en", widget: "string" }
+      - { label: "Page Title (ZH - Auto)", name: "title_zh", widget: "string", required: false }
+      - { label: "Page Title (BM - Auto)", name: "title_ms", widget: "string", required: false }
+      - { label: "Subtitle (EN)", name: "subtitle_en", widget: "text", required: false }
+      - { label: "Subtitle (ZH - Auto)", name: "subtitle_zh", widget: "text", required: false }
+      - { label: "Subtitle (BM - Auto)", name: "subtitle_ms", widget: "text", required: false }
+      - label: "Content Blocks"
+        name: "blocks"
+        widget: "list"
+        fields:
+          - label: "Block Type"
+            name: "block_type"
+            widget: "select"
+            default: "paragraph"
+            options:
+              - { label: "Heading", value: "heading" }
+              - { label: "Paragraph / Callout", value: "paragraph" }
+              - { label: "Image with Caption", value: "image" }
+              - { label: "Action Button", value: "button" }
+              - { label: "Divider Line", value: "divider" }
+          - { label: "Text / Heading / Button Label (EN)", name: "text_en", widget: "text", required: false }
+          - { label: "Text / Heading / Button Label (ZH - Auto)", name: "text_zh", widget: "text", required: false }
+          - { label: "Text / Heading / Button Label (BM - Auto)", name: "text_ms", widget: "text", required: false }
+          - { label: "Image (For Image Block)", name: "image", widget: "image", required: false }
+          - { label: "Link URL (For Button Block)", name: "url", widget: "string", required: false }
+          - { label: "Open Link in New Tab", name: "external", widget: "boolean", default: true, required: false }
+          - label: "Style"
+            name: "style"
+            widget: "select"
+            default: "normal"
+            options:
+              - { label: "Normal", value: "normal" }
+              - { label: "Bold", value: "bold" }
+              - { label: "Italic", value: "italic" }
+              - { label: "Highlight Box", value: "callout" }
+          - label: "Size"
+            name: "size"
+            widget: "select"
+            default: "normal"
+            options:
+              - { label: "Small", value: "sm" }
+              - { label: "Normal", value: "normal" }
+              - { label: "Large", value: "lg" }
+              - { label: "Extra Large", value: "xl" }
+          - label: "Color"
+            name: "color"
+            widget: "select"
+            default: "default"
+            options:
+              - { label: "Default", value: "default" }
+              - { label: "STM Crimson", value: "stm" }
+              - { label: "Gold Accent", value: "gold" }
+              - { label: "Muted Grey", value: "muted" }
+          - label: "Align"
+            name: "align"
+            widget: "select"
+            default: "left"
+            options:
+              - { label: "Left", value: "left" }
+              - { label: "Center", value: "center" }
+
+  - name: "posts"
+    label: "Posts (News & Events)"
+    label_singular: "Post"
+    folder: "data/posts"
+    create: true
+    extension: "json"
+    format: "json"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    filter: { field: "published", value: true }
+    summary: "{{date}} — {{title_en}}"
+    fields:
+      - { label: "Published", name: "published", widget: "boolean", default: true }
+      - { label: "Publish Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Slug (URL ID)", name: "slug", widget: "string", pattern: ["^[a-z0-9-]+$", "Lowercase letters, numbers, and hyphens only"] }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        default: "News"
+        options: ["News", "Event", "New Arrivals", "Archives"]
+      - { label: "Cover Image (Optional)", name: "cover_image", widget: "image", required: false }
+      - { label: "Post Title (EN) *", name: "title_en", widget: "string" }
+      - { label: "Post Title (ZH - Auto)", name: "title_zh", widget: "string", required: false }
+      - { label: "Post Title (BM - Auto)", name: "title_ms", widget: "string", required: false }
+      - { label: "Short Summary (EN) *", name: "summary_en", widget: "text" }
+      - { label: "Short Summary (ZH - Auto)", name: "summary_zh", widget: "text", required: false }
+      - { label: "Short Summary (BM - Auto)", name: "summary_ms", widget: "text", required: false }
+      - label: "Post Content Blocks"
+        name: "blocks"
+        widget: "list"
+        fields:
+          - label: "Block Type"
+            name: "block_type"
+            widget: "select"
+            default: "paragraph"
+            options:
+              - { label: "Heading", value: "heading" }
+              - { label: "Paragraph / Callout", value: "paragraph" }
+              - { label: "Image with Caption", value: "image" }
+              - { label: "Action Button", value: "button" }
+              - { label: "Divider Line", value: "divider" }
+          - { label: "Text (EN)", name: "text_en", widget: "text", required: false }
+          - { label: "Text (ZH - Auto)", name: "text_zh", widget: "text", required: false }
+          - { label: "Text (BM - Auto)", name: "text_ms", widget: "text", required: false }
+          - { label: "Image", name: "image", widget: "image", required: false }
+          - { label: "Link URL", name: "url", widget: "string", required: false }
+          - { label: "Open in New Tab", name: "external", widget: "boolean", default: true, required: false }
+          - label: "Style"
+            name: "style"
+            widget: "select"
+            default: "normal"
+            options:
+              - { label: "Normal", value: "normal" }
+              - { label: "Bold", value: "bold" }
+              - { label: "Italic", value: "italic" }
+              - { label: "Highlight Box", value: "callout" }
+          - label: "Size"
+            name: "size"
+            widget: "select"
+            default: "normal"
+            options:
+              - { label: "Small", value: "sm" }
+              - { label: "Normal", value: "normal" }
+              - { label: "Large", value: "lg" }
+              - { label: "Extra Large", value: "xl" }
+          - label: "Color"
+            name: "color"
+            widget: "select"
+            default: "default"
+            options:
+              - { label: "Default", value: "default" }
+              - { label: "STM Crimson", value: "stm" }
+              - { label: "Gold Accent", value: "gold" }
+              - { label: "Muted Grey", value: "muted" }
+          - label: "Align"
+            name: "align"
+            widget: "select"
+            default: "left"
+            options:
+              - { label: "Left", value: "left" }
+              - { label: "Center", value: "center" }
+
+  - name: "site_data"
+    label: "Site Settings, Menus & Content"
+    files:
+      - name: "settings"
+        label: "Site Settings, Logo & Hours"
+        file: "data/settings.json"
+        fields:
+          - { label: "Library Logo Image (Blank = Default STM Badge)", name: "logo_image", widget: "image", required: false }
+          - label: "Operating Mode"
+            name: "operating_mode"
+            widget: "select"
+            options:
+              - { label: "Semester Mode (8:30 AM - 5:30 PM)", value: "semester" }
+              - { label: "Vacation Mode (Closed 1:00 PM - 2:00 PM Lunch)", value: "vacation" }
+          - { label: "Show Emergency Banner", name: "banner_active", widget: "boolean", default: false }
+          - label: "Emergency Banner Paragraphs"
+            name: "banner_paragraphs"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "English *", name: "text_en", widget: "text" }
+              - { label: "Chinese (Auto if blank)", name: "text_zh", widget: "text", required: false }
+              - { label: "Bahasa Malaysia (Auto if blank)", name: "text_ms", widget: "text", required: false }
+              - label: "Style"
+                name: "style"
+                widget: "select"
+                default: "normal"
+                options:
+                  - { label: "Normal", value: "normal" }
+                  - { label: "Bold", value: "bold" }
+                  - { label: "Italic", value: "italic" }
+                  - { label: "Highlight Box", value: "callout" }
+              - label: "Size"
+                name: "size"
+                widget: "select"
+                default: "normal"
+                options:
+                  - { label: "Small", value: "sm" }
+                  - { label: "Normal", value: "normal" }
+                  - { label: "Large", value: "lg" }
+                  - { label: "Extra Large", value: "xl" }
+              - label: "Color"
+                name: "color"
+                widget: "select"
+                default: "default"
+                options:
+                  - { label: "Default", value: "default" }
+                  - { label: "STM Crimson", value: "stm" }
+                  - { label: "Gold Accent", value: "gold" }
+                  - { label: "Muted Grey", value: "muted" }
+              - label: "Align"
+                name: "align"
+                widget: "select"
+                default: "left"
+                options:
+                  - { label: "Left", value: "left" }
+                  - { label: "Center", value: "center" }
+          - { label: "Homepage Title (EN)", name: "hero_title_en", widget: "string" }
+          - { label: "Homepage Title (ZH)", name: "hero_title_zh", widget: "string", required: false }
+          - { label: "Homepage Title (BM)", name: "hero_title_ms", widget: "string", required: false }
+          - label: "Homepage Subtitle Paragraphs"
+            name: "hero_sub_paragraphs"
+            widget: "list"
+            fields:
+              - { label: "English *", name: "text_en", widget: "text" }
+              - { label: "Chinese (Auto if blank)", name: "text_zh", widget: "text", required: false }
+              - { label: "Bahasa Malaysia (Auto if blank)", name: "text_ms", widget: "text", required: false }
+              - label: "Style"
+                name: "style"
+                widget: "select"
+                default: "normal"
+                options:
+                  - { label: "Normal", value: "normal" }
+                  - { label: "Bold", value: "bold" }
+                  - { label: "Italic", value: "italic" }
+                  - { label: "Highlight Box", value: "callout" }
+              - label: "Size"
+                name: "size"
+                widget: "select"
+                default: "normal"
+                options:
+                  - { label: "Small", value: "sm" }
+                  - { label: "Normal", value: "normal" }
+                  - { label: "Large", value: "lg" }
+                  - { label: "Extra Large", value: "xl" }
+              - label: "Color"
+                name: "color"
+                widget: "select"
+                default: "default"
+                options:
+                  - { label: "Default", value: "default" }
+                  - { label: "STM Crimson", value: "stm" }
+                  - { label: "Gold Accent", value: "gold" }
+                  - { label: "Muted Grey", value: "muted" }
+              - label: "Align"
+                name: "align"
+                widget: "select"
+                default: "left"
+                options:
+                  - { label: "Left", value: "left" }
+                  - { label: "Center", value: "center" }
+          - { label: "Semester Hours (EN)", name: "hours_semester_en", widget: "string" }
+          - { label: "Semester Hours (ZH)", name: "hours_semester_zh", widget: "string", required: false }
+          - { label: "Semester Hours (BM)", name: "hours_semester_ms", widget: "string", required: false }
+          - { label: "Vacation Hours (EN)", name: "hours_vacation_en", widget: "string" }
+          - { label: "Vacation Hours (ZH)", name: "hours_vacation_zh", widget: "string", required: false }
+          - { label: "Vacation Hours (BM)", name: "hours_vacation_ms", widget: "string", required: false }
+          - { label: "Night Hours (EN)", name: "hours_night_en", widget: "string" }
+          - { label: "Night Hours (ZH)", name: "hours_night_zh", widget: "string", required: false }
+          - { label: "Night Hours (BM)", name: "hours_night_ms", widget: "string", required: false }
+          - label: "Closure Note Paragraphs"
+            name: "hours_note_paragraphs"
+            widget: "list"
+            fields:
+              - { label: "English *", name: "text_en", widget: "text" }
+              - { label: "Chinese (Auto if blank)", name: "text_zh", widget: "text", required: false }
+              - { label: "Bahasa Malaysia (Auto if blank)", name: "text_ms", widget: "text", required: false }
+              - label: "Style"
+                name: "style"
+                widget: "select"
+                default: "normal"
+                options:
+                  - { label: "Normal", value: "normal" }
+                  - { label: "Bold", value: "bold" }
+                  - { label: "Italic", value: "italic" }
+                  - { label: "Highlight Box", value: "callout" }
+              - label: "Size"
+                name: "size"
+                widget: "select"
+                default: "normal"
+                options:
+                  - { label: "Small", value: "sm" }
+                  - { label: "Normal", value: "normal" }
+                  - { label: "Large", value: "lg" }
+                  - { label: "Extra Large", value: "xl" }
+              - label: "Color"
+                name: "color"
+                widget: "select"
+                default: "default"
+                options:
+                  - { label: "Default", value: "default" }
+                  - { label: "STM Crimson", value: "stm" }
+                  - { label: "Gold Accent", value: "gold" }
+                  - { label: "Muted Grey", value: "muted" }
+              - label: "Align"
+                name: "align"
+                widget: "select"
+                default: "left"
+                options:
+                  - { label: "Left", value: "left" }
+                  - { label: "Center", value: "center" }
+          - { label: "Address", name: "address", widget: "string" }
+          - { label: "Phone", name: "phone", widget: "string" }
+          - { label: "Email", name: "email", widget: "string" }
+          - { label: "OPAC URL", name: "opac_url", widget: "string" }
+          - { label: "Membership URL", name: "membership_url", widget: "string" }
+          - { label: "Main Site URL", name: "main_site_url", widget: "string" }
+          - label: "AI Assistant Extra FAQ"
+            name: "ai_extra_faq_paragraphs"
+            widget: "list"
+            required: false
+            fields:
+              - { label: "English *", name: "text_en", widget: "text" }
+              - { label: "Chinese (Auto if blank)", name: "text_zh", widget: "text", required: false }
+              - { label: "Bahasa Malaysia (Auto if blank)", name: "text_ms", widget: "text", required: false }
+              - label: "Style"
+                name: "style"
+                widget: "select"
+                default: "normal"
+                options:
+                  - { label: "Normal", value: "normal" }
+                  - { label: "Bold", value: "bold" }
+                  - { label: "Italic", value: "italic" }
+                  - { label: "Highlight Box", value: "callout" }
+              - label: "Size"
+                name: "size"
+                widget: "select"
+                default: "normal"
+                options:
+                  - { label: "Small", value: "sm" }
+                  - { label: "Normal", value: "normal" }
+                  - { label: "Large", value: "lg" }
+                  - { label: "Extra Large", value: "xl" }
+              - label: "Color"
+                name: "color"
+                widget: "select"
+                default: "default"
+                options:
+                  - { label: "Default", value: "default" }
+                  - { label: "STM Crimson", value: "stm" }
+                  - { label: "Gold Accent", value: "gold" }
+                  - { label: "Muted Grey", value: "muted" }
+              - label: "Align"
+                name: "align"
+                widget: "select"
+                default: "left"
+                options:
+                  - { label: "Left", value: "left" }
+                  - { label: "Center", value: "center" }
+
+      - name: "menus"
+        label: "Navigation Menus"
+        file: "data/menus.json"
+        fields:
+          - label: "Header & Mobile Menu Links"
+            name: "header_links"
+            widget: "list"
+            fields:
+              - { label: "Active", name: "active", widget: "boolean", default: true }
+              - { label: "Mobile Emoji Icon", name: "icon", widget: "string", default: "📄" }
+              - { label: "Label (EN)", name: "label_en", widget: "string" }
+              - { label: "Label (ZH - Auto)", name: "label_zh", widget: "string", required: false }
+              - { label: "Label (BM - Auto)", name: "label_ms", widget: "string", required: false }
+              - { label: "URL (e.g. /pages/view.html?p=archives-guide)", name: "url", widget: "string" }
+              - { label: "Open in New Tab", name: "external", widget: "boolean", default: false }
+          - label: "Footer Links"
+            name: "footer_links"
+            widget: "list"
+            fields:
+              - { label: "Label (EN)", name: "label_en", widget: "string" }
+              - { label: "Label (ZH - Auto)", name: "label_zh", widget: "string", required: false }
+              - { label: "Label (BM - Auto)", name: "label_ms", widget: "string", required: false }
+              - { label: "URL", name: "url", widget: "string" }
+              - { label: "Open in New Tab", name: "external", widget: "boolean", default: false }
+
+      - name: "notices"
+        label: "Homepage Notices"
+        file: "data/notices.json"
+        fields:
+          - label: "Notice Items"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Active", name: "active", widget: "boolean", default: true }
+              - { label: "Publish From Date", name: "publish_date", widget: "string", required: false }
+              - { label: "Expiry Date", name: "expiry_date", widget: "string", required: false }
+              - { label: "Title (EN)", name: "title_en", widget: "string" }
+              - { label: "Title (ZH - Auto)", name: "title_zh", widget: "string", required: false }
+              - { label: "Title (BM - Auto)", name: "title_ms", widget: "string", required: false }
+              - label: "Body Paragraphs"
+                name: "body_paragraphs"
+                widget: "list"
+                fields:
+                  - { label: "English *", name: "text_en", widget: "text" }
+                  - { label: "Chinese (Auto if blank)", name: "text_zh", widget: "text", required: false }
+                  - { label: "Bahasa Malaysia (Auto if blank)", name: "text_ms", widget: "text", required: false }
+                  - label: "Style"
+                    name: "style"
+                    widget: "select"
+                    default: "normal"
+                    options:
+                      - { label: "Normal", value: "normal" }
+                      - { label: "Bold", value: "bold" }
+                      - { label: "Italic", value: "italic" }
+                      - { label: "Highlight Box", value: "callout" }
+                  - label: "Size"
+                    name: "size"
+                    widget: "select"
+                    default: "normal"
+                    options:
+                      - { label: "Small", value: "sm" }
+                      - { label: "Normal", value: "normal" }
+                      - { label: "Large", value: "lg" }
+                      - { label: "Extra Large", value: "xl" }
+                  - label: "Color"
+                    name: "color"
+                    widget: "select"
+                    default: "default"
+                    options:
+                      - { label: "Default", value: "default" }
+                      - { label: "STM Crimson", value: "stm" }
+                      - { label: "Gold Accent", value: "gold" }
+                      - { label: "Muted Grey", value: "muted" }
+                  - label: "Align"
+                    name: "align"
+                    widget: "select"
+                    default: "left"
+                    options:
+                      - { label: "Left", value: "left" }
+                      - { label: "Center", value: "center" }
+
+      - name: "portals"
+        label: "Homepage Quick Access Portals"
+        file: "data/portals.json"
+        fields:
+          - label: "Portal Cards"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Active", name: "active", widget: "boolean", default: true }
+              - { label: "Emoji Icon", name: "icon", widget: "string" }
+              - { label: "Badge", name: "badge", widget: "string", required: false }
+              - { label: "Title (EN)", name: "title_en", widget: "string" }
+              - { label: "Title (ZH - Auto)", name: "title_zh", widget: "string", required: false }
+              - { label: "Title (BM - Auto)", name: "title_ms", widget: "string", required: false }
+              - label: "Description Paragraphs"
+                name: "desc_paragraphs"
+                widget: "list"
+                fields:
+                  - { label: "English *", name: "text_en", widget: "text" }
+                  - { label: "Chinese (Auto if blank)", name: "text_zh", widget: "text", required: false }
+                  - { label: "Bahasa Malaysia (Auto if blank)", name: "text_ms", widget: "text", required: false }
+                  - label: "Style"
+                    name: "style"
+                    widget: "select"
+                    default: "normal"
+                    options:
+                      - { label: "Normal", value: "normal" }
+                      - { label: "Bold", value: "bold" }
+                      - { label: "Italic", value: "italic" }
+                      - { label: "Highlight Box", value: "callout" }
+                  - label: "Size"
+                    name: "size"
+                    widget: "select"
+                    default: "normal"
+                    options:
+                      - { label: "Small", value: "sm" }
+                      - { label: "Normal", value: "normal" }
+                      - { label: "Large", value: "lg" }
+                      - { label: "Extra Large", value: "xl" }
+                  - label: "Color"
+                    name: "color"
+                    widget: "select"
+                    default: "default"
+                    options:
+                      - { label: "Default", value: "default" }
+                      - { label: "STM Crimson", value: "stm" }
+                      - { label: "Gold Accent", value: "gold" }
+                      - { label: "Muted Grey", value: "muted" }
+                  - label: "Align"
+                    name: "align"
+                    widget: "select"
+                    default: "left"
+                    options:
+                      - { label: "Left", value: "left" }
+                      - { label: "Center", value: "center" }
+              - { label: "URL", name: "url", widget: "string" }
+              - { label: "Open in New Tab", name: "external", widget: "boolean", default: false }
+
+      - name: "resources"
+        label: "Electronic & Online Resources"
+        file: "data/resources.json"
+        fields:
+          - label: "Resources"
+            name: "items"
+            widget: "list"
+            fields:
+              - label: "Category"
+                name: "cat"
+                widget: "select"
+                options:
+                  - { label: "STM Subscriptions", value: "sub" }
+                  - { label: "Archives & Repository", value: "arch" }
+                  - { label: "Free Resources", value: "free" }
+                  - { label: "Newspapers & Magazines", value: "news" }
+                  - { label: "Other Catalogues", value: "cat" }
+              - { label: "Badge Label", name: "tag", widget: "string" }
+              - { label: "Resource Name", name: "name", widget: "string" }
+              - label: "Description Paragraphs"
+                name: "desc_paragraphs"
+                widget: "list"
+                fields:
+                  - { label: "English *", name: "text_en", widget: "text" }
+                  - { label: "Chinese (Auto if blank)", name: "text_zh", widget: "text", required: false }
+                  - { label: "Bahasa Malaysia (Auto if blank)", name: "text_ms", widget: "text", required: false }
+                  - label: "Style"
+                    name: "style"
+                    widget: "select"
+                    default: "normal"
+                    options:
+                      - { label: "Normal", value: "normal" }
+                      - { label: "Bold", value: "bold" }
+                      - { label: "Italic", value: "italic" }
+                      - { label: "Highlight Box", value: "callout" }
+                  - label: "Size"
+                    name: "size"
+                    widget: "select"
+                    default: "normal"
+                    options:
+                      - { label: "Small", value: "sm" }
+                      - { label: "Normal", value: "normal" }
+                      - { label: "Large", value: "lg" }
+                      - { label: "Extra Large", value: "xl" }
+                  - label: "Color"
+                    name: "color"
+                    widget: "select"
+                    default: "default"
+                    options:
+                      - { label: "Default", value: "default" }
+                      - { label: "STM Crimson", value: "stm" }
+                      - { label: "Gold Accent", value: "gold" }
+                      - { label: "Muted Grey", value: "muted" }
+                  - label: "Align"
+                    name: "align"
+                    widget: "select"
+                    default: "left"
+                    options:
+                      - { label: "Left", value: "left" }
+                      - { label: "Center", value: "center" }
+              - { label: "URL", name: "url", widget: "string" }
+
+      - name: "guide"
+        label: "Floor Plans & Collections Guide"
+        file: "data/guide.json"
+        fields:
+          - { label: "Upper Level Image", name: "upper_image", widget: "image", required: false }
+          - label: "Upper Level Description"
+            name: "upper_desc_paragraphs"
+            widget: "list"
+            fields:
+              - { label: "English *", name: "text_en", widget: "text" }
+              - { label: "Chinese (Auto if blank)", name: "text_zh", widget: "text", required: false }
+              - { label: "Bahasa Malaysia (Auto if blank)", name: "text_ms", widget: "text", required: false }
+              - label: "Style"
+                name: "style"
+                widget: "select"
+                default: "normal"
+                options:
+                  - { label: "Normal", value: "normal" }
+                  - { label: "Bold", value: "bold" }
+                  - { label: "Italic", value: "italic" }
+                  - { label: "Highlight Box", value: "callout" }
+              - label: "Size"
+                name: "size"
+                widget: "select"
+                default: "normal"
+                options:
+                  - { label: "Small", value: "sm" }
+                  - { label: "Normal", value: "normal" }
+                  - { label: "Large", value: "lg" }
+                  - { label: "Extra Large", value: "xl" }
+              - label: "Color"
+                name: "color"
+                widget: "select"
+                default: "default"
+                options:
+                  - { label: "Default", value: "default" }
+                  - { label: "STM Crimson", value: "stm" }
+                  - { label: "Gold Accent", value: "gold" }
+                  - { label: "Muted Grey", value: "muted" }
+              - label: "Align"
+                name: "align"
+                widget: "select"
+                default: "left"
+                options:
+                  - { label: "Left", value: "left" }
+                  - { label: "Center", value: "center" }
+          - { label: "Lower Level Image", name: "lower_image", widget: "image", required: false }
+          - label: "Lower Level Description"
+            name: "lower_desc_paragraphs"
+            widget: "list"
+            fields:
+              - { label: "English *", name: "text_en", widget: "text" }
+              - { label: "Chinese (Auto if blank)", name: "text_zh", widget: "text", required: false }
+              - { label: "Bahasa Malaysia (Auto if blank)", name: "text_ms", widget: "text", required: false }
+              - label: "Style"
+                name: "style"
+                widget: "select"
+                default: "normal"
+                options:
+                  - { label: "Normal", value: "normal" }
+                  - { label: "Bold", value: "bold" }
+                  - { label: "Italic", value: "italic" }
+                  - { label: "Highlight Box", value: "callout" }
+              - label: "Size"
+                name: "size"
+                widget: "select"
+                default: "normal"
+                options:
+                  - { label: "Small", value: "sm" }
+                  - { label: "Normal", value: "normal" }
+                  - { label: "Large", value: "lg" }
+                  - { label: "Extra Large", value: "xl" }
+              - label: "Color"
+                name: "color"
+                widget: "select"
+                default: "default"
+                options:
+                  - { label: "Default", value: "default" }
+                  - { label: "STM Crimson", value: "stm" }
+                  - { label: "Gold Accent", value: "gold" }
+                  - { label: "Muted Grey", value: "muted" }
+              - label: "Align"
+                name: "align"
+                widget: "select"
+                default: "left"
+                options:
+                  - { label: "Left", value: "left" }
+                  - { label: "Center", value: "center" }
+          - label: "Collections & Facilities"
+            name: "collections"
+            widget: "list"
+            fields:
+              - label: "Tab"
+                name: "tab"
+                widget: "select"
+                options: ["books", "periodicals", "multimedia", "archives", "facilities"]
+              - { label: "Title", name: "title", widget: "string" }
+              - label: "Description Paragraphs"
+                name: "desc_paragraphs"
+                widget: "list"
+                fields:
+                  - { label: "English *", name: "text_en", widget: "text" }
+                  - { label: "Chinese (Auto if blank)", name: "text_zh", widget: "text", required: false }
+                  - { label: "Bahasa Malaysia (Auto if blank)", name: "text_ms", widget: "text", required: false }
+                  - label: "Style"
+                    name: "style"
+                    widget: "select"
+                    default: "normal"
+                    options:
+                      - { label: "Normal", value: "normal" }
+                      - { label: "Bold", value: "bold" }
+                      - { label: "Italic", value: "italic" }
+                      - { label: "Highlight Box", value: "callout" }
+                  - label: "Size"
+                    name: "size"
+                    widget: "select"
+                    default: "normal"
+                    options:
+                      - { label: "Small", value: "sm" }
+                      - { label: "Normal", value: "normal" }
+                      - { label: "Large", value: "lg" }
+                      - { label: "Extra Large", value: "xl" }
+                  - label: "Color"
+                    name: "color"
+                    widget: "select"
+                    default: "default"
+                    options:
+                      - { label: "Default", value: "default" }
+                      - { label: "STM Crimson", value: "stm" }
+                      - { label: "Gold Accent", value: "gold" }
+                      - { label: "Muted Grey", value: "muted" }
+                  - label: "Align"
+                    name: "align"
+                    widget: "select"
+                    default: "left"
+                    options:
+                      - { label: "Left", value: "left" }
+                      - { label: "Center", value: "center" }
+
+      - name: "policy"
+        label: "Policy & Membership"
+        file: "data/policy.json"
+        fields:
+          - label: "Memberships"
+            name: "memberships"
+            widget: "list"
+            fields:
+              - { label: "Category", name: "category", widget: "string" }
+              - { label: "Annual Fee", name: "fee", widget: "string" }
+              - { label: "Quota", name: "quota", widget: "string" }
+          - label: "Rules (EN)"
+            name: "rules_en"
+            widget: "list"
+            field: { label: "Rule", name: "rule", widget: "string" }
+          - label: "Rules (ZH - Auto)"
+            name: "rules_zh"
+            widget: "list"
+            required: false
+            field: { label: "Rule", name: "rule", widget: "string" }
+          - label: "Rules (BM - Auto)"
+            name: "rules_ms"
+            widget: "list"
+            required: false
+            field: { label: "Rule", name: "rule", widget: "string" }
+
+      - name: "about"
+        label: "About, History & Staff"
+        file: "data/about.json"
+        fields:
+          - label: "Overview Paragraphs"
+            name: "overview_paragraphs"
+            widget: "list"
+            fields:
+              - { label: "English *", name: "text_en", widget: "text" }
+              - { label: "Chinese (Auto if blank)", name: "text_zh", widget: "text", required: false }
+              - { label: "Bahasa Malaysia (Auto if blank)", name: "text_ms", widget: "text", required: false }
+              - label: "Style"
+                name: "style"
+                widget: "select"
+                default: "normal"
+                options:
+                  - { label: "Normal", value: "normal" }
+                  - { label: "Bold", value: "bold" }
+                  - { label: "Italic", value: "italic" }
+                  - { label: "Highlight Box", value: "callout" }
+              - label: "Size"
+                name: "size"
+                widget: "select"
+                default: "normal"
+                options:
+                  - { label: "Small", value: "sm" }
+                  - { label: "Normal", value: "normal" }
+                  - { label: "Large", value: "lg" }
+                  - { label: "Extra Large", value: "xl" }
+              - label: "Color"
+                name: "color"
+                widget: "select"
+                default: "default"
+                options:
+                  - { label: "Default", value: "default" }
+                  - { label: "STM Crimson", value: "stm" }
+                  - { label: "Gold Accent", value: "gold" }
+                  - { label: "Muted Grey", value: "muted" }
+              - label: "Align"
+                name: "align"
+                widget: "select"
+                default: "left"
+                options:
+                  - { label: "Left", value: "left" }
+                  - { label: "Center", value: "center" }
+          - label: "Statement of Purpose"
+            name: "purpose_paragraphs"
+            widget: "list"
+            fields:
+              - { label: "English *", name: "text_en", widget: "text" }
+              - { label: "Chinese (Auto if blank)", name: "text_zh", widget: "text", required: false }
+              - { label: "Bahasa Malaysia (Auto if blank)", name: "text_ms", widget: "text", required: false }
+              - label: "Style"
+                name: "style"
+                widget: "select"
+                default: "normal"
+                options:
+                  - { label: "Normal", value: "normal" }
+                  - { label: "Bold", value: "bold" }
+                  - { label: "Italic", value: "italic" }
+                  - { label: "Highlight Box", value: "callout" }
+              - label: "Size"
+                name: "size"
+                widget: "select"
+                default: "normal"
+                options:
+                  - { label: "Small", value: "sm" }
+                  - { label: "Normal", value: "normal" }
+                  - { label: "Large", value: "lg" }
+                  - { label: "Extra Large", value: "xl" }
+              - label: "Color"
+                name: "color"
+                widget: "select"
+                default: "default"
+                options:
+                  - { label: "Default", value: "default" }
+                  - { label: "STM Crimson", value: "stm" }
+                  - { label: "Gold Accent", value: "gold" }
+                  - { label: "Muted Grey", value: "muted" }
+              - label: "Align"
+                name: "align"
+                widget: "select"
+                default: "left"
+                options:
+                  - { label: "Left", value: "left" }
+                  - { label: "Center", value: "center" }
+          - label: "Staff Directory"
+            name: "staff"
+            widget: "list"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Role", name: "role", widget: "string" }
+              - { label: "Email", name: "email", widget: "string", required: false }
+          - label: "Timeline"
+            name: "timeline"
+            widget: "list"
+            fields:
+              - { label: "Year", name: "year", widget: "string" }
+              - label: "Description Paragraphs"
+                name: "text_paragraphs"
+                widget: "list"
+                fields:
+                  - { label: "English *", name: "text_en", widget: "text" }
+                  - { label: "Chinese (Auto if blank)", name: "text_zh", widget: "text", required: false }
+                  - { label: "Bahasa Malaysia (Auto if blank)", name: "text_ms", widget: "text", required: false }
+                  - label: "Style"
+                    name: "style"
+                    widget: "select"
+                    default: "normal"
+                    options:
+                      - { label: "Normal", value: "normal" }
+                      - { label: "Bold", value: "bold" }
+                      - { label: "Italic", value: "italic" }
+                      - { label: "Highlight Box", value: "callout" }
+                  - label: "Size"
+                    name: "size"
+                    widget: "select"
+                    default: "normal"
+                    options:
+                      - { label: "Small", value: "sm" }
+                      - { label: "Normal", value: "normal" }
+                      - { label: "Large", value: "lg" }
+                      - { label: "Extra Large", value: "xl" }
+                  - label: "Color"
+                    name: "color"
+                    widget: "select"
+                    default: "default"
+                    options:
+                      - { label: "Default", value: "default" }
+                      - { label: "STM Crimson", value: "stm" }
+                      - { label: "Gold Accent", value: "gold" }
+                      - { label: "Muted Grey", value: "muted" }
+                  - label: "Align"
+                    name: "align"
+                    widget: "select"
+                    default: "left"
+                    options:
+                      - { label: "Left", value: "left" }
+                      - { label: "Center", value: "center" }
