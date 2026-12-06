@@ -36,10 +36,9 @@ jobs:
             git config user.email "bot@stm.edu.my"
             git add data/
             git commit -m "chore(i18n): auto-translate empty ZH and MS fields"
-            git pull --rebase origin main
-            git push
+            git fetch origin main
+            git merge -X ours origin/main --no-edit || true
+            git push origin HEAD:main
           else
-            echo "No empty ZH/MS fields to translate."
-          fi
             echo "No empty ZH/MS fields to translate."
           fi
