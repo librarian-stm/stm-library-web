@@ -5,14 +5,18 @@
       "style": "normal",
       "size": "normal",
       "color": "default",
-      "align": "left"
+      "align": "left",
+      "text_zh": "馬來西亞神學研修院（Seminari Theoloji Malaysia, STM）圖書館致力於滿足STM教師、學生、校友及馬來西亞更廣泛教會社群的教學、學習及研究需求，館藏超過60,000冊，包括英文、中文、馬來文及淡米爾文書籍。\n\n除了擁有大量英文、中文、馬來文及淡米爾文印刷資源外，圖書館還提供許多線上資料庫及資源，包括ATLAS Plus、Brill Religious Studies Journals、EBSCO eBooks（宗教）、Global DTL、JSTOR、ProQuest eBooks Central（宗教與哲學收藏）、Theology & Religion Online、Ariti Library（华艺线上图书馆）及CNKI（中国知网）等。校園內提供寬頻網路設施，以便研究。檔案館收藏了越來越多的馬來西亞及區域教會史料。隨著STM繼續發展及擴展其社群及課程，圖書館也計劃發展及擴展其印刷及線上館藏，以提供最新資源及更廣泛的研究資源存取權。（查詢我們的線上公共存取目錄（OPAC））。\n\n圖書館的外部會籍對STM聯繫人開放，包括兼任STM學生、TEE學生、STM校友，以及其他神學研修院的講師及學生、牧師、全職教會工作者及研究人員（須遵守條款及條件）。\n\n如有查詢，請聯繫圖書館。\n\n[更新於2026年9月]",
+      "text_ms": "Perpustakaan Seminari Theologi Malaysia (STM) berkhidmat untuk memenuhi keperluan pengajaran, pembelajaran, dan penyelidikan bagi fakulti, pelajar, alumni, dan masyarakat gereja Malaysia yang lebih luas, dengan lebih daripada 60,000 jilid dalam bahasa Inggeris, Cina, Bahasa Malaysia, dan Tamil.\n\nSelain koleksi sumber cetak yang besar dalam bahasa Inggeris, Cina, Melayu, dan Tamil, Perpustakaan menyediakan akses kepada banyak pangkalan data dan sumber dalam talian, termasuk ATLAS Plus, Brill Religious Studies Journals, EBSCO eBooks (Agama), Global DTL, JSTOR, ProQuest eBooks Central (Koleksi Agama & Falsafah), Theology & Religion Online, Ariti Library (华艺线上图书馆) dan CNKI (中国知网), untuk menyebut beberapa. Kemudahan internet jalur lebar tersedia di seluruh kampus untuk memudahkan penyelidikan. Arkib kami memegang koleksi bahan yang semakin meningkat mengenai sejarah gereja Malaysia dan serantau. Seiring dengan STM terus berkembang dan memperluas komuniti dan programnya, Perpustakaan merancang untuk memperkembangkan dan memperluas koleksi cetak dan dalam talian untuk menyediakan sumber yang terkini dan akses yang lebih luas kepada sumber penyelidikan. (Cari katalog akses awam dalam talian kami).\n\nKeahlian luar Perpustakaan terbuka kepada rakan STM, seperti pelajar STM separuh masa, pelajar TEE, dan alumni STM, serta pensyarah dan pelajar dari seminari teologi lain, paderi, pekerja gereja sepenuh masa, dan penyelidik (tertakluk kepada terma dan syarat).\n\nUntuk pertanyaan, sila hubungi Perpustakaan.\n\n[Kemaskini September 2026]"
     },
     {
       "text_en": "In line with STM's mission and objectives, the Library provides print and electronic resources, quiet study spaces, and archival collections supporting theological education, pastoral ministry, and research on Malaysian church and mission history.",
       "style": "normal",
       "size": "normal",
       "color": "default",
-      "align": "left"
+      "align": "left",
+      "text_zh": "符合STM的使命和目標，圖書館提供印刷和電子資源、安靜的學習空間，以及檔案館藏，以支持神學教育、牧靈事工和馬來西亞教會及宣教史的研究。",
+      "text_ms": "Selari dengan misi dan objektif STM, Perpustakaan menyediakan sumber cetak dan elektronik, ruang kajian yang tenang, dan koleksi arkib yang menyokong pendidikan teologi, pelayanan pastoral, dan penyelidikan mengenai sejarah gereja dan misi di Malaysia."
     }
   ],
   "purpose_paragraphs": [
@@ -21,7 +25,9 @@
       "style": "normal",
       "size": "normal",
       "color": "default",
-      "align": "left"
+      "align": "left",
+      "text_zh": "為了裝備東南亞的神學反思、牧養事工及基督教學術研究，透過可及的實體及數位館藏。",
+      "text_ms": "Untuk memperkukuh refleksi teologi, pelayanan pastoral, dan ilmu kajian Kristian di seluruh Asia Tenggara melalui koleksi fizikal dan digital yang boleh diakses."
     }
   ],
   "staff": [
