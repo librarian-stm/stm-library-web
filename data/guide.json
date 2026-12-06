@@ -51,8 +51,13 @@
     },
     {
       "tab": "archives",
-      "title": "Archival Collection",
-      "desc": "Historical records of Christianity in Malaysia, denomination conference journals, and rare periodicals. Access is by appointment with the Librarian."
+      "title": "STM & OMF Malaysia Historical Archives",
+      "desc": "Official custodian of OMF Malaysia's historical archives, alongside Malaysian church history records and Methodist periodicals (Malaysia Message, Methodist Message). Access is by appointment with the Librarian."
+    },
+    {
+      "tab": "archives",
+      "title": "Digital Repository & Digitization Projects",
+      "desc": "Ongoing digitization of rare Malaysian Christian periodicals, conference records, and institutional theses."
     },
     {
       "tab": "facilities",
@@ -61,8 +66,8 @@
     },
     {
       "tab": "facilities",
-      "title": "Seating Areas & Facilities",
-      "desc": "Individual study carrels, reading tables, OPAC terminals, Wi-Fi, and photocopying/printing."
+      "title": "Seating Areas & Discussion Rooms",
+      "desc": "Individual study carrels, reading tables, OPAC terminals, Wi-Fi, and library discussion rooms."
     }
   ]
 }

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Admin Hub — STM Library</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { stm: '#8B1E24', 'stm-dark': '#6E161B', gold: '#B8860B', surface: '#FAF9F6' } } } };
+  </script>
+</head>
+<body class="bg-surface text-stone-800 min-h-screen font-sans antialiased">
+  <header class="bg-white border-b border-stone-200">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-lg bg-stm text-white font-extrabold flex items-center justify-center text-sm">STM</span>
+        <div>
+          <div class="font-bold text-stone-900">STM Library Staff Admin Hub</div>
+          <div class="text-[11px] text-stone-500">Bookmark this page for daily website maintenance</div>
+        </div>
+      </div>
+      <a href="/" class="text-xs font-semibold text-stm underline">View Live Website ↗</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 space-y-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <a href="https://app.pagescms.org/github/librarian-stm/stm-library-web/main" target="_blank" rel="noopener"
+         class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition">
+        <div class="text-2xl mb-3">📝</div>
+        <h2 class="font-bold text-stone-900 mb-1">Pages CMS (Content Editor) ↗</h2>
+        <p class="text-xs text-stone-600 leading-relaxed">Edit hours, Semester/Vacation mode, emergency banner, notices, portals, resources, policy, floor plans, staff directory, and AI FAQ.</p>
+      </a>
+
+      <a href="/admin/calendar.html"
+         class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition">
+        <div class="text-2xl mb-3">📅</div>
+        <h2 class="font-bold text-stone-900 mb-1">Visual Holiday Calendar</h2>
+        <p class="text-xs text-stone-600 leading-relaxed">Click directly on calendar dates to add, edit, or delete library closures and public holidays.</p>
+      </a>
+
+      <a href="https://libopac.stm.edu.my/" target="_blank" rel="noopener"
+         class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition">
+        <div class="text-2xl mb-3">📚</div>
+        <h2 class="font-bold text-stone-900 mb-1">Koha Library Catalogue ↗</h2>
+        <p class="text-xs text-stone-600 leading-relaxed">Open STM Library OPAC (libopac.stm.edu.my).</p>
+      </a>
+
+      <a href="https://libmembership.stm.edu.my/" target="_blank" rel="noopener"
+         class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition">
+        <div class="text-2xl mb-3">🪪</div>
+        <h2 class="font-bold text-stone-900 mb-1">Online Membership Portal ↗</h2>
+        <p class="text-xs text-stone-600 leading-relaxed">Manage membership applications and renewals.</p>
+      </a>
+
+      <a href="https://recommendation.stm.edu.my/" target="_blank" rel="noopener"
+         class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition">
+        <div class="text-2xl mb-3">✨</div>
+        <h2 class="font-bold text-stone-900 mb-1">Book Recommendation ↗</h2>
+        <p class="text-xs text-stone-600 leading-relaxed">Review patron book recommendations.</p>
+      </a>
+    </div>
+
+    <section class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm text-sm space-y-2">
+      <h3 class="font-bold text-stm">Quick Maintenance Guide</h3>
+      <ul class="list-disc pl-5 space-y-1.5 text-stone-700 text-xs">
+        <li><strong>Semester vs. Vacation Mode:</strong> Go to <em>Pages CMS → Site Settings, Hours &amp; Alerts</em> and switch <strong>Current Operating Mode</strong>. Vacation mode automatically shows "Closed for Lunch" between 1:00–2:00 PM on the homepage.</li>
+        <li><strong>Auto-Expiring Notices:</strong> Set an optional <em>Expiry Date</em> in <em>Homepage Notices</em> so outdated announcements hide automatically.</li>
+        <li><strong>Archives &amp; Repository Links:</strong> Once ArchivesSpace / DSpace URLs are ready, update them in <em>Homepage Quick Access Portals</em> and <em>Electronic &amp; Online Resources</em>.</li>
+        <li><strong>Publishing Delay:</strong> After saving in Pages CMS or Visual Calendar, the live website and AI Assistant update automatically within ~30 seconds.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

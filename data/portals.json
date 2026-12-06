@@ -1,0 +1,95 @@
+{
+  "items": [
+    {
+      "active": true,
+      "icon": "🪪",
+      "badge": "",
+      "title_en": "Online Membership",
+      "title_zh": "線上入會申請",
+      "title_ms": "Keahlian Dalam Talian",
+      "desc_en": "Apply or renew STM Library membership online for students, faculty, alumni, and external readers.",
+      "desc_zh": "提供本院師生、校友與校外讀者線上辦理入會與續約。",
+      "desc_ms": "Mohon atau perbaharui keahlian perpustakaan secara dalam talian.",
+      "url": "https://libmembership.stm.edu.my/",
+      "external": true
+    },
+    {
+      "active": true,
+      "icon": "🌐",
+      "badge": "OpenAthens",
+      "title_en": "Electronic & Online Resources",
+      "title_zh": "電子與線上資源",
+      "title_ms": "Sumber Elektronik",
+      "desc_en": "Subscribed databases, HyRead, OpenAthens, free trilingual resources, newspapers, and library catalogues.",
+      "desc_zh": "館藏訂閱資料庫、HyRead、OpenAthens、三語免費資源與外部目錄。",
+      "desc_ms": "Pangkalan data langganan, HyRead, OpenAthens dan sumber percuma.",
+      "url": "pages/resources.html",
+      "external": false
+    },
+    {
+      "active": true,
+      "icon": "🏛️",
+      "badge": "Archives",
+      "title_en": "STM Archives",
+      "title_zh": "歷史檔案館藏",
+      "title_ms": "Arkib Sejarah STM",
+      "desc_en": "Malaysian church history archives, OMF Malaysia historical records, and denomination conference journals.",
+      "desc_zh": "馬來西亞教會歷史檔案、OMF 馬來西亞檔案與各宗派年議會文獻。",
+      "desc_ms": "Arkib sejarah gereja Malaysia, rekod OMF Malaysia dan jurnal persidangan.",
+      "url": "pages/guide.html#archives",
+      "external": false
+    },
+    {
+      "active": true,
+      "icon": "🗄️",
+      "badge": "Repository",
+      "title_en": "Digital Repository",
+      "title_zh": "數位典藏庫",
+      "title_ms": "Repositori Digital",
+      "desc_en": "STM institutional repository, digitized historical periodicals, theses, and ATESEA digital collections.",
+      "desc_zh": "本院數位典藏庫、數位化歷史期刊、論文與 ATESEA 數位資源。",
+      "desc_ms": "Repositori institusi STM, terbitan berkala digital dan tesis.",
+      "url": "pages/resources.html",
+      "external": false
+    },
+    {
+      "active": true,
+      "icon": "📚",
+      "badge": "",
+      "title_en": "Book Recommendation",
+      "title_zh": "讀者薦書系統",
+      "title_ms": "Cadangan Buku",
+      "desc_en": "Recommend books or journals for STM Library acquisition and collection development.",
+      "desc_zh": "歡迎師生與讀者線上推薦圖書或期刊予圖書館採購。",
+      "desc_ms": "Cadangkan buku atau jurnal baharu untuk perolehan perpustakaan.",
+      "url": "https://recommendation.stm.edu.my/",
+      "external": true
+    },
+    {
+      "active": true,
+      "icon": "🗺️",
+      "badge": "",
+      "title_en": "Floor Plan, Collections & DDC",
+      "title_zh": "平面圖、館藏與索書號",
+      "title_ms": "Pelan Lantai & Koleksi",
+      "desc_en": "Upper/Lower floor plans, book, periodical, multimedia & archival collections, and call number guide.",
+      "desc_zh": "上下層平面圖、各類實體與檔案館藏介紹及 DDC 找書指南。",
+      "desc_ms": "Pelan aras atas/bawah, koleksi perpustakaan & panduan nombor panggilan.",
+      "url": "pages/guide.html",
+      "external": false
+    },
+    {
+      "active": true,
+      "icon": "📜",
+      "badge": "",
+      "title_en": "Library Rules & Policies",
+      "title_zh": "借閱規則與規章",
+      "title_ms": "Peraturan & Polisi",
+      "desc_en": "Trilingual library rules, borrowing privileges, loan periods, and library use guidelines.",
+      "desc_zh": "中英馬三語圖書館規則、借閱權限與入館使用須知。",
+      "desc_ms": "Peraturan tiga bahasa, kelayakan pinjaman dan panduan penggunaan.",
+      "url": "pages/policy.html",
+      "external": false
+    }
+  ]
+}

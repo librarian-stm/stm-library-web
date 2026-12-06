@@ -5,17 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Electronic Resources — STM Library</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: { colors: { stm: '#8B1E24', 'stm-dark': '#6E161B', gold: '#B8860B', surface: '#FAF9F6' } } } };
-  </script>
+  <script>tailwind.config = { theme: { extend: { colors: { stm: '#8B1E24', 'stm-dark': '#6E161B', gold: '#B8860B', surface: '#FAF9F6' } } } };</script>
 </head>
 <body class="bg-surface text-stone-800 pb-20 md:pb-0">
   <header class="bg-white/95 backdrop-blur border-b border-stone-200 sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="../index.html" class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-lg bg-stm text-white font-extrabold flex items-center justify-center text-sm shadow-sm">STM</span>
-        <span class="font-bold text-stone-900 text-sm md:text-base" data-i18n="brand">STM Library</span>
-      </a>
+      <a href="../index.html" class="flex items-center gap-3"><span class="w-9 h-9 rounded-lg bg-stm text-white font-extrabold flex items-center justify-center text-sm shadow-sm">STM</span><span class="font-bold text-stone-900 text-sm md:text-base" data-i18n="brand">STM Library</span></a>
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
         <a href="../index.html" class="hover:text-stm" data-i18n="nav_home">Home</a>
         <a href="guide.html" class="hover:text-stm" data-i18n="nav_guide">Guide</a>
@@ -35,15 +30,15 @@
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
         <h1 class="text-2xl md:text-3xl font-bold text-stm" data-i18n="title">Electronic &amp; Online Resources</h1>
-        <p class="text-sm text-stone-600 mt-1" data-i18n="subtitle">Subscribed databases, free multilingual theological resources, news, and external library catalogues.</p>
+        <p class="text-sm text-stone-600 mt-1" data-i18n="subtitle">Subscribed databases, archives, digital repository, free multilingual resources, news, and external library catalogues.</p>
       </div>
-      <input id="res-search" type="text" placeholder="Filter resources..." oninput="renderList()"
-             class="border border-stone-300 bg-white rounded-lg px-3 py-2 text-sm w-full md:w-64 outline-none focus:border-stm" />
+      <input id="res-search" type="text" placeholder="Filter resources..." oninput="renderList()" class="border border-stone-300 bg-white rounded-lg px-3 py-2 text-sm w-full md:w-64 outline-none focus:border-stm" />
     </div>
 
     <div class="flex flex-wrap gap-2 text-xs font-semibold">
       <button onclick="setCat('all')" id="cat-all" class="cat-btn px-3 py-2 rounded-lg bg-stm text-white">All</button>
       <button onclick="setCat('sub')" id="cat-sub" class="cat-btn px-3 py-2 rounded-lg bg-white border border-stone-200 text-stone-700">STM Subscriptions</button>
+      <button onclick="setCat('arch')" id="cat-arch" class="cat-btn px-3 py-2 rounded-lg bg-white border border-stone-200 text-stone-700">Archives &amp; Repository</button>
       <button onclick="setCat('free')" id="cat-free" class="cat-btn px-3 py-2 rounded-lg bg-white border border-stone-200 text-stone-700">Free Resources (EN/ZH/BM)</button>
       <button onclick="setCat('news')" id="cat-news" class="cat-btn px-3 py-2 rounded-lg bg-white border border-stone-200 text-stone-700">Newspapers &amp; Magazines</button>
       <button onclick="setCat('cat')" id="cat-cat" class="cat-btn px-3 py-2 rounded-lg bg-white border border-stone-200 text-stone-700">Other Library Catalogues</button>
@@ -62,12 +57,11 @@
 
   <script>
     const i18n = {
-      en: { brand:"STM Library", nav_home:"Home", nav_guide:"Guide", nav_res:"Resources", nav_policy:"Policy", nav_about:"About", title:"Electronic & Online Resources", subtitle:"Subscribed databases, free multilingual theological resources, news, and external library catalogues." },
-      zh: { brand:"STM 圖書館", nav_home:"首頁", nav_guide:"導覽", nav_res:"資源", nav_policy:"規章", nav_about:"關於", title:"電子與線上學術資源", subtitle:"館藏訂閱資料庫、中英馬免費神學資源、報刊雜誌與馬新及國際圖書館目錄。" },
-      ms: { brand:"Perpustakaan STM", nav_home:"Utama", nav_guide:"Panduan", nav_res:"Sumber", nav_policy:"Polisi", nav_about:"Mengenai", title:"Sumber Elektronik & Dalam Talian", subtitle:"Pangkalan data langganan, sumber teologi percuma, akhbar dan katalog perpustakaan luar." }
+      en: { brand:"STM Library", nav_home:"Home", nav_guide:"Guide", nav_res:"Resources", nav_policy:"Policy", nav_about:"About", title:"Electronic & Online Resources", subtitle:"Subscribed databases, archives, digital repository, free multilingual resources, news, and external library catalogues." },
+      zh: { brand:"STM 圖書館", nav_home:"首頁", nav_guide:"導覽", nav_res:"資源", nav_policy:"規章", nav_about:"關於", title:"電子與線上學術資源", subtitle:"館藏訂閱資料庫、歷史檔案與數位典藏庫、中英馬免費資源、報刊雜誌與外部目錄。" },
+      ms: { brand:"Perpustakaan STM", nav_home:"Utama", nav_guide:"Panduan", nav_res:"Sumber", nav_policy:"Polisi", nav_about:"Mengenai", title:"Sumber Elektronik & Dalam Talian", subtitle:"Pangkalan data langganan, arkib, repositori digital, sumber percuma dan katalog perpustakaan luar." }
     };
-    let items = [];
-    let currentCat = 'all';
+    let items = [], currentCat = 'all';
     function setCat(c) {
       currentCat = c;
       document.querySelectorAll('.cat-btn').forEach(b => b.className = 'cat-btn px-3 py-2 rounded-lg bg-white border border-stone-200 text-stone-700');
@@ -78,7 +72,7 @@
       const q = document.getElementById('res-search').value.toLowerCase();
       const filtered = items.filter(i => (currentCat === 'all' || i.cat === currentCat) && (i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q) || (i.tag||'').toLowerCase().includes(q)));
       document.getElementById('res-grid').innerHTML = filtered.map(i => `
-        <a href="${i.url}" target="_blank" rel="noopener" class="bg-white p-5 rounded-xl border border-stone-200 hover:border-stm shadow-sm flex flex-col justify-between transition">
+        <a href="${i.url}" ${i.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="bg-white p-5 rounded-xl border border-stone-200 hover:border-stm shadow-sm flex flex-col justify-between transition">
           <div>
             <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-gold border border-amber-200 mb-2">${i.tag}</span>
             <h3 class="font-bold text-stone-900 mb-1">${i.name}</h3>

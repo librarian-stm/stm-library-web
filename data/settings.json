@@ -1,4 +1,9 @@
 {
+  "operating_mode": "vacation",
+  "banner_active": false,
+  "banner_en": "Library Stock-Check in progress. Some borrowing services may be limited.",
+  "banner_zh": "圖書館盤點進行中，部分借閱服務可能暫停。",
+  "banner_ms": "Semakan stok perpustakaan sedang dijalankan.",
   "hero_title_en": "Seminari Theoloji Malaysia Library",
   "hero_title_zh": "馬來西亞神學院圖書館",
   "hero_title_ms": "Perpustakaan Seminari Theoloji Malaysia",
@@ -19,8 +24,11 @@
   "hours_note_ms": "Tutup hujung minggu, cuti umum & Isnin 8:30–9:00 pg (Kebaktian Staf).",
   "address": "Lot 3011, Taman South East, 70100 Seremban, Negeri Sembilan, Malaysia",
   "phone": "+606 632 2815",
-  "email": "library@stm2.edu.my",
+  "email": "library@stm.edu.my",
   "opac_url": "https://libopac.stm.edu.my/",
   "membership_url": "https://libmembership.stm.edu.my/",
-  "main_site_url": "https://www.stm.edu.my/"
+  "archives_url": "pages/guide.html#archives",
+  "repository_url": "pages/resources.html",
+  "main_site_url": "https://www.stm.edu.my/",
+  "ai_extra_faq": "- Book Recommendation: Patrons can recommend new books at https://recommendation.stm.edu.my/.\n- Archives & Digital Repository: STM Library houses historical archives (including OMF Malaysia historical archives and Malaysian Methodist periodicals) and digital repository collections. Contact library@stm.edu.my to schedule an archival visit."
 }

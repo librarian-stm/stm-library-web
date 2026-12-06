@@ -2,7 +2,8 @@
   "items": [
     {
       "active": true,
-      "pinned": true,
+      "publish_date": "",
+      "expiry_date": "",
       "title_en": "STM Library Night Opening Schedule",
       "title_zh": "圖書館夜間開放時段公告",
       "title_ms": "Jadual Waktu Malam Perpustakaan STM",
@@ -12,7 +13,8 @@
     },
     {
       "active": true,
-      "pinned": true,
+      "publish_date": "2026-10-19",
+      "expiry_date": "2027-01-08",
       "title_en": "Year-End Vacation Lunch Closure",
       "title_zh": "年終假期午休閉館通知",
       "title_ms": "Penutupan Waktu Makan Tengah Hari Cuti Akhir Tahun",

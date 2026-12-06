@@ -8,16 +8,12 @@
   <meta name="theme-color" content="#8B1E24" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: { stm: '#8B1E24', 'stm-dark': '#6E161B', gold: '#B8860B', surface: '#FAF9F6' }
-        }
-      }
-    };
+    tailwind.config = { theme: { extend: { colors: { stm: '#8B1E24', 'stm-dark': '#6E161B', gold: '#B8860B', surface: '#FAF9F6' } } } };
   </script>
 </head>
 <body class="bg-surface text-stone-800 pb-20 md:pb-0 font-sans antialiased">
+
+  <div id="emergency-banner" class="hidden bg-amber-400 text-stone-950 text-xs font-bold text-center py-2 px-4"></div>
 
   <header class="bg-white/95 backdrop-blur border-b border-stone-200 sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
@@ -74,35 +70,10 @@
           <h2 class="text-2xl font-bold text-stone-900" data-i18n="sec_services">Quick Access &amp; Portals</h2>
         </div>
         <p class="text-xs text-stone-500 max-w-md" data-i18n="sec_services_sub">
-          Direct access to online membership, electronic databases, floor plan &amp; DDC guide, and borrowing policies.
+          Direct access to online membership, electronic databases, archives, digital repository, floor plan &amp; borrowing policies.
         </p>
       </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <a id="link-member-card" href="https://libmembership.stm.edu.my/" target="_blank" rel="noopener"
-           class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition group">
-          <div class="text-2xl mb-3">🪪</div>
-          <h3 class="font-bold text-stone-900 group-hover:text-stm mb-1.5" data-i18n="c1_t">Online Membership ↗</h3>
-          <p class="text-xs text-stone-600 leading-relaxed" data-i18n="c1_d">Apply or renew STM Library membership online for students, faculty, alumni, and external readers.</p>
-        </a>
-        <a href="pages/resources.html" class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition group">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-2xl">🌐</span>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-gold border border-amber-200">OpenAthens</span>
-          </div>
-          <h3 class="font-bold text-stone-900 group-hover:text-stm mb-1.5" data-i18n="c2_t">Electronic &amp; Online Resources</h3>
-          <p class="text-xs text-stone-600 leading-relaxed" data-i18n="c2_d">Subscribed databases, HyRead, OpenAthens, free trilingual resources, newspapers, and library catalogues.</p>
-        </a>
-        <a href="pages/guide.html" class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition group">
-          <div class="text-2xl mb-3">🗺️</div>
-          <h3 class="font-bold text-stone-900 group-hover:text-stm mb-1.5" data-i18n="c3_t">Floor Plan, Collections &amp; DDC</h3>
-          <p class="text-xs text-stone-600 leading-relaxed" data-i18n="c3_d">Upper/Lower floor plans, book, periodical, multimedia &amp; archival collections, and call number guide.</p>
-        </a>
-        <a href="pages/policy.html" class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition group">
-          <div class="text-2xl mb-3">📜</div>
-          <h3 class="font-bold text-stone-900 group-hover:text-stm mb-1.5" data-i18n="c4_t">Library Rules &amp; Policies</h3>
-          <p class="text-xs text-stone-600 leading-relaxed" data-i18n="c4_d">Trilingual library rules, borrowing privileges, loan periods, and library use guidelines.</p>
-        </a>
-      </div>
+      <div id="portals-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
     </section>
 
     <section class="grid lg:grid-cols-3 gap-6">
@@ -111,30 +82,24 @@
         <div id="notices-list" class="space-y-3 text-sm"></div>
       </div>
 
-      <!-- Interactive Closure Calendar -->
       <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm flex flex-col">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-lg font-bold text-stm" data-i18n="sec_closures">Upcoming Library Closures</h2>
         </div>
-
         <div class="flex items-center justify-between bg-stone-50 rounded-lg px-2 py-1.5 mb-3 border border-stone-200">
           <button type="button" onclick="shiftMonth(-1)" class="w-7 h-7 rounded hover:bg-stone-200 text-stone-700 font-bold">&lsaquo;</button>
           <span id="cal-month-label" class="text-xs font-bold text-stone-800"></span>
           <button type="button" onclick="shiftMonth(1)" class="w-7 h-7 rounded hover:bg-stone-200 text-stone-700 font-bold">&rsaquo;</button>
         </div>
-
         <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-stone-400 mb-1">
           <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
         </div>
         <div id="cal-grid" class="grid grid-cols-7 gap-1 text-center text-xs mb-3"></div>
-
         <div id="cal-selected-info" class="hidden mb-3 p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-stm font-medium"></div>
-
         <div class="flex items-center gap-3 text-[10px] text-stone-500 mb-2 pb-2 border-b border-stone-100">
           <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-stm inline-block"></span> <span data-i18n="cal_leg_closed">Holiday / Closed</span></span>
           <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded border-2 border-gold inline-block"></span> <span data-i18n="cal_leg_today">Today</span></span>
         </div>
-
         <ul id="closures-list" class="divide-y divide-stone-100 text-xs mt-auto"></ul>
       </div>
 
@@ -153,6 +118,7 @@
       </div>
       <div class="flex flex-wrap gap-4 items-center">
         <a id="footer-main" href="https://www.stm.edu.my/" target="_blank" rel="noopener" class="hover:text-white">STM Main Website ↗</a>
+        <a href="/admin/" class="hover:text-white opacity-70">Staff Admin</a>
         <span>© 2026 STM Library</span>
       </div>
     </div>
@@ -195,153 +161,92 @@
         brand: "STM Library", nav_home: "Home", nav_guide: "Guide", nav_res: "Resources", nav_policy: "Policy", nav_about: "About",
         btn_opac: "Search Library Catalogue (OPAC)", btn_member: "Online Membership Application",
         sec_services_kicker: "LIBRARY SERVICES", sec_services: "Quick Access & Portals",
-        sec_services_sub: "Direct access to online membership, electronic databases, floor plan & DDC guide, and borrowing policies.",
-        c1_t: "Online Membership ↗", c1_d: "Apply or renew STM Library membership online for students, faculty, alumni, and external readers.",
-        c2_t: "Electronic & Online Resources", c2_d: "Subscribed databases, HyRead, OpenAthens, free trilingual resources, newspapers, and library catalogues.",
-        c3_t: "Floor Plan, Collections & DDC", c3_d: "Upper/Lower floor plans, book, periodical, multimedia & archival collections, and call number guide.",
-        c4_t: "Library Rules & Policies", c4_d: "Trilingual library rules, borrowing privileges, loan periods, and library use guidelines.",
+        sec_services_sub: "Direct access to online membership, electronic databases, archives, digital repository, floor plan & borrowing policies.",
         sec_notices: "Important Notices", sec_closures: "Upcoming Library Closures", hours_title: "Library Hours",
         cal_leg_closed: "Holiday / Closed", cal_leg_today: "Today", cal_none_month: "No scheduled holidays this month.",
         lbl_sem: "Semester:", lbl_vac: "Vacation:", lbl_night: "Night Opening:",
         chat_btn: "Ask Library", chat_title: "STM Library Assistant",
         chat_welcome: "Hello! Ask me about STM Library hours, membership, OPAC search, or electronic resources (English, Chinese, or Bahasa Malaysia).",
         chat_privacy: "Powered by Cloudflare AI. Chats are not saved. Do not enter personal data.",
-        open_now: "Open Now", closed_now: "Closed Now", closed_weekend: "Closed Today · Weekends & Public Holidays"
+        open_now: "Open Now", closed_now: "Closed Now", closed_lunch: "Closed for Lunch (1:00–2:00 PM)", closed_weekend: "Closed Today · Weekends & Public Holidays"
       },
       zh: {
         brand: "STM 圖書館", nav_home: "首頁", nav_guide: "導覽", nav_res: "資源", nav_policy: "規章", nav_about: "關於",
         btn_opac: "館藏目錄檢索 (OPAC)", btn_member: "線上入會申請",
         sec_services_kicker: "圖書館服務", sec_services: "快捷入口與服務",
-        sec_services_sub: "快速前往線上入會、電子資料庫、樓層平面圖與借閱規則。",
-        c1_t: "線上入會申請 ↗", c1_d: "提供本院師生、校友與校外讀者線上辦理入會與續約。",
-        c2_t: "電子與線上資源", c2_d: "館藏訂閱資料庫、HyRead、OpenAthens、三語免費資源與外部目錄。",
-        c3_t: "平面圖、館藏與索書號", c3_d: "上下層平面圖、各類實體與檔案館藏介紹及 DDC 找書指南。",
-        c4_t: "借閱規則與規章", c4_d: "中英馬三語圖書館規則、借閱權限與入館使用須知。",
+        sec_services_sub: "快速前往線上入會、電子資源、歷史檔案、數位典藏庫、樓層平面圖與借閱規則。",
         sec_notices: "重要公告", sec_closures: "近期閉館日曆", hours_title: "開放時間",
         cal_leg_closed: "假期／閉館", cal_leg_today: "今天", cal_none_month: "本月無排定假期。",
         lbl_sem: "學期期間：", lbl_vac: "假期期間：", lbl_night: "夜間開放：",
         chat_btn: "圖書館小助手", chat_title: "STM 圖書館小助手",
         chat_welcome: "您好！歡迎詢問 STM 圖書館開放時間、入會申請、OPAC 查書或電子資源（支援中／英／馬來文）。",
         chat_privacy: "由 Cloudflare AI 驅動，本站不保存對話紀錄，請勿輸入個人資料。",
-        open_now: "目前開放中", closed_now: "目前閉館中", closed_weekend: "今日閉館 · 週末／公共假期"
+        open_now: "目前開放中", closed_now: "目前閉館中", closed_lunch: "午休閉館中 (1:00–2:00 PM)", closed_weekend: "今日閉館 · 週末／公共假期"
       },
       ms: {
         brand: "Perpustakaan STM", nav_home: "Utama", nav_guide: "Panduan", nav_res: "Sumber", nav_policy: "Polisi", nav_about: "Mengenai",
         btn_opac: "Cari Katalog Perpustakaan (OPAC)", btn_member: "Permohonan Keahlian Dalam Talian",
         sec_services_kicker: "PERKHIDMATAN PERPUSTAKAAN", sec_services: "Akses Pantas & Portal",
-        sec_services_sub: "Akses terus ke keahlian dalam talian, pangkalan data elektronik, pelan lantai & polisi pinjaman.",
-        c1_t: "Keahlian Dalam Talian ↗", c1_d: "Mohon atau perbaharui keahlian perpustakaan untuk pelajar, pensyarah, alumni & ahli luar.",
-        c2_t: "Sumber Elektronik & Dalam Talian", c2_d: "Pangkalan data langganan, HyRead, OpenAthens, sumber percuma dan katalog perpustakaan lain.",
-        c3_t: "Pelan Lantai, Koleksi & DDC", c3_d: "Pelan aras atas/bawah, koleksi buku, berkala, multimedia, arkib & panduan nombor panggilan.",
-        c4_t: "Peraturan & Polisi Perpustakaan", c4_d: "Peraturan tiga bahasa, kelayakan pinjaman, tempoh pinjaman & panduan penggunaan.",
+        sec_services_sub: "Akses terus ke keahlian, sumber elektronik, arkib, repositori digital, pelan lantai & polisi.",
         sec_notices: "Notis Penting", sec_closures: "Kalendar Penutupan", hours_title: "Waktu Perpustakaan",
         cal_leg_closed: "Cuti / Tutup", cal_leg_today: "Hari Ini", cal_none_month: "Tiada cuti dijadualkan bulan ini.",
         lbl_sem: "Tempoh Semester:", lbl_vac: "Tempoh Cuti:", lbl_night: "Waktu Malam:",
         chat_btn: "Tanya Perpustakaan", chat_title: "Pembantu Perpustakaan STM",
         chat_welcome: "Helo! Tanya saya tentang waktu operasi, keahlian, OPAC atau sumber elektronik (English, Chinese, or Bahasa Malaysia).",
         chat_privacy: "Dikuasakan oleh Cloudflare AI. Perbualan tidak disimpan. Jangan masukkan data peribadi.",
-        open_now: "Dibuka Sekarang", closed_now: "Ditutup Sekarang", closed_weekend: "Ditutup Hari Ini · Hujung Minggu / Cuti Umum"
+        open_now: "Dibuka Sekarang", closed_now: "Ditutup Sekarang", closed_lunch: "Ditutup Waktu Rehat (1:00–2:00 ptg)", closed_weekend: "Ditutup Hari Ini · Hujung Minggu / Cuti Umum"
       }
     };
 
-    let settingsData = {
-      hero_title_en: "Seminari Theoloji Malaysia Library",
-      hero_sub_en: "Equipping theological scholarship, ministry formation, and lifelong learning with curated print collections and digital resources.",
-      hours_semester_en: "Mon–Fri, 8:30 AM – 5:30 PM",
-      hours_vacation_en: "Mon–Fri, 8:30 AM – 5:30 PM (Closed 1:00–2:00 PM)",
-      hours_night_en: "Mon, Wed, Thu, 8:00 PM – 11:00 PM (as scheduled)",
-      hours_note_en: "Closed on weekends, public holidays & Mon 8:30–9:00 AM (Staff Devotions).",
-      phone: "+606 632 2815", email: "library@stm.edu.my",
-      opac_url: "https://libopac.stm.edu.my/", membership_url: "https://libmembership.stm.edu.my/", main_site_url: "https://www.stm.edu.my/"
-    };
-    let noticesData = [];
-    let closuresData = [];
+    let settingsData = { operating_mode: "semester", banner_active: false, hero_title_en: "Seminari Theoloji Malaysia Library", hero_sub_en: "", hours_semester_en: "Mon–Fri, 8:30 AM – 5:30 PM", hours_vacation_en: "Mon–Fri, 8:30 AM – 5:30 PM (Closed 1:00–2:00 PM)", hours_night_en: "Mon, Wed, Thu, 8:00 PM – 11:00 PM", hours_note_en: "", phone: "+606 632 2815", email: "library@stm.edu.my", opac_url: "https://libopac.stm.edu.my/", membership_url: "https://libmembership.stm.edu.my/", main_site_url: "https://www.stm.edu.my/" };
+    let portalsData = [], noticesData = [], closuresData = [];
     let lang = localStorage.getItem('stm_lib_lang') || 'en';
-
     const myNowInit = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kuala_Lumpur' }));
-    let calYear = myNowInit.getFullYear();
-    let calMonth = myNowInit.getMonth();
-
+    let calYear = myNowInit.getFullYear(), calMonth = myNowInit.getMonth();
     const pick = (obj, base) => obj[base + '_' + lang] || obj[base + '_en'] || '';
 
     function setLang(l) {
-      lang = l;
-      localStorage.setItem('stm_lib_lang', l);
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const k = el.getAttribute('data-i18n');
-        if (i18n[l][k]) el.innerHTML = i18n[l][k];
-      });
-      ['en','zh','ms'].forEach(code => {
-        document.getElementById('btn-' + code).className = code === l
-          ? 'px-2.5 py-1 rounded-full bg-stm text-white transition'
-          : 'px-2.5 py-1 rounded-full text-stone-600 hover:text-stm transition';
-      });
-      renderDynamic();
-      updateStatus();
+      lang = l; localStorage.setItem('stm_lib_lang', l);
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[l][k]) el.innerHTML = i18n[l][k]; });
+      ['en','zh','ms'].forEach(code => document.getElementById('btn-' + code).className = code === l ? 'px-2.5 py-1 rounded-full bg-stm text-white transition' : 'px-2.5 py-1 rounded-full text-stone-600 hover:text-stm transition');
+      renderDynamic(); updateStatus();
     }
 
     function shiftMonth(delta) {
-      calMonth += delta;
-      if (calMonth < 0) { calMonth = 11; calYear--; }
-      if (calMonth > 11) { calMonth = 0; calYear++; }
-      document.getElementById('cal-selected-info').classList.add('hidden');
-      renderCalendar();
+      calMonth += delta; if (calMonth < 0) { calMonth = 11; calYear--; } if (calMonth > 11) { calMonth = 0; calYear++; }
+      document.getElementById('cal-selected-info').classList.add('hidden'); renderCalendar();
     }
-
-    function showDayClosure(dateStr, reason) {
-      const box = document.getElementById('cal-selected-info');
-      box.textContent = `${dateStr}: ${reason}`;
-      box.classList.remove('hidden');
-    }
+    function showDayClosure(dateStr, reason) { const box = document.getElementById('cal-selected-info'); box.textContent = `${dateStr}: ${reason}`; box.classList.remove('hidden'); }
 
     function renderCalendar() {
       const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kuala_Lumpur' }));
       const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-
       const locale = lang === 'zh' ? 'zh-MY' : (lang === 'ms' ? 'ms-MY' : 'en-US');
-      const monthLabel = new Date(calYear, calMonth, 1).toLocaleDateString(locale, { year: 'numeric', month: 'long' });
-      document.getElementById('cal-month-label').textContent = monthLabel;
-
-      const firstDay = new Date(calYear, calMonth, 1).getDay();
-      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-      const cells = [];
-
-      for (let i = 0; i < firstDay; i++) {
-        cells.push('<div></div>');
-      }
-
+      document.getElementById('cal-month-label').textContent = new Date(calYear, calMonth, 1).toLocaleDateString(locale, { year: 'numeric', month: 'long' });
+      const firstDay = new Date(calYear, calMonth, 1).getDay(), daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
       const monthPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
-      const monthEndStr = `${monthPrefix}-${String(daysInMonth).padStart(2, '0')}`;
-      const monthStartStr = `${monthPrefix}-01`;
-
+      const cells = [];
+      for (let i = 0; i < firstDay; i++) cells.push('<div></div>');
       for (let d = 1; d <= daysInMonth; d++) {
         const dateStr = `${monthPrefix}-${String(d).padStart(2, '0')}`;
         const dow = new Date(calYear, calMonth, d).getDay();
         const closure = closuresData.find(c => dateStr >= c.start && dateStr <= c.end);
         const isToday = dateStr === todayStr;
-
         let cls = 'h-7 w-7 mx-auto rounded-full flex items-center justify-center transition ';
         if (closure) {
-          const reason = pick(closure, 'reason').replace(/'/g, "\\'");
-          cls += 'bg-stm text-white font-bold cursor-pointer hover:bg-stm-dark ';
-          if (isToday) cls += 'ring-2 ring-gold ring-offset-1 ';
+          const reason = pick(closure, 'reason').replace(/'/g, "\'");
+          cls += 'bg-stm text-white font-bold cursor-pointer hover:bg-stm-dark ' + (isToday ? 'ring-2 ring-gold ring-offset-1 ' : '');
           cells.push(`<button type="button" title="${reason}" onclick="showDayClosure('${dateStr}','${reason}')" class="${cls}">${d}</button>`);
         } else {
-          cls += (dow === 0 || dow === 6) ? 'text-stone-400 ' : 'text-stone-700 ';
-          if (isToday) cls += 'ring-2 ring-gold font-bold text-stone-900 ';
+          cls += ((dow === 0 || dow === 6) ? 'text-stone-400 ' : 'text-stone-700 ') + (isToday ? 'ring-2 ring-gold font-bold text-stone-900 ' : '');
           cells.push(`<div class="${cls}">${d}</div>`);
         }
       }
       document.getElementById('cal-grid').innerHTML = cells.join('');
-
-      // Show closures overlapping the displayed month
+      const monthStartStr = `${monthPrefix}-01`, monthEndStr = `${monthPrefix}-${String(daysInMonth).padStart(2, '0')}`;
       const monthClosures = closuresData.filter(c => c.start <= monthEndStr && c.end >= monthStartStr);
       document.getElementById('closures-list').innerHTML = monthClosures.length
-        ? monthClosures.map(c => `
-          <li class="py-1.5 flex justify-between gap-2">
-            <span class="font-mono text-stm font-semibold whitespace-nowrap">${c.start === c.end ? c.start.slice(5) : c.start.slice(5) + '–' + c.end.slice(5)}</span>
-            <span class="text-stone-700 text-right">${pick(c, 'reason')}</span>
-          </li>`).join('')
+        ? monthClosures.map(c => `<li class="py-1.5 flex justify-between gap-2"><span class="font-mono text-stm font-semibold whitespace-nowrap">${c.start === c.end ? c.start.slice(5) : c.start.slice(5) + '–' + c.end.slice(5)}</span><span class="text-stone-700 text-right">${pick(c, 'reason')}</span></li>`).join('')
         : `<li class="py-1.5 text-stone-400">${i18n[lang].cal_none_month}</li>`;
     }
 
@@ -353,24 +258,40 @@
       const isHoliday = closuresData.some(c => todayStr >= c.start && todayStr <= c.end);
       const isWeekend = (day === 0 || day === 6);
       const isMonDevotion = (day === 1 && mins >= 510 && mins < 540);
-      const isOpen = !isWeekend && !isHoliday && !isMonDevotion && mins >= 510 && mins < 1050;
-      document.getElementById('status-dot').className = 'w-2.5 h-2.5 rounded-full ' + (isOpen ? 'bg-emerald-500' : 'bg-rose-500');
-      document.getElementById('status-text').textContent = isOpen
-        ? `${i18n[lang].open_now} · ${timeStr} MYT`
-        : (isWeekend || isHoliday ? `${i18n[lang].closed_weekend} (${timeStr} MYT)` : `${i18n[lang].closed_now} · ${timeStr} MYT`);
+      const isLunchBreak = (settingsData.operating_mode === 'vacation' && mins >= 780 && mins < 840);
+      const isOpen = !isWeekend && !isHoliday && !isMonDevotion && !isLunchBreak && mins >= 510 && mins < 1050;
+      document.getElementById('status-dot').className = 'w-2.5 h-2.5 rounded-full ' + (isOpen ? 'bg-emerald-500' : (isLunchBreak ? 'bg-amber-500' : 'bg-rose-500'));
+      let text = `${i18n[lang].closed_now} · ${timeStr} MYT`;
+      if (isOpen) text = `${i18n[lang].open_now} · ${timeStr} MYT`;
+      else if (isWeekend || isHoliday) text = `${i18n[lang].closed_weekend} (${timeStr} MYT)`;
+      else if (isLunchBreak) text = `${i18n[lang].closed_lunch} · ${timeStr} MYT`;
+      document.getElementById('status-text').textContent = text;
     }
 
     function renderDynamic() {
+      const b = document.getElementById('emergency-banner');
+      if (settingsData.banner_active && pick(settingsData, 'banner')) { b.textContent = '⚠️ ' + pick(settingsData, 'banner'); b.classList.remove('hidden'); }
+      else b.classList.add('hidden');
+
       document.getElementById('hero-title').textContent = pick(settingsData, 'hero_title');
       document.getElementById('hero-sub').textContent = pick(settingsData, 'hero_sub');
       document.getElementById('link-opac').href = settingsData.opac_url;
       document.getElementById('link-member-hero').href = settingsData.membership_url;
-      document.getElementById('link-member-card').href = settingsData.membership_url;
       document.getElementById('footer-phone').textContent = settingsData.phone;
       document.getElementById('footer-phone').href = 'tel:' + settingsData.phone.replace(/\s+/g, '');
       document.getElementById('footer-email').textContent = settingsData.email;
       document.getElementById('footer-email').href = 'mailto:' + settingsData.email;
       document.getElementById('footer-main').href = settingsData.main_site_url;
+
+      document.getElementById('portals-grid').innerHTML = portalsData.filter(p => p.active !== false).map(p => `
+        <a href="${p.url}" ${p.external ? 'target="_blank" rel="noopener"' : ''} class="bg-white p-6 rounded-xl border border-stone-200 hover:border-stm hover:shadow-md transition group">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-2xl">${p.icon || '🔗'}</span>
+            ${p.badge ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-gold border border-amber-200">${p.badge}</span>` : ''}
+          </div>
+          <h3 class="font-bold text-stone-900 group-hover:text-stm mb-1.5">${pick(p, 'title')}${p.external ? ' ↗' : ''}</h3>
+          <p class="text-xs text-stone-600 leading-relaxed">${pick(p, 'desc')}</p>
+        </a>`).join('');
 
       document.getElementById('hours-list').innerHTML = `
         <li><strong>${i18n[lang].lbl_sem}</strong> ${pick(settingsData, 'hours_semester')}</li>
@@ -379,14 +300,16 @@
         <li class="text-xs text-stone-500 pt-2 border-t border-stone-100">${pick(settingsData, 'hours_note')}</li>
       `;
 
-      const nBox = document.getElementById('notices-list');
-      const activeNotices = noticesData.filter(n => n.active !== false);
-      nBox.innerHTML = activeNotices.length
-        ? activeNotices.map(n => `
-          <div class="p-3.5 rounded-lg bg-amber-50/70 border border-amber-200/80">
-            <div class="font-bold text-stm mb-1">${pick(n, 'title')}</div>
-            <div class="text-stone-700 text-xs leading-relaxed">${pick(n, 'body')}</div>
-          </div>`).join('')
+      const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kuala_Lumpur' }));
+      const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      const activeNotices = noticesData.filter(n => {
+        if (n.active === false) return false;
+        if (n.publish_date && todayStr < n.publish_date) return false;
+        if (n.expiry_date && todayStr > n.expiry_date) return false;
+        return true;
+      });
+      document.getElementById('notices-list').innerHTML = activeNotices.length
+        ? activeNotices.map(n => `<div class="p-3.5 rounded-lg bg-amber-50/70 border border-amber-200/80"><div class="font-bold text-stm mb-1">${pick(n, 'title')}</div><div class="text-stone-700 text-xs leading-relaxed">${pick(n, 'body')}</div></div>`).join('')
         : '<div class="text-xs text-stone-500">No active notices.</div>';
 
       renderCalendar();
@@ -395,14 +318,15 @@
     setLang(lang);
     Promise.all([
       fetch('/data/settings.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('/data/portals.json').then(r => r.ok ? r.json() : null).catch(() => null),
       fetch('/data/notices.json').then(r => r.ok ? r.json() : null).catch(() => null),
       fetch('/data/closures.json').then(r => r.ok ? r.json() : null).catch(() => null)
-    ]).then(([s, n, c]) => {
+    ]).then(([s, p, n, c]) => {
       if (s) settingsData = { ...settingsData, ...s };
+      if (p && p.items) portalsData = p.items;
       if (n && n.items) noticesData = n.items;
       if (c && c.dates) closuresData = c.dates;
-      renderDynamic();
-      updateStatus();
+      renderDynamic(); updateStatus();
     });
 
     const chatBtn = document.getElementById('chat-btn'), chatBox = document.getElementById('chat-box');
@@ -410,8 +334,7 @@
     chatBtn.onclick = () => { chatBox.classList.toggle('hidden'); chatBox.classList.toggle('flex'); };
     document.getElementById('chat-close').onclick = () => { chatBox.classList.add('hidden'); chatBox.classList.remove('flex'); };
     document.getElementById('chat-form').onsubmit = async (e) => {
-      e.preventDefault();
-      const q = chatInput.value.trim(); if (!q) return;
+      e.preventDefault(); const q = chatInput.value.trim(); if (!q) return;
       chatInput.value = ''; chatSend.disabled = true;
       const u = document.createElement('div'); u.className = 'bg-stm text-white p-2.5 rounded-xl ml-auto max-w-[85%] whitespace-pre-wrap'; u.textContent = q; chatMsgs.appendChild(u);
       const b = document.createElement('div'); b.className = 'bg-white border border-stone-200 p-2.5 rounded-xl max-w-[85%] text-stone-500 whitespace-pre-wrap'; b.textContent = '...'; chatMsgs.appendChild(b);
@@ -421,9 +344,8 @@
         const data = await res.json();
         b.textContent = data.reply || data.error || 'Please email library@stm.edu.my.';
         b.classList.remove('text-stone-500'); b.classList.add('text-stone-800');
-      } catch {
-        b.textContent = 'Unable to reach AI right now. Please contact library@stm.edu.my or +606 632 2815.';
-      } finally { chatSend.disabled = false; chatMsgs.scrollTop = chatMsgs.scrollHeight; }
+      } catch { b.textContent = 'Unable to reach AI right now. Please contact library@stm.edu.my or +606 632 2815.'; }
+      finally { chatSend.disabled = false; chatMsgs.scrollTop = chatMsgs.scrollHeight; }
     };
   </script>
 </body>

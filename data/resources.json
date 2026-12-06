@@ -15,6 +15,20 @@
       "url": "https://www.hyread.com.tw/"
     },
     {
+      "cat": "arch",
+      "tag": "Archives",
+      "name": "STM Historical Archives & OMF Malaysia",
+      "desc": "Historical records of Christianity in Malaysia, OMF Malaysia archives, and Methodist periodicals. Update URL in Pages CMS once ArchivesSpace is live.",
+      "url": "../pages/guide.html#archives"
+    },
+    {
+      "cat": "arch",
+      "tag": "Repository",
+      "name": "STM Digital Repository",
+      "desc": "Institutional digital repository for STM theses, conference records, and digitized periodicals. Update URL in Pages CMS once DSpace is live.",
+      "url": "../pages/guide.html#archives"
+    },
+    {
       "cat": "free",
       "tag": "Free · EN",
       "name": "CCEL (Christian Classics Ethereal Library)",
