@@ -1,0 +1,42 @@
+name: Auto-Translate CMS JSON (EN -> ZH & BM)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/**.json"
+
+permissions:
+  contents: write
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    if: "!startsWith(github.event.head_commit.message, 'chore(i18n): auto-translate')"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Translate blank ZH/MS fields from EN
+        env:
+          TRANSLATE_API_URL: ${{ secrets.TRANSLATE_API_URL }}
+        run: node .github/scripts/translate-data.mjs
+
+      - name: Commit and push translations if changed
+        run: |
+          if [[ -n "$(git status --porcelain)" ]]; then
+            git config user.name "stm-library-bot"
+            git config user.email "bot@stm.edu.my"
+            git add data/
+            git commit -m "chore(i18n): auto-translate empty ZH and MS fields"
+            git push
+          else
+            echo "No empty ZH/MS fields to translate."
+          fi
