@@ -110,10 +110,34 @@
         <h2 class="text-lg font-bold text-stm mb-4" data-i18n="sec_notices">Important Notices</h2>
         <div id="notices-list" class="space-y-3 text-sm"></div>
       </div>
-      <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
-        <h2 class="text-lg font-bold text-stm mb-4" data-i18n="sec_closures">Upcoming Library Closures</h2>
-        <ul id="closures-list" class="divide-y divide-stone-100 text-sm"></ul>
+
+      <!-- Interactive Closure Calendar -->
+      <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-bold text-stm" data-i18n="sec_closures">Upcoming Library Closures</h2>
+        </div>
+
+        <div class="flex items-center justify-between bg-stone-50 rounded-lg px-2 py-1.5 mb-3 border border-stone-200">
+          <button type="button" onclick="shiftMonth(-1)" class="w-7 h-7 rounded hover:bg-stone-200 text-stone-700 font-bold">&lsaquo;</button>
+          <span id="cal-month-label" class="text-xs font-bold text-stone-800"></span>
+          <button type="button" onclick="shiftMonth(1)" class="w-7 h-7 rounded hover:bg-stone-200 text-stone-700 font-bold">&rsaquo;</button>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-stone-400 mb-1">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div id="cal-grid" class="grid grid-cols-7 gap-1 text-center text-xs mb-3"></div>
+
+        <div id="cal-selected-info" class="hidden mb-3 p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-stm font-medium"></div>
+
+        <div class="flex items-center gap-3 text-[10px] text-stone-500 mb-2 pb-2 border-b border-stone-100">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-stm inline-block"></span> <span data-i18n="cal_leg_closed">Holiday / Closed</span></span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded border-2 border-gold inline-block"></span> <span data-i18n="cal_leg_today">Today</span></span>
+        </div>
+
+        <ul id="closures-list" class="divide-y divide-stone-100 text-xs mt-auto"></ul>
       </div>
+
       <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
         <h2 class="text-lg font-bold text-stm mb-4" data-i18n="hours_title">Library Hours</h2>
         <ul id="hours-list" class="space-y-2.5 text-sm text-stone-700"></ul>
@@ -177,6 +201,7 @@
         c3_t: "Floor Plan, Collections & DDC", c3_d: "Upper/Lower floor plans, book, periodical, multimedia & archival collections, and call number guide.",
         c4_t: "Library Rules & Policies", c4_d: "Trilingual library rules, borrowing privileges, loan periods, and library use guidelines.",
         sec_notices: "Important Notices", sec_closures: "Upcoming Library Closures", hours_title: "Library Hours",
+        cal_leg_closed: "Holiday / Closed", cal_leg_today: "Today", cal_none_month: "No scheduled holidays this month.",
         lbl_sem: "Semester:", lbl_vac: "Vacation:", lbl_night: "Night Opening:",
         chat_btn: "Ask Library", chat_title: "STM Library Assistant",
         chat_welcome: "Hello! Ask me about STM Library hours, membership, OPAC search, or electronic resources (English, Chinese, or Bahasa Malaysia).",
@@ -192,7 +217,8 @@
         c2_t: "電子與線上資源", c2_d: "館藏訂閱資料庫、HyRead、OpenAthens、三語免費資源與外部目錄。",
         c3_t: "平面圖、館藏與索書號", c3_d: "上下層平面圖、各類實體與檔案館藏介紹及 DDC 找書指南。",
         c4_t: "借閱規則與規章", c4_d: "中英馬三語圖書館規則、借閱權限與入館使用須知。",
-        sec_notices: "重要公告", sec_closures: "近期閉館日期", hours_title: "開放時間",
+        sec_notices: "重要公告", sec_closures: "近期閉館日曆", hours_title: "開放時間",
+        cal_leg_closed: "假期／閉館", cal_leg_today: "今天", cal_none_month: "本月無排定假期。",
         lbl_sem: "學期期間：", lbl_vac: "假期期間：", lbl_night: "夜間開放：",
         chat_btn: "圖書館小助手", chat_title: "STM 圖書館小助手",
         chat_welcome: "您好！歡迎詢問 STM 圖書館開放時間、入會申請、OPAC 查書或電子資源（支援中／英／馬來文）。",
@@ -208,7 +234,8 @@
         c2_t: "Sumber Elektronik & Dalam Talian", c2_d: "Pangkalan data langganan, HyRead, OpenAthens, sumber percuma dan katalog perpustakaan lain.",
         c3_t: "Pelan Lantai, Koleksi & DDC", c3_d: "Pelan aras atas/bawah, koleksi buku, berkala, multimedia, arkib & panduan nombor panggilan.",
         c4_t: "Peraturan & Polisi Perpustakaan", c4_d: "Peraturan tiga bahasa, kelayakan pinjaman, tempoh pinjaman & panduan penggunaan.",
-        sec_notices: "Notis Penting", sec_closures: "Tarikh Penutupan Akan Datang", hours_title: "Waktu Perpustakaan",
+        sec_notices: "Notis Penting", sec_closures: "Kalendar Penutupan", hours_title: "Waktu Perpustakaan",
+        cal_leg_closed: "Cuti / Tutup", cal_leg_today: "Hari Ini", cal_none_month: "Tiada cuti dijadualkan bulan ini.",
         lbl_sem: "Tempoh Semester:", lbl_vac: "Tempoh Cuti:", lbl_night: "Waktu Malam:",
         chat_btn: "Tanya Perpustakaan", chat_title: "Pembantu Perpustakaan STM",
         chat_welcome: "Helo! Tanya saya tentang waktu operasi, keahlian, OPAC atau sumber elektronik (English, Chinese, or Bahasa Malaysia).",
@@ -231,6 +258,10 @@
     let closuresData = [];
     let lang = localStorage.getItem('stm_lib_lang') || 'en';
 
+    const myNowInit = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kuala_Lumpur' }));
+    let calYear = myNowInit.getFullYear();
+    let calMonth = myNowInit.getMonth();
+
     const pick = (obj, base) => obj[base + '_' + lang] || obj[base + '_en'] || '';
 
     function setLang(l) {
@@ -247,6 +278,71 @@
       });
       renderDynamic();
       updateStatus();
+    }
+
+    function shiftMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      document.getElementById('cal-selected-info').classList.add('hidden');
+      renderCalendar();
+    }
+
+    function showDayClosure(dateStr, reason) {
+      const box = document.getElementById('cal-selected-info');
+      box.textContent = `${dateStr}: ${reason}`;
+      box.classList.remove('hidden');
+    }
+
+    function renderCalendar() {
+      const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kuala_Lumpur' }));
+      const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+
+      const locale = lang === 'zh' ? 'zh-MY' : (lang === 'ms' ? 'ms-MY' : 'en-US');
+      const monthLabel = new Date(calYear, calMonth, 1).toLocaleDateString(locale, { year: 'numeric', month: 'long' });
+      document.getElementById('cal-month-label').textContent = monthLabel;
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const cells = [];
+
+      for (let i = 0; i < firstDay; i++) {
+        cells.push('<div></div>');
+      }
+
+      const monthPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+      const monthEndStr = `${monthPrefix}-${String(daysInMonth).padStart(2, '0')}`;
+      const monthStartStr = `${monthPrefix}-01`;
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${monthPrefix}-${String(d).padStart(2, '0')}`;
+        const dow = new Date(calYear, calMonth, d).getDay();
+        const closure = closuresData.find(c => dateStr >= c.start && dateStr <= c.end);
+        const isToday = dateStr === todayStr;
+
+        let cls = 'h-7 w-7 mx-auto rounded-full flex items-center justify-center transition ';
+        if (closure) {
+          const reason = pick(closure, 'reason').replace(/'/g, "\\'");
+          cls += 'bg-stm text-white font-bold cursor-pointer hover:bg-stm-dark ';
+          if (isToday) cls += 'ring-2 ring-gold ring-offset-1 ';
+          cells.push(`<button type="button" title="${reason}" onclick="showDayClosure('${dateStr}','${reason}')" class="${cls}">${d}</button>`);
+        } else {
+          cls += (dow === 0 || dow === 6) ? 'text-stone-400 ' : 'text-stone-700 ';
+          if (isToday) cls += 'ring-2 ring-gold font-bold text-stone-900 ';
+          cells.push(`<div class="${cls}">${d}</div>`);
+        }
+      }
+      document.getElementById('cal-grid').innerHTML = cells.join('');
+
+      // Show closures overlapping the displayed month
+      const monthClosures = closuresData.filter(c => c.start <= monthEndStr && c.end >= monthStartStr);
+      document.getElementById('closures-list').innerHTML = monthClosures.length
+        ? monthClosures.map(c => `
+          <li class="py-1.5 flex justify-between gap-2">
+            <span class="font-mono text-stm font-semibold whitespace-nowrap">${c.start === c.end ? c.start.slice(5) : c.start.slice(5) + '–' + c.end.slice(5)}</span>
+            <span class="text-stone-700 text-right">${pick(c, 'reason')}</span>
+          </li>`).join('')
+        : `<li class="py-1.5 text-stone-400">${i18n[lang].cal_none_month}</li>`;
     }
 
     function updateStatus() {
@@ -293,16 +389,7 @@
           </div>`).join('')
         : '<div class="text-xs text-stone-500">No active notices.</div>';
 
-      const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kuala_Lumpur' }));
-      const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-      const upcoming = closuresData.filter(c => c.end >= todayStr).slice(0, 6);
-      document.getElementById('closures-list').innerHTML = upcoming.length
-        ? upcoming.map(c => `
-          <li class="py-2.5 flex justify-between gap-3 text-xs">
-            <span class="font-mono text-stm font-semibold whitespace-nowrap">${c.start === c.end ? c.start : c.start + ' – ' + c.end}</span>
-            <span class="text-stone-700 text-right">${pick(c, 'reason')}</span>
-          </li>`).join('')
-        : '<li class="py-2 text-xs text-stone-500">No upcoming closures scheduled.</li>';
+      renderCalendar();
     }
 
     setLang(lang);
