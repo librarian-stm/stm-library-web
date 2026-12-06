@@ -3,28 +3,28 @@
     {
       "cat": "sub",
       "tag": "Subscription",
-      "name": "ATLA Religion Database / EBSCO",
+      "name": "EBSCOhost® Resources (OpenAthens)",
       "desc_paragraphs": [
         {
-          "text_en": "Full-text theological journals and research articles (OpenAthens login required).",
-          "text_zh": "全文神學期刊及研究文章（需OpenAthens登入）",
-          "text_ms": "Jurnal teologi penuh teks dan rencana penyelidikan (log masuk OpenAthens diperlukan).",
+          "text_en": "STM Library subscribes to the following resource collections hosted by EBSCO on its EBSCOhost® platform. Users will be able to search all the EBSCOhost subscriptions simultaneously by default (bringing together e-books, periodicals and other content for a seamless search experience), or opt instead to search each collection separately. Click on the common access link above to search the various resources. \n \na) AtlaSerials PLUS® (Atlas PLUS®) includes more than 650+ full-text journals in many diverse areas of religion and theology, with full-text content in more than 20 languages from more than 40 different countries. Atlas PLUS includes all of the titles in Atla’s original full-text product, AtlaSerials® (Atlas®), and 390+ additional full-text titles. More information and the latest journal titles list can be found HERE. For help, you may view ATLA's tutorial videos.\n \nb) Bibliography of Asian Studies™ (BAS) \nBAS is produced by the Association for Asian Studies and covers all subjects with special focus on the humanities and social sciences. A comprehensive Western-language database on East, Southeast and South Asia, this bibliography is intended for students and scholars interested in any aspect, discipline or sub-region of Asia. Through its extensive bibliographical coverage, it is an excellent means for discovering citations and the full-text of Western-language journal articles, review articles, conference proceedings and chapters in edited volumes and Festschriften published anywhere in the world that deal with East, Southeast and South Asia and with the overseas Asian communities. Several hundred journals that focus on Asia are indexed in the BAS.\n \nc) EBSCO eBooks™ Religion Collection \nThis ebook collection aims to support the research needs of students and faculty in the study of religion, covering a broad range of religious subjects (including philosophy, ethics, history of religions, Christianity, Judaism, Islam, Buddhism and religious texts) to help readers explore religious beliefs, faith, cultural systems and world views. Featuring close to 10,000 titles from many university presses, academic publishers and reputable religion publishers, titles in this collection range from introductory text for undergraduate coursework to more complex works for advanced scholars.",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "muted",
           "align": "left"
         }
       ],
-      "url": "https://search.ebscohost.com/"
+      "url": "https://search.ebscohost.com/login.aspx?authtype=sso&custid=ns074415&groupid=main&profile=ehost"
     },
     {
       "cat": "sub",
-      "tag": "Subscription · Chinese",
-      "name": "HyRead Chinese eBooks",
+      "tag": "Subscription",
+      "name": "Biblical Archaeology Society Library (login ID and password required)",
       "desc_paragraphs": [
         {
-          "text_en": "Chinese theological and general e-books accessible via OpenAthens.",
-          "text_zh": "透過OpenAthens存取的中文神學及一般電子書。",
+          "text_en": "The Biblical Archaeology Society is a nonprofit, nondenominational, educational organization dedicated to the dissemination of information about archaeology in the Bible lands. Their online archive, the BAS Library, is an unmatched Biblical archaeology resource providing a wealth of material by world-renowned scholars.\nBiblical Archaeology Review (Magazine)\nBible Review (Magazine)  \nArchaeology Odyssey (Magazine)  \nThe New Encyclopedia of Archaeological Excavations in the Holy Land (V.5) \nBooks \nSpecial Collections \nVideos",
+          "text_zh": "",
           "text_ms": "Buku elektronik teologi dan umum bahasa Cina yang boleh diakses melalui OpenAthens.",
           "style": "normal",
           "size": "sm",
@@ -32,7 +32,7 @@
           "align": "left"
         }
       ],
-      "url": "https://www.hyread.com.tw/"
+      "url": "https://www.baslibrary.org/"
     },
     {
       "cat": "arch",
