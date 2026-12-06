@@ -7,8 +7,8 @@
       "reason_paragraphs": [
         {
           "text_en": "Christmas Week (TBC)",
-          "text_zh": "聖誕週（待確認）",
-          "text_ms": "Minggu Krismas (TBC)",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "default",
@@ -22,8 +22,8 @@
       "reason_paragraphs": [
         {
           "text_en": "Christmas Day",
-          "text_zh": "聖誕節",
-          "text_ms": "Hari Krismas",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "default",
@@ -37,8 +37,8 @@
       "reason_paragraphs": [
         {
           "text_en": "New Year's Day",
-          "text_zh": "新年第一天",
-          "text_ms": "Hari Tahun Baru",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "default",
@@ -52,8 +52,8 @@
       "reason_paragraphs": [
         {
           "text_en": "Israk & Mikraj",
-          "text_zh": "伊斯拉克與米拉吉",
-          "text_ms": "Israk & Mikraj",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "default",
@@ -67,8 +67,8 @@
       "reason_paragraphs": [
         {
           "text_en": "STM Annual Retreat (TBC)",
-          "text_zh": "STM 年度退修會（待確認）",
-          "text_ms": "Persidangan Tahunan STM (TBC)",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "default",
@@ -82,8 +82,8 @@
       "reason_paragraphs": [
         {
           "text_en": "NS Yang Dipertuan Besar's Birthday",
-          "text_zh": "霹靂州最高統治者陛下的生日",
-          "text_ms": "Hari Keputeraan NS Yang Dipertuan Besar",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "default",
@@ -97,8 +97,8 @@
       "reason_paragraphs": [
         {
           "text_en": "Thaipusam",
-          "text_zh": "泰米爾月份的泰普薩節（Thaipusam）是STM圖書館的閉館日，敬請注意。 \n在這一天，圖書館將不提供任何服務，包括OPAC、Koha、OpenAthens、HyRead等電子資源。\n圖書館將於次日恢復正常營業，歡迎讀者使用STM圖書館的各項服務，包括查詢ATLA、DDC分類等。\n同時，OMF Malaysia和其他機構的讀者也可使用圖書館的服務。\n圖書館的服務語言包括英語、Bahasa Malaysia、Tamil等。",
-          "text_ms": "Thaipusam",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "default",
@@ -112,8 +112,8 @@
       "reason_paragraphs": [
         {
           "text_en": "Chinese New Year (Replacement)",
-          "text_zh": "農曆新年（替代）",
-          "text_ms": "Tahun Baru Cina (Gantian)",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "default",
@@ -127,8 +127,8 @@
       "reason_paragraphs": [
         {
           "text_en": "Hari Raya Aidilfitri",
-          "text_zh": "開齋節",
-          "text_ms": "Hari Raya Aidilfitri",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "default",
@@ -142,8 +142,8 @@
       "reason_paragraphs": [
         {
           "text_en": "STM Day of Prayer & Fasting",
-          "text_zh": "STM 禱告與禁食日",
-          "text_ms": "Hari Doa & Puasa STM",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "default",
@@ -157,8 +157,8 @@
       "reason_paragraphs": [
         {
           "text_en": "Good Friday",
-          "text_zh": "耶穌受難日",
-          "text_ms": "Jumaat Agung",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "default",

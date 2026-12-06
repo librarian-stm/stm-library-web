@@ -67,7 +67,6 @@
       </div>
     </div>
   </header>
-
   <main class="max-w-6xl mx-auto px-4 py-10 space-y-8">
     <div id="archive-view" class="space-y-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-line">
@@ -84,7 +83,6 @@
           <button onclick="setCat('New Arrivals')" id="pcat-New Arrivals" class="pcat-btn px-3 py-1.5 rounded-lg bg-white border border-line text-stone-700">New Arrivals</button>
         </div>
       </div>
-
       <div id="posts-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="text-sm text-stone-400">Loading posts...</div>
       </div>
@@ -97,7 +95,6 @@
       <article id="single-article" class="bg-white p-6 md:p-9 rounded-2xl border border-line shadow-card space-y-5"></article>
     </div>
   </main>
-
   <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-line flex justify-around py-2 text-[11px] font-medium z-40">
     <a href="/index.html" class="text-stone-600 flex flex-col items-center"><span>🏠</span><span data-i18n="nav_home">Home</span></a>
     <a href="/pages/guide.html" class="text-stone-600 flex flex-col items-center"><span>🗺️</span><span data-i18n="nav_guide">Guide</span></a>
@@ -106,7 +103,6 @@
     <a href="/pages/policy.html" class="text-stone-600 flex flex-col items-center"><span>📜</span><span data-i18n="nav_policy">Policy</span></a>
     <a href="/pages/about.html" class="text-stone-600 flex flex-col items-center"><span>ℹ️</span><span data-i18n="nav_about">About</span></a>
   </nav>
-
   <script>
     const i18n = {
       en: { brand:"STM Library", nav_home:"Home", nav_guide:"Guide", nav_res:"Resources", nav_news:"News", nav_policy:"Policy", nav_about:"About", title:"News, Events & Updates", subtitle:"Announcements, archival milestones, workshops, and new library acquisitions.", back_all:"Back to All Posts", read_more:"Read Article" },
@@ -160,11 +156,7 @@
         if (settingsData.banner_active && bHtml) { b.innerHTML = bHtml; b.classList.remove('hidden'); } else b.classList.add('hidden');
       }
       if (menusData) stmRenderDynamicMenus(menusData, lang);
-
-      const list = allPosts
-        .map((p, idx) => ({ ...p, _idx: idx }))
-        .filter(p => currentCat === 'all' || p.category === currentCat);
-
+      const list = allPosts.map((p, idx) => ({ ...p, _idx: idx })).filter(p => currentCat === 'all' || p.category === currentCat);
       document.getElementById('posts-grid').innerHTML = list.length
         ? list.map(p => `
           <article onclick="openSingle(${p._idx})" class="cursor-pointer bg-white rounded-2xl border border-line shadow-card hover:shadow-card-hover hover:border-stm/40 hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col justify-between group">
@@ -193,7 +185,6 @@
       ['en','zh','ms'].forEach(c => document.getElementById('btn-'+c).className = c===l ? 'px-2.5 py-1 rounded-full bg-stm text-white shadow-2xs' : 'px-2.5 py-1 rounded-full text-stone-600 hover:text-stm');
       renderPosts();
     }
-
     setLang(lang);
     Promise.all([
       fetch('/api/posts').then(r => r.ok ? r.json() : null).catch(() => null),
@@ -204,10 +195,7 @@
       settingsData = s; menusData = m;
       renderPosts();
       const targetSlug = new URLSearchParams(window.location.search).get('post');
-      if (targetSlug) {
-        const found = allPosts.findIndex(p => p.slug === targetSlug);
-        if (found >= 0) openSingle(found);
-      }
+      if (targetSlug) { const found = allPosts.findIndex(p => p.slug === targetSlug); if (found >= 0) openSingle(found); }
     });
   </script>
 </body>

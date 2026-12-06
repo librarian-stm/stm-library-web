@@ -55,7 +55,7 @@
         </div>
       </div>
       <div class="flex items-center gap-3">
-        <a href="/admin/" class="text-xs text-stone-600 hover:text-stm underline">Admin Hub</a>
+        <a href="/admin/" class="text-xs text-stone-600 hover:text-stm underline">WP Admin</a>
         <a href="/" class="text-xs text-stone-600 hover:text-stm underline">View Website ↗</a>
         <button id="btn-logout" onclick="logout()" class="hidden text-xs px-3 py-1.5 rounded-lg border border-line hover:bg-parchment">Log Out</button>
       </div>
@@ -190,11 +190,7 @@
       const start = document.getElementById('f-start').value, end = document.getElementById('f-end').value || start;
       const reason_en = document.getElementById('f-en').value.trim(), reason_zh = document.getElementById('f-zh').value.trim(), reason_ms = document.getElementById('f-ms').value.trim();
       if (!start || !reason_en) { alert('Please enter at least a Start Date and English Reason.'); return; }
-      const entry = {
-        start,
-        end: end < start ? start : end,
-        reason_paragraphs: [{ text_en: reason_en, text_zh: reason_zh, text_ms: reason_ms, style: "normal", size: "sm", color: "default", align: "left" }]
-      };
+      const entry = { start, end: end < start ? start : end, reason_paragraphs: [{ text_en: reason_en, text_zh: reason_zh, text_ms: reason_ms, style: "normal", size: "sm", color: "default", align: "left" }] };
       if (editingIndex >= 0) closuresPayload.dates[editingIndex] = entry; else closuresPayload.dates.push(entry);
       closuresPayload.dates.sort((a, b) => a.start.localeCompare(b.start));
       editingIndex = -1; dirty = true; renderAll();

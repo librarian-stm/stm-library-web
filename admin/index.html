@@ -3,96 +3,1230 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Staff Admin Hub — STM Library</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <title>STM Library Admin — WordPress-Style CMS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
+            wpdark: '#1d2327',
+            wpdarker: '#101517',
+            wphover: '#2c3338',
+            wpblue: '#2271b1',
+            'wpblue-dark': '#135e96',
+            wpbg: '#f0f0f1',
             stm: '#8B1E24',
-            'stm-dark': '#671318',
-            'stm-soft': '#FDF4F4',
-            gold: '#A87908',
-            'gold-soft': '#FDF8EB',
-            surface: '#FAF9F6',
-            parchment: '#F4F0E8',
-            line: '#E6E0D4'
-          },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
-            serif: ['"Playfair Display"', '"Noto Serif TC"', 'Georgia', 'serif']
-          },
-          boxShadow: {
-            card: '0 1px 3px 0 rgba(28, 25, 23, 0.04), 0 6px 16px -4px rgba(139, 30, 36, 0.06)',
-            'card-hover': '0 10px 24px -6px rgba(139, 30, 36, 0.14), 0 4px 10px -4px rgba(28, 25, 23, 0.06)'
+            gold: '#A87908'
           }
         }
       }
     };
   </script>
   <style>
-    .hero-pattern {
-      background-image:
-        radial-gradient(circle at 18% 20%, rgba(255, 248, 220, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 85% 75%, rgba(245, 196, 81, 0.12) 0%, transparent 45%),
-        linear-gradient(135deg, #962621 0%, #8B1E24 48%, #5E1015 100%);
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; }
+    .wp-card { background: #fff; border: 1px solid #c3c4c7; box-shadow: 0 1px 1px rgba(0,0,0,.04); }
+    .wp-card-header { border-bottom: 1px solid #c3c4c7; padding: 10px 14px; font-weight: 600; font-size: 14px; color: #1d2327; }
+    .wp-input { width: 100%; border: 1px solid #8c8f94; border-radius: 4px; padding: 6px 10px; font-size: 13px; background: #fff; color: #2c3338; }
+    .wp-input:focus { outline: none; border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; }
+    .wp-btn-primary { background: #2271b1; color: #fff; border: 1px solid #2271b1; border-radius: 3px; padding: 6px 14px; font-size: 13px; font-weight: 500; cursor: pointer; }
+    .wp-btn-primary:hover { background: #135e96; border-color: #135e96; }
+    .wp-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .wp-btn-secondary { background: #f6f7f7; color: #2271b1; border: 1px solid #2271b1; border-radius: 3px; padding: 5px 12px; font-size: 13px; cursor: pointer; }
+    .wp-btn-secondary:hover { background: #f0f0f1; }
+    .wp-btn-danger { color: #b32d2e; border: 1px solid transparent; background: transparent; padding: 4px 8px; font-size: 12px; cursor: pointer; }
+    .wp-btn-danger:hover { text-decoration: underline; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 14px; font-size: 13px; color: #f0f0f1; cursor: pointer; border-left: 4px solid transparent; }
+    .nav-item:hover { background: #2c3338; color: #72aee6; }
+    .nav-item.active { background: #2271b1; color: #fff; font-weight: 600; border-left-color: #72aee6; }
   </style>
-  <script src="/assets/js/blocks.js"></script>
 </head>
-<body class="bg-surface text-stone-800 min-h-screen font-sans antialiased">
-  <header class="bg-white border-b border-line">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <span id="site-logo" class="flex items-center"><span class="w-10 h-10 rounded-xl bg-stm text-white font-serif font-bold flex items-center justify-center text-sm">STM</span></span>
+<body class="bg-wpbg text-[#2c3338] min-h-screen antialiased">
+
+  <!-- LOGIN SCREEN (WordPress style) -->
+  <div id="wp-login" class="min-h-screen flex flex-col items-center justify-center px-4">
+    <div class="w-full max-w-sm">
+      <div class="flex flex-col items-center mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-stm text-white font-serif font-bold text-xl flex items-center justify-center shadow-md mb-3">STM</div>
+        <div class="text-base font-semibold text-wpdark">Seminari Theoloji Malaysia Library</div>
+      </div>
+      <form onsubmit="wpLogin(event)" class="wp-card p-6 space-y-4">
         <div>
-          <div class="font-bold text-stone-900">STM Library Staff Admin Hub</div>
-          <div class="text-[11px] text-stone-500">Bookmark this page for daily website maintenance</div>
+          <label class="block text-xs font-medium text-[#2c3338] mb-1">Librarian Admin Password</label>
+          <input id="login-pass" type="password" required class="wp-input py-2" placeholder="Enter password..." />
+        </div>
+        <div id="login-err" class="hidden text-xs text-[#b32d2e] bg-red-50 border-l-4 border-[#b32d2e] p-2.5"></div>
+        <div class="flex items-center justify-between pt-1">
+          <a href="/" class="text-xs text-[#50575e] hover:text-wpblue">← Back to Website</a>
+          <button id="login-submit" type="submit" class="wp-btn-primary">Log In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN WORDPRESS SHELL -->
+  <div id="wp-app" class="hidden min-h-screen flex flex-col">
+    <!-- Top 32px WordPress Admin Bar -->
+    <header class="h-8 bg-wpdark text-[#f0f0f1] px-3 flex items-center justify-between text-xs sticky top-0 z-50 border-b border-wpdarker">
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="toggleMobileSidebar()" class="md:hidden text-white font-bold px-1">☰</button>
+        <a href="/" target="_blank" rel="noopener" class="flex items-center gap-1.5 hover:text-[#72aee6] font-medium">
+          <span>🏛️</span><span>STM Library — Visit Site</span>
+        </a>
+        <div class="hidden sm:flex items-center gap-3 text-[#c3c4c7]">
+          <button type="button" onclick="openNewPost()" class="hover:text-[#72aee6]">+ New Post</button>
+          <button type="button" onclick="openNewPage()" class="hover:text-[#72aee6]">+ New Page</button>
+          <button type="button" onclick="switchTab('notices')" class="hover:text-[#72aee6]">+ Notice</button>
         </div>
       </div>
-      <a href="/" class="text-xs font-semibold text-stm underline">View Live Website ↗</a>
+      <div class="flex items-center gap-3">
+        <span id="global-toast" class="hidden px-2 py-0.5 rounded bg-emerald-700 text-white text-[11px]">Saved!</span>
+        <span class="text-[#c3c4c7] hidden sm:inline">Howdy, Librarian</span>
+        <button type="button" onclick="wpLogout()" class="hover:text-[#72aee6]">Log Out</button>
+      </div>
+    </header>
+
+    <div class="flex-1 flex relative">
+      <!-- Left Dark WordPress Sidebar -->
+      <aside id="wp-sidebar" class="hidden md:flex w-48 bg-wpdark text-[#f0f0f1] flex-col shrink-0 select-none">
+        <nav class="py-2 space-y-0.5 flex-1">
+          <div onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item active"><span>📊</span><span>Dashboard</span></div>
+          <div class="border-t border-[#2c3338] my-1.5"></div>
+          <div onclick="switchTab('posts')" id="nav-posts" class="nav-item"><span>📌</span><span>Posts (News)</span></div>
+          <div onclick="switchTab('pages')" id="nav-pages" class="nav-item"><span>📄</span><span>Pages</span></div>
+          <div onclick="switchTab('notices')" id="nav-notices" class="nav-item"><span>📢</span><span>Notices</span></div>
+          <div onclick="switchTab('media')" id="nav-media" class="nav-item"><span>🖼️</span><span>Media &amp; Logo</span></div>
+          <div class="border-t border-[#2c3338] my-1.5"></div>
+          <div onclick="switchTab('portals')" id="nav-portals" class="nav-item"><span>🔗</span><span>Quick Portals</span></div>
+          <div onclick="switchTab('resources')" id="nav-resources" class="nav-item"><span>🌐</span><span>E-Resources</span></div>
+          <div onclick="switchTab('guide')" id="nav-guide" class="nav-item"><span>🗺️</span><span>Floor &amp; Guide</span></div>
+          <div onclick="switchTab('policy')" id="nav-policy" class="nav-item"><span>📜</span><span>Policy &amp; Rules</span></div>
+          <div onclick="switchTab('about')" id="nav-about" class="nav-item"><span>ℹ️</span><span>About &amp; Staff</span></div>
+          <div onclick="switchTab('closures')" id="nav-closures" class="nav-item"><span>📅</span><span>Closures</span></div>
+          <div class="border-t border-[#2c3338] my-1.5"></div>
+          <div onclick="switchTab('menus')" id="nav-menus" class="nav-item"><span>🧭</span><span>Menus</span></div>
+          <div onclick="switchTab('settings')" id="nav-settings" class="nav-item"><span>⚙️</span><span>Settings</span></div>
+        </nav>
+        <div class="p-3 text-[11px] text-[#8c8f94] border-t border-[#2c3338]">
+          <div>Auto-Translate Active</div>
+          <div class="text-[10px]">Leave ZH/MS blank to auto-translate via GitHub Actions</div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main id="wp-content" class="flex-1 p-4 md:p-6 max-w-7xl overflow-x-hidden"></main>
     </div>
-  </header>
-  <main class="max-w-5xl mx-auto px-4 py-10 space-y-8">
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <a href="https://app.pagescms.org/github/librarian-stm/stm-library-web/main" target="_blank" rel="noopener" class="bg-white p-6 rounded-2xl border border-line shadow-card hover:shadow-card-hover hover:border-stm/40 hover:-translate-y-0.5 transition-all">
-        <div class="text-2xl mb-3">📝</div>
-        <h2 class="font-bold text-stone-900 mb-1">Pages CMS (WordPress-Style Editor) ↗</h2>
-        <p class="text-xs text-stone-600 leading-relaxed">Create/edit Custom Pages, News Posts, Navigation Menus, Logo, and styled content blocks with auto-translation.</p>
-      </a>
-      <a href="/admin/calendar.html" class="bg-white p-6 rounded-2xl border border-line shadow-card hover:shadow-card-hover hover:border-stm/40 hover:-translate-y-0.5 transition-all">
-        <div class="text-2xl mb-3">📅</div>
-        <h2 class="font-bold text-stone-900 mb-1">Visual Holiday Calendar</h2>
-        <p class="text-xs text-stone-600 leading-relaxed">Click directly on calendar dates to add, edit, or delete library closures and public holidays.</p>
-      </a>
-      <a href="/pages/posts.html" class="bg-white p-6 rounded-2xl border border-line shadow-card hover:shadow-card-hover hover:border-stm/40 hover:-translate-y-0.5 transition-all">
-        <div class="text-2xl mb-3">📰</div>
-        <h2 class="font-bold text-stone-900 mb-1">View Published Posts</h2>
-        <p class="text-xs text-stone-600 leading-relaxed">Preview library news, archival updates, and event posts.</p>
-      </a>
-      <a href="https://libopac.stm.edu.my/" target="_blank" rel="noopener" class="bg-white p-6 rounded-2xl border border-line shadow-card hover:shadow-card-hover hover:border-stm/40 hover:-translate-y-0.5 transition-all">
-        <div class="text-2xl mb-3">📚</div>
-        <h2 class="font-bold text-stone-900 mb-1">Koha Library Catalogue ↗</h2>
-        <p class="text-xs text-stone-600 leading-relaxed">Open STM Library OPAC (libopac.stm.edu.my).</p>
-      </a>
-      <a href="https://libmembership.stm.edu.my/" target="_blank" rel="noopener" class="bg-white p-6 rounded-2xl border border-line shadow-card hover:shadow-card-hover hover:border-stm/40 hover:-translate-y-0.5 transition-all">
-        <div class="text-2xl mb-3">🪪</div>
-        <h2 class="font-bold text-stone-900 mb-1">Online Membership Portal ↗</h2>
-        <p class="text-xs text-stone-600 leading-relaxed">Manage membership applications and renewals.</p>
-      </a>
-      <a href="https://recommendation.stm.edu.my/" target="_blank" rel="noopener" class="bg-white p-6 rounded-2xl border border-line shadow-card hover:shadow-card-hover hover:border-stm/40 hover:-translate-y-0.5 transition-all">
-        <div class="text-2xl mb-3">✨</div>
-        <h2 class="font-bold text-stone-900 mb-1">Book Recommendation ↗</h2>
-        <p class="text-xs text-stone-600 leading-relaxed">Review patron book recommendations.</p>
-      </a>
-    </div>
-  </main>
+  </div>
+
   <script>
-    fetch('/data/settings.json').then(r => r.ok ? r.json() : null).then(s => { if (s && s.logo_image) stmRenderLogo('site-logo', s.logo_image); }).catch(() => {});
+    let adminPass = sessionStorage.getItem('stm_admin_pass') || '';
+    let activeTab = 'dashboard';
+    let cache = {
+      settings: null, menus: null, portals: null, notices: null,
+      closures: null, resources: null, policy: null, guide: null, about: null,
+      posts: [], pages: [], media: []
+    };
+    let editingPost = null; // { isNew, path, sha, data }
+    let editingPage = null; // { isNew, path, sha, data }
+
+    function toast(msg, isErr = false) {
+      const el = document.getElementById('global-toast');
+      el.textContent = msg;
+      el.className = `px-2.5 py-0.5 rounded text-white text-[11px] font-medium ${isErr ? 'bg-[#b32d2e]' : 'bg-emerald-700'}`;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3500);
+    }
+
+    function toggleMobileSidebar() {
+      const sb = document.getElementById('wp-sidebar');
+      sb.classList.toggle('hidden');
+      sb.classList.toggle('fixed');
+      sb.classList.toggle('inset-y-8');
+      sb.classList.toggle('left-0');
+      sb.classList.toggle('z-40');
+    }
+
+    async function apiGet(action, path) {
+      const url = `/api/cms?action=${encodeURIComponent(action)}&path=${encodeURIComponent(path)}`;
+      const res = await fetch(url, { headers: { 'X-Admin-Password': adminPass } });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch('/api/cms', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Password': adminPass },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Save failed');
+      return data;
+    }
+
+    async function translateField(enText, targetLang) {
+      if (!enText || !enText.trim()) return '';
+      const res = await fetch('/api/translate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: enText, target: targetLang })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Translate error');
+      return data.translation || '';
+    }
+
+    async function wpLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('login-pass').value.trim();
+      const err = document.getElementById('login-err');
+      const btn = document.getElementById('login-submit');
+      err.classList.add('hidden');
+      btn.disabled = true;
+      try {
+        adminPass = pass;
+        const s = await apiGet('read', 'data/settings.json');
+        cache.settings = s.data;
+        sessionStorage.setItem('stm_admin_pass', pass);
+        document.getElementById('wp-login').classList.add('hidden');
+        document.getElementById('wp-app').classList.remove('hidden');
+        switchTab('dashboard');
+      } catch (ex) {
+        adminPass = '';
+        err.textContent = ex.message;
+        err.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function wpLogout() {
+      sessionStorage.removeItem('stm_admin_pass');
+      location.reload();
+    }
+
+    async function switchTab(tab) {
+      activeTab = tab;
+      editingPost = null;
+      editingPage = null;
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      const navEl = document.getElementById('nav-' + tab);
+      if (navEl) navEl.classList.add('active');
+      const sb = document.getElementById('wp-sidebar');
+      if (sb.classList.contains('fixed')) toggleMobileSidebar();
+
+      const main = document.getElementById('wp-content');
+      main.innerHTML = `<div class="text-sm text-[#50575e] py-8">Loading ${tab}...</div>`;
+
+      try {
+        if (tab === 'dashboard') await renderDashboard();
+        else if (tab === 'posts') await renderPostsList();
+        else if (tab === 'pages') await renderPagesList();
+        else if (tab === 'notices') await renderNotices();
+        else if (tab === 'media') await renderMedia();
+        else if (tab === 'portals') await renderPortals();
+        else if (tab === 'resources') await renderResources();
+        else if (tab === 'guide') await renderGuide();
+        else if (tab === 'policy') await renderPolicy();
+        else if (tab === 'about') await renderAbout();
+        else if (tab === 'closures') await renderClosures();
+        else if (tab === 'menus') await renderMenus();
+        else if (tab === 'settings') await renderSettings();
+      } catch (ex) {
+        main.innerHTML = `<div class="wp-card p-5 border-l-4 border-[#b32d2e] text-sm text-[#b32d2e]">Error: ${ex.message}</div>`;
+      }
+    }
+
+    // ==================== 1. DASHBOARD ====================
+    async function renderDashboard() {
+      const [postsRes, pagesRes, noticesRes, closuresRes, settingsRes] = await Promise.all([
+        apiGet('list', 'data/posts'),
+        apiGet('list', 'data/custom_pages'),
+        apiGet('read', 'data/notices.json'),
+        apiGet('read', 'data/closures.json'),
+        apiGet('read', 'data/settings.json')
+      ]);
+      cache.posts = postsRes.items || [];
+      cache.pages = pagesRes.items || [];
+      cache.notices = noticesRes.data;
+      cache.closures = closuresRes.data;
+      cache.settings = settingsRes.data;
+
+      document.getElementById('wp-content').innerHTML = `
+        <h1 class="text-2xl font-normal text-wpdark mb-5">Dashboard</h1>
+        <div class="wp-card p-6 mb-6 border-t-4 border-stm">
+          <h2 class="text-lg font-semibold text-wpdark mb-1">Welcome to STM Library WordPress-Style Admin!</h2>
+          <p class="text-xs text-[#50575e] mb-4">Manage custom pages, library news posts, navigation menus, logo, notices, and holiday closures in one place. Leave Chinese (ZH) or Malay (BM) fields blank to auto-translate upon saving.</p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="openNewPage()" class="wp-btn-primary">+ Create Custom Page</button>
+            <button onclick="openNewPost()" class="wp-btn-secondary">+ Write News Post</button>
+            <button onclick="switchTab('media')" class="wp-btn-secondary">Upload Logo / Media</button>
+            <button onclick="switchTab('menus')" class="wp-btn-secondary">Edit Menus</button>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="wp-card">
+            <div class="wp-card-header">At a Glance</div>
+            <div class="p-4 grid grid-cols-2 gap-3 text-xs">
+              <div onclick="switchTab('posts')" class="p-3 bg-wpbg rounded cursor-pointer hover:text-wpblue">📌 <strong>${cache.posts.length}</strong> Published Posts</div>
+              <div onclick="switchTab('pages')" class="p-3 bg-wpbg rounded cursor-pointer hover:text-wpblue">📄 <strong>${cache.pages.length}</strong> Custom Pages</div>
+              <div onclick="switchTab('notices')" class="p-3 bg-wpbg rounded cursor-pointer hover:text-wpblue">📢 <strong>${(cache.notices?.items || []).length}</strong> Notices</div>
+              <div onclick="switchTab('closures')" class="p-3 bg-wpbg rounded cursor-pointer hover:text-wpblue">📅 <strong>${(cache.closures?.dates || []).length}</strong> Scheduled Closures</div>
+            </div>
+            <div class="px-4 py-2.5 bg-[#f6f7f7] border-t border-[#c3c4c7] text-xs text-[#50575e] flex justify-between">
+              <span>Operating Mode: <strong class="uppercase text-stm">${cache.settings?.operating_mode || 'semester'}</strong></span>
+              <a href="/" target="_blank" class="text-wpblue underline">Open Live Site ↗</a>
+            </div>
+          </div>
+
+          <div class="wp-card">
+            <div class="wp-card-header">Quick Draft (Library Notice)</div>
+            <form onsubmit="quickSaveNotice(event)" class="p-4 space-y-3">
+              <input id="qd-title" type="text" placeholder="Notice Title (English)" required class="wp-input" />
+              <textarea id="qd-body" rows="3" placeholder="Notice details (English — ZH & BM auto-translate on save)" required class="wp-input"></textarea>
+              <button type="submit" class="wp-btn-primary">Publish Notice</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    async function quickSaveNotice(e) {
+      e.preventDefault();
+      const title = document.getElementById('qd-title').value.trim();
+      const body = document.getElementById('qd-body').value.trim();
+      if (!title || !body) return;
+      const cur = await apiGet('read', 'data/notices.json');
+      cur.data.items.unshift({
+        active: true, publish_date: '', expiry_date: '',
+        title_en: title, title_zh: '', title_ms: '',
+        body_paragraphs: [{ text_en: body, text_zh: '', text_ms: '', style: 'normal', size: 'sm', color: 'default', align: 'left' }]
+      });
+      await apiPost({ action: 'save', path: 'data/notices.json', sha: cur.sha, data: cur.data, message: 'Quick draft notice via WP Admin' });
+      toast('Notice published! Auto-translation triggered.');
+      renderDashboard();
+    }
+
+    // ==================== SHARED BLOCK EDITOR + LIVE PREVIEW ====================
+    function renderBlockEditorHTML(blocks, prefix) {
+      return (blocks || []).map((b, idx) => `
+        <div class="border border-[#c3c4c7] rounded bg-[#f9f9f9] p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#dcdcde]">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-wpdark">#${idx + 1}</span>
+              <select onchange="updateBlockField('${prefix}', ${idx}, 'block_type', this.value)" class="border border-[#8c8f94] rounded px-2 py-1 text-xs bg-white font-semibold">
+                <option value="heading" ${b.block_type === 'heading' ? 'selected' : ''}>Heading</option>
+                <option value="paragraph" ${(!b.block_type || b.block_type === 'paragraph') ? 'selected' : ''}>Paragraph / Callout</option>
+                <option value="image" ${b.block_type === 'image' ? 'selected' : ''}>Image + Caption</option>
+                <option value="button" ${b.block_type === 'button' ? 'selected' : ''}>Action Button</option>
+                <option value="divider" ${b.block_type === 'divider' ? 'selected' : ''}>Divider Line</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs">
+              <button type="button" onclick="moveBlock('${prefix}', ${idx}, -1)" class="px-2 py-0.5 bg-white border border-[#c3c4c7] rounded hover:border-wpblue" title="Move Up">↑</button>
+              <button type="button" onclick="moveBlock('${prefix}', ${idx}, 1)" class="px-2 py-0.5 bg-white border border-[#c3c4c7] rounded hover:border-wpblue" title="Move Down">↓</button>
+              <button type="button" onclick="removeBlock('${prefix}', ${idx})" class="wp-btn-danger">Remove</button>
+            </div>
+          </div>
+
+          ${b.block_type !== 'divider' ? `
+            <div class="grid md:grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[11px] font-semibold text-[#50575e] mb-0.5">English *</label>
+                <textarea rows="2" onchange="updateBlockField('${prefix}', ${idx}, 'text_en', this.value)" class="wp-input text-xs">${b.text_en || ''}</textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#50575e] mb-0.5">Chinese (Auto if blank)</label>
+                <textarea rows="2" onchange="updateBlockField('${prefix}', ${idx}, 'text_zh', this.value)" class="wp-input text-xs">${b.text_zh || ''}</textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#50575e] mb-0.5">Bahasa Malaysia (Auto if blank)</label>
+                <textarea rows="2" onchange="updateBlockField('${prefix}', ${idx}, 'text_ms', this.value)" class="wp-input text-xs">${b.text_ms || ''}</textarea>
+              </div>
+            </div>
+          ` : '<div class="text-xs text-[#50575e] italic">Horizontal divider line</div>'}
+
+          ${b.block_type === 'image' ? `
+            <div class="flex items-center gap-2">
+              <input type="text" placeholder="/assets/images/..." value="${b.image || ''}" onchange="updateBlockField('${prefix}', ${idx}, 'image', this.value)" class="wp-input text-xs flex-1" />
+              <label class="wp-btn-secondary text-xs cursor-pointer">Upload Image<input type="file" accept="image/*" class="hidden" onchange="uploadInlineBlockImage(event, '${prefix}', ${idx})" /></label>
+            </div>
+          ` : ''}
+
+          ${b.block_type === 'button' ? `
+            <div class="grid sm:grid-cols-3 gap-2 items-center">
+              <div class="sm:col-span-2"><input type="text" placeholder="https://..." value="${b.url || ''}" onchange="updateBlockField('${prefix}', ${idx}, 'url', this.value)" class="wp-input text-xs" /></div>
+              <label class="text-xs flex items-center gap-1.5"><input type="checkbox" ${b.external !== false ? 'checked' : ''} onchange="updateBlockField('${prefix}', ${idx}, 'external', this.checked)" /> Open in new tab</label>
+            </div>
+          ` : ''}
+
+          ${b.block_type !== 'divider' ? `
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+              <select onchange="updateBlockField('${prefix}', ${idx}, 'style', this.value)" class="wp-input text-xs py-1">
+                <option value="normal" ${b.style === 'normal' ? 'selected' : ''}>Style: Normal</option>
+                <option value="bold" ${b.style === 'bold' ? 'selected' : ''}>Style: Bold</option>
+                <option value="italic" ${b.style === 'italic' ? 'selected' : ''}>Style: Italic</option>
+                <option value="callout" ${b.style === 'callout' ? 'selected' : ''}>Style: Highlight Box</option>
+              </select>
+              <select onchange="updateBlockField('${prefix}', ${idx}, 'size', this.value)" class="wp-input text-xs py-1">
+                <option value="sm" ${b.size === 'sm' ? 'selected' : ''}>Size: Small</option>
+                <option value="normal" ${(!b.size || b.size === 'normal') ? 'selected' : ''}>Size: Normal</option>
+                <option value="lg" ${b.size === 'lg' ? 'selected' : ''}>Size: Large</option>
+                <option value="xl" ${b.size === 'xl' ? 'selected' : ''}>Size: Extra Large</option>
+              </select>
+              <select onchange="updateBlockField('${prefix}', ${idx}, 'color', this.value)" class="wp-input text-xs py-1">
+                <option value="default" ${(!b.color || b.color === 'default') ? 'selected' : ''}>Color: Default</option>
+                <option value="stm" ${b.color === 'stm' ? 'selected' : ''}>Color: STM Crimson</option>
+                <option value="gold" ${b.color === 'gold' ? 'selected' : ''}>Color: Gold</option>
+                <option value="muted" ${b.color === 'muted' ? 'selected' : ''}>Color: Muted Grey</option>
+              </select>
+              <select onchange="updateBlockField('${prefix}', ${idx}, 'align', this.value)" class="wp-input text-xs py-1">
+                <option value="left" ${(!b.align || b.align === 'left') ? 'selected' : ''}>Align: Left</option>
+                <option value="center" ${b.align === 'center' ? 'selected' : ''}>Align: Center</option>
+              </select>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    function getTargetBlocks(prefix) {
+      if (prefix === 'post') return editingPost.data.blocks;
+      if (prefix === 'page') return editingPage.data.blocks;
+      return [];
+    }
+    function rerenderCurrentEditor(prefix) {
+      if (prefix === 'post') renderPostEditor();
+      if (prefix === 'page') renderPageEditor();
+    }
+    function addBlock(prefix, type = 'paragraph') {
+      getTargetBlocks(prefix).push({
+        block_type: type, text_en: '', text_zh: '', text_ms: '',
+        image: '', url: '', external: true, style: 'normal', size: 'normal', color: 'default', align: 'left'
+      });
+      rerenderCurrentEditor(prefix);
+    }
+    function updateBlockField(prefix, idx, field, val) {
+      getTargetBlocks(prefix)[idx][field] = val;
+      if (field === 'block_type') rerenderCurrentEditor(prefix);
+    }
+    function moveBlock(prefix, idx, dir) {
+      const arr = getTargetBlocks(prefix);
+      const target = idx + dir;
+      if (target < 0 || target >= arr.length) return;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      rerenderCurrentEditor(prefix);
+    }
+    function removeBlock(prefix, idx) {
+      getTargetBlocks(prefix).splice(idx, 1);
+      rerenderCurrentEditor(prefix);
+    }
+    async function uploadInlineBlockImage(e, prefix, idx) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const safeName = Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          toast('Uploading image...');
+          const up = await apiPost({ action: 'upload_media', path: `assets/images/${safeName}`, base64: reader.result });
+          getTargetBlocks(prefix)[idx].image = up.url;
+          rerenderCurrentEditor(prefix);
+          toast('Image uploaded!');
+        } catch (ex) { toast(ex.message, true); }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ==================== 2. POSTS (NEWS) ====================
+    async function renderPostsList() {
+      const res = await apiGet('list', 'data/posts');
+      cache.posts = (res.items || []).sort((a, b) => (b.data.date || '').localeCompare(a.data.date || ''));
+      document.getElementById('wp-content').innerHTML = `
+        <div class="flex items-center justify-between mb-5">
+          <div class="flex items-center gap-3">
+            <h1 class="text-2xl font-normal text-wpdark">Posts</h1>
+            <button onclick="openNewPost()" class="wp-btn-secondary">Add New</button>
+          </div>
+          <a href="/pages/posts.html" target="_blank" class="text-xs text-wpblue underline">View Public Posts Page ↗</a>
+        </div>
+        <div class="wp-card overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[#c3c4c7] bg-white text-wpdark">
+                <th class="p-3">Title</th><th class="p-3">Category</th><th class="p-3">Date</th><th class="p-3">Status</th><th class="p-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#f0f0f1]">
+              ${cache.posts.map((p, idx) => `
+                <tr class="hover:bg-[#f6f7f7]">
+                  <td class="p-3 font-semibold text-wpblue cursor-pointer" onclick="editExistingPost(${idx})">${p.data.title_en || p._file}</td>
+                  <td class="p-3">${p.data.category || 'News'}</td>
+                  <td class="p-3 font-mono">${p.data.date || ''}</td>
+                  <td class="p-3">${p.data.published !== false ? '<span class="text-emerald-700 font-semibold">Published</span>' : '<span class="text-amber-600">Draft</span>'}</td>
+                  <td class="p-3 text-right space-x-2">
+                    <button onclick="editExistingPost(${idx})" class="text-wpblue hover:underline">Edit</button>
+                    <button onclick="deletePostItem(${idx})" class="wp-btn-danger">Trash</button>
+                  </td>
+                </tr>`).join('') || '<tr><td colspan="5" class="p-4 text-[#50575e]">No posts yet. Click "Add New" to create one.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function openNewPost() {
+      activeTab = 'posts';
+      const today = new Date().toISOString().slice(0, 10);
+      editingPost = {
+        isNew: true, path: '', sha: null,
+        data: {
+          published: true, date: today, slug: '', category: 'News', cover_image: '',
+          title_en: '', title_zh: '', title_ms: '', summary_en: '', summary_zh: '', summary_ms: '',
+          blocks: [{ block_type: 'paragraph', text_en: '', text_zh: '', text_ms: '', style: 'normal', size: 'normal', color: 'default', align: 'left' }]
+        }
+      };
+      renderPostEditor();
+    }
+
+    function editExistingPost(idx) {
+      const item = cache.posts[idx];
+      editingPost = { isNew: false, path: item._path, sha: item._sha, data: JSON.parse(JSON.stringify(item.data)) };
+      renderPostEditor();
+    }
+
+    function renderPostEditor() {
+      const d = editingPost.data;
+      document.getElementById('wp-content').innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <h1 class="text-2xl font-normal text-wpdark">${editingPost.isNew ? 'Add New Post' : 'Edit Post'}</h1>
+          <button onclick="renderPostsList()" class="wp-btn-secondary">← All Posts</button>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-5 items-start">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="wp-card p-4 space-y-3">
+              <input type="text" placeholder="Add Post Title (English) *" value="${(d.title_en || '').replace(/"/g, '&quot;')}" onchange="editingPost.data.title_en=this.value" class="wp-input text-lg font-semibold py-2" />
+              <div class="grid sm:grid-cols-2 gap-3">
+                <input type="text" placeholder="Title (Chinese - Auto if blank)" value="${(d.title_zh || '').replace(/"/g, '&quot;')}" onchange="editingPost.data.title_zh=this.value" class="wp-input text-xs" />
+                <input type="text" placeholder="Title (Bahasa Malaysia - Auto if blank)" value="${(d.title_ms || '').replace(/"/g, '&quot;')}" onchange="editingPost.data.title_ms=this.value" class="wp-input text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Short Summary (English) *</label>
+                <textarea rows="2" onchange="editingPost.data.summary_en=this.value" class="wp-input text-xs">${d.summary_en || ''}</textarea>
+              </div>
+            </div>
+
+            <div class="wp-card p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#c3c4c7]">
+                <span class="font-semibold text-sm">Content Blocks (Gutenberg-Style)</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="addBlock('post','heading')" class="wp-btn-secondary text-xs">+ Heading</button>
+                  <button type="button" onclick="addBlock('post','paragraph')" class="wp-btn-secondary text-xs">+ Paragraph</button>
+                  <button type="button" onclick="addBlock('post','image')" class="wp-btn-secondary text-xs">+ Image</button>
+                  <button type="button" onclick="addBlock('post','button')" class="wp-btn-secondary text-xs">+ Button</button>
+                  <button type="button" onclick="addBlock('post','divider')" class="wp-btn-secondary text-xs">+ Divider</button>
+                </div>
+              </div>
+              <div class="space-y-3">${renderBlockEditorHTML(d.blocks, 'post')}</div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="wp-card">
+              <div class="wp-card-header">Publish</div>
+              <div class="p-4 space-y-3 text-xs">
+                <label class="flex items-center gap-2 font-medium"><input type="checkbox" ${d.published !== false ? 'checked' : ''} onchange="editingPost.data.published=this.checked" /> Published (Visible on site)</label>
+                <div><label class="block font-semibold mb-1">Publish Date</label><input type="date" value="${d.date || ''}" onchange="editingPost.data.date=this.value" class="wp-input text-xs" /></div>
+                <div><label class="block font-semibold mb-1">URL Slug *</label><input type="text" placeholder="e.g. new-ebooks-2026" value="${d.slug || ''}" onchange="editingPost.data.slug=this.value.toLowerCase().replace(/[^a-z0-9-]/g,'-')" class="wp-input text-xs" /></div>
+              </div>
+              <div class="px-4 py-3 bg-[#f6f7f7] border-t border-[#c3c4c7] flex items-center justify-between">
+                <button type="button" onclick="instantTranslatePost()" class="wp-btn-secondary text-xs">Translate Now</button>
+                <button type="button" onclick="savePostEditor()" id="btn-save-post" class="wp-btn-primary">Publish / Update</button>
+              </div>
+            </div>
+
+            <div class="wp-card">
+              <div class="wp-card-header">Category &amp; Cover Image</div>
+              <div class="p-4 space-y-3 text-xs">
+                <div>
+                  <label class="block font-semibold mb-1">Category</label>
+                  <select onchange="editingPost.data.category=this.value" class="wp-input text-xs">
+                    ${['News', 'Event', 'New Arrivals', 'Archives'].map(c => `<option value="${c}" ${d.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-semibold mb-1">Cover Image URL (Optional)</label>
+                  <input type="text" value="${d.cover_image || ''}" onchange="editingPost.data.cover_image=this.value" class="wp-input text-xs" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function instantTranslatePost() {
+      const d = editingPost.data;
+      try {
+        toast('Translating to ZH & BM...');
+        if (d.title_en && !d.title_zh) d.title_zh = await translateField(d.title_en, 'zh');
+        if (d.title_en && !d.title_ms) d.title_ms = await translateField(d.title_en, 'ms');
+        if (d.summary_en && !d.summary_zh) d.summary_zh = await translateField(d.summary_en, 'zh');
+        if (d.summary_en && !d.summary_ms) d.summary_ms = await translateField(d.summary_en, 'ms');
+        for (const b of (d.blocks || [])) {
+          if (b.text_en && !b.text_zh) b.text_zh = await translateField(b.text_en, 'zh');
+          if (b.text_en && !b.text_ms) b.text_ms = await translateField(b.text_en, 'ms');
+        }
+        renderPostEditor();
+        toast('Translated! Click Publish / Update to save.');
+      } catch (ex) { toast(ex.message, true); }
+    }
+
+    async function savePostEditor() {
+      const d = editingPost.data;
+      if (!d.title_en) return alert('Please enter Post Title (English).');
+      if (!d.slug) d.slug = d.title_en.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'post';
+      const targetPath = editingPost.isNew ? `data/posts/${d.date}-${d.slug}.json` : editingPost.path;
+      const btn = document.getElementById('btn-save-post');
+      btn.disabled = true;
+      try {
+        const res = await apiPost({ action: 'save', path: targetPath, sha: editingPost.sha, data: d, message: `Save post ${d.slug} via WP Admin` });
+        editingPost.isNew = false; editingPost.path = targetPath; editingPost.sha = res.sha;
+        toast('Post saved & published!');
+      } catch (ex) { toast(ex.message, true); } finally { btn.disabled = false; }
+    }
+
+    async function deletePostItem(idx) {
+      const item = cache.posts[idx];
+      if (!confirm(`Delete post "${item.data.title_en}"?`)) return;
+      await apiPost({ action: 'delete', path: item._path, sha: item._sha });
+      toast('Post deleted.');
+      renderPostsList();
+    }
+
+    // ==================== 3. CUSTOM PAGES ====================
+    async function renderPagesList() {
+      const res = await apiGet('list', 'data/custom_pages');
+      cache.pages = res.items || [];
+      document.getElementById('wp-content').innerHTML = `
+        <div class="flex items-center justify-between mb-5">
+          <div class="flex items-center gap-3">
+            <h1 class="text-2xl font-normal text-wpdark">Pages</h1>
+            <button onclick="openNewPage()" class="wp-btn-secondary">Add New Page</button>
+          </div>
+        </div>
+        <div class="wp-card overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[#c3c4c7] bg-white text-wpdark">
+                <th class="p-3">Page Title</th><th class="p-3">URL Path</th><th class="p-3">Status</th><th class="p-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#f0f0f1]">
+              ${cache.pages.map((p, idx) => `
+                <tr class="hover:bg-[#f6f7f7]">
+                  <td class="p-3 font-semibold text-wpblue cursor-pointer" onclick="editExistingPage(${idx})">${p.data.title_en || p._file}</td>
+                  <td class="p-3 font-mono text-[#50575e]">/pages/view.html?p=${p.data.slug}</td>
+                  <td class="p-3">${p.data.published !== false ? '<span class="text-emerald-700 font-semibold">Published</span>' : '<span class="text-amber-600">Draft</span>'}</td>
+                  <td class="p-3 text-right space-x-2">
+                    <a href="/pages/view.html?p=${p.data.slug}" target="_blank" class="text-[#50575e] hover:text-wpblue">View ↗</a>
+                    <button onclick="editExistingPage(${idx})" class="text-wpblue hover:underline">Edit</button>
+                    <button onclick="deletePageItem(${idx})" class="wp-btn-danger">Trash</button>
+                  </td>
+                </tr>`).join('') || '<tr><td colspan="4" class="p-4 text-[#50575e]">No custom pages yet. Click "Add New Page" to create one.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function openNewPage() {
+      activeTab = 'pages';
+      editingPage = {
+        isNew: true, path: '', sha: null,
+        data: {
+          published: true, slug: '', kicker_en: 'STM LIBRARY', kicker_zh: '', kicker_ms: '',
+          title_en: '', title_zh: '', title_ms: '', subtitle_en: '', subtitle_zh: '', subtitle_ms: '',
+          blocks: [{ block_type: 'paragraph', text_en: '', text_zh: '', text_ms: '', style: 'normal', size: 'normal', color: 'default', align: 'left' }]
+        }
+      };
+      renderPageEditor();
+    }
+
+    function editExistingPage(idx) {
+      const item = cache.pages[idx];
+      editingPage = { isNew: false, path: item._path, sha: item._sha, data: JSON.parse(JSON.stringify(item.data)) };
+      renderPageEditor();
+    }
+
+    function renderPageEditor() {
+      const d = editingPage.data;
+      document.getElementById('wp-content').innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <h1 class="text-2xl font-normal text-wpdark">${editingPage.isNew ? 'Add New Page' : 'Edit Page'}</h1>
+          <button onclick="renderPagesList()" class="wp-btn-secondary">← All Pages</button>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-5 items-start">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="wp-card p-4 space-y-3">
+              <input type="text" placeholder="Add Page Title (English) *" value="${(d.title_en || '').replace(/"/g, '&quot;')}" onchange="editingPage.data.title_en=this.value" class="wp-input text-lg font-semibold py-2" />
+              <div class="grid sm:grid-cols-2 gap-3">
+                <input type="text" placeholder="Title (Chinese - Auto if blank)" value="${(d.title_zh || '').replace(/"/g, '&quot;')}" onchange="editingPage.data.title_zh=this.value" class="wp-input text-xs" />
+                <input type="text" placeholder="Title (Bahasa Malaysia - Auto if blank)" value="${(d.title_ms || '').replace(/"/g, '&quot;')}" onchange="editingPage.data.title_ms=this.value" class="wp-input text-xs" />
+              </div>
+              <input type="text" placeholder="Page Subtitle (English - Optional)" value="${(d.subtitle_en || '').replace(/"/g, '&quot;')}" onchange="editingPage.data.subtitle_en=this.value" class="wp-input text-xs" />
+            </div>
+
+            <div class="wp-card p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#c3c4c7]">
+                <span class="font-semibold text-sm">Page Content Blocks</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="addBlock('page','heading')" class="wp-btn-secondary text-xs">+ Heading</button>
+                  <button type="button" onclick="addBlock('page','paragraph')" class="wp-btn-secondary text-xs">+ Paragraph</button>
+                  <button type="button" onclick="addBlock('page','image')" class="wp-btn-secondary text-xs">+ Image</button>
+                  <button type="button" onclick="addBlock('page','button')" class="wp-btn-secondary text-xs">+ Button</button>
+                  <button type="button" onclick="addBlock('page','divider')" class="wp-btn-secondary text-xs">+ Divider</button>
+                </div>
+              </div>
+              <div class="space-y-3">${renderBlockEditorHTML(d.blocks, 'page')}</div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="wp-card">
+              <div class="wp-card-header">Publish Page</div>
+              <div class="p-4 space-y-3 text-xs">
+                <label class="flex items-center gap-2 font-medium"><input type="checkbox" ${d.published !== false ? 'checked' : ''} onchange="editingPage.data.published=this.checked" /> Published</label>
+                <div>
+                  <label class="block font-semibold mb-1">Page Slug (URL ID) *</label>
+                  <input type="text" placeholder="e.g. donations" value="${d.slug || ''}" onchange="editingPage.data.slug=this.value.toLowerCase().replace(/[^a-z0-9-]/g,'-')" class="wp-input text-xs" />
+                  <div class="text-[11px] text-[#50575e] mt-1">URL: <code>/pages/view.html?p=${d.slug || 'your-slug'}</code></div>
+                </div>
+                <div>
+                  <label class="block font-semibold mb-1">Top Kicker Label (English)</label>
+                  <input type="text" value="${d.kicker_en || ''}" onchange="editingPage.data.kicker_en=this.value" class="wp-input text-xs" />
+                </div>
+              </div>
+              <div class="px-4 py-3 bg-[#f6f7f7] border-t border-[#c3c4c7] flex items-center justify-between">
+                <button type="button" onclick="instantTranslatePage()" class="wp-btn-secondary text-xs">Translate Now</button>
+                <button type="button" onclick="savePageEditor()" id="btn-save-page" class="wp-btn-primary">Publish / Update</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function instantTranslatePage() {
+      const d = editingPage.data;
+      try {
+        toast('Translating page...');
+        if (d.title_en && !d.title_zh) d.title_zh = await translateField(d.title_en, 'zh');
+        if (d.title_en && !d.title_ms) d.title_ms = await translateField(d.title_en, 'ms');
+        if (d.subtitle_en && !d.subtitle_zh) d.subtitle_zh = await translateField(d.subtitle_en, 'zh');
+        if (d.subtitle_en && !d.subtitle_ms) d.subtitle_ms = await translateField(d.subtitle_en, 'ms');
+        for (const b of (d.blocks || [])) {
+          if (b.text_en && !b.text_zh) b.text_zh = await translateField(b.text_en, 'zh');
+          if (b.text_en && !b.text_ms) b.text_ms = await translateField(b.text_en, 'ms');
+        }
+        renderPageEditor();
+        toast('Translated! Click Publish / Update.');
+      } catch (ex) { toast(ex.message, true); }
+    }
+
+    async function savePageEditor() {
+      const d = editingPage.data;
+      if (!d.title_en) return alert('Please enter Page Title (English).');
+      if (!d.slug) d.slug = d.title_en.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'custom-page';
+      const targetPath = editingPage.isNew ? `data/custom_pages/${d.slug}.json` : editingPage.path;
+      const btn = document.getElementById('btn-save-page');
+      btn.disabled = true;
+      try {
+        const res = await apiPost({ action: 'save', path: targetPath, sha: editingPage.sha, data: d, message: `Save page ${d.slug} via WP Admin` });
+        editingPage.isNew = false; editingPage.path = targetPath; editingPage.sha = res.sha;
+        toast('Page published! Add it to Menus if needed.');
+      } catch (ex) { toast(ex.message, true); } finally { btn.disabled = false; }
+    }
+
+    async function deletePageItem(idx) {
+      const item = cache.pages[idx];
+      if (!confirm(`Delete page "${item.data.title_en}"?`)) return;
+      await apiPost({ action: 'delete', path: item._path, sha: item._sha });
+      toast('Page deleted.');
+      renderPagesList();
+    }
+
+    // ==================== 4. MEDIA & LOGO ====================
+    async function renderMedia() {
+      const [mRes, sRes] = await Promise.all([
+        apiGet('list', 'assets/images'),
+        apiGet('read', 'data/settings.json')
+      ]);
+      cache.media = mRes.items || [];
+      cache.settings = sRes.data;
+      const sSha = sRes.sha;
+
+      document.getElementById('wp-content').innerHTML = `
+        <h1 class="text-2xl font-normal text-wpdark mb-5">Media Library &amp; Site Logo</h1>
+        <div class="wp-card p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-xl border border-[#c3c4c7] bg-wpbg flex items-center justify-center overflow-hidden">
+              ${cache.settings.logo_image ? `<img src="${cache.settings.logo_image}" class="max-h-14 object-contain" />` : '<span class="font-serif font-bold text-stm">STM</span>'}
+            </div>
+            <div>
+              <div class="font-semibold text-sm">Current Site Logo</div>
+              <div class="text-xs text-[#50575e]">${cache.settings.logo_image || 'Using default STM emblem'}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="wp-btn-primary cursor-pointer">Upload &amp; Set New Logo<input type="file" accept="image/*" class="hidden" onchange="uploadAndSetLogo(event, '${sSha}')" /></label>
+            ${cache.settings.logo_image ? `<button type="button" onclick="clearLogo('${sSha}')" class="wp-btn-secondary">Reset to Default</button>` : ''}
+          </div>
+        </div>
+
+        <div class="wp-card p-5">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#c3c4c7]">
+            <span class="font-semibold text-sm">Uploaded Images (assets/images)</span>
+            <label class="wp-btn-secondary cursor-pointer">+ Upload Image<input type="file" accept="image/*" class="hidden" onchange="uploadGeneralMedia(event)" /></label>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-4">
+            ${cache.media.map(m => `
+              <div class="border border-[#c3c4c7] rounded p-2 bg-wpbg text-center space-y-1.5">
+                <img src="/${m.path}" class="h-24 w-full object-contain bg-white rounded border border-[#dcdcde]" />
+                <div class="text-[11px] truncate font-mono">/${m.path}</div>
+                <button type="button" onclick="navigator.clipboard.writeText('/${m.path}'); toast('Copied URL!')" class="text-[11px] text-wpblue underline">Copy URL</button>
+              </div>`).join('') || '<div class="text-xs text-[#50575e] col-span-full">No images uploaded yet.</div>'}
+          </div>
+        </div>
+      `;
+    }
+
+    async function uploadAndSetLogo(e, sSha) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const safeName = 'logo-' + Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          toast('Uploading logo...');
+          const up = await apiPost({ action: 'upload_media', path: `assets/images/${safeName}`, base64: reader.result });
+          cache.settings.logo_image = up.url;
+          await apiPost({ action: 'save', path: 'data/settings.json', sha: sSha, data: cache.settings, message: 'Update site logo via WP Admin' });
+          toast('Logo updated!');
+          renderMedia();
+        } catch (ex) { toast(ex.message, true); }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function clearLogo(sSha) {
+      cache.settings.logo_image = '';
+      await apiPost({ action: 'save', path: 'data/settings.json', sha: sSha, data: cache.settings, message: 'Reset logo to default' });
+      toast('Reset to default STM badge.');
+      renderMedia();
+    }
+
+    async function uploadGeneralMedia(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const safeName = Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          toast('Uploading...');
+          await apiPost({ action: 'upload_media', path: `assets/images/${safeName}`, base64: reader.result });
+          toast('Uploaded!');
+          renderMedia();
+        } catch (ex) { toast(ex.message, true); }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ==================== 5. APPEARANCE -> MENUS ====================
+    let menusSha = null;
+    async function renderMenus() {
+      const res = await apiGet('read', 'data/menus.json');
+      cache.menus = res.data;
+      menusSha = res.sha;
+      drawMenus();
+    }
+    function drawMenus() {
+      const links = cache.menus.header_links || [];
+      document.getElementById('wp-content').innerHTML = `
+        <div class="flex items-center justify-between mb-5">
+          <h1 class="text-2xl font-normal text-wpdark">Appearance → Menus</h1>
+          <button onclick="saveMenus()" class="wp-btn-primary">Save Menu</button>
+        </div>
+        <div class="wp-card p-5 space-y-4">
+          <div class="flex items-center justify-between pb-2 border-b border-[#c3c4c7]">
+            <span class="font-semibold text-sm">Primary Navigation Bar &amp; Mobile Bottom Bar</span>
+            <button type="button" onclick="cache.menus.header_links.push({active:true,icon:'📄',label_en:'New Link',label_zh:'',label_ms:'',url:'/pages/view.html?p=',external:false});drawMenus();" class="wp-btn-secondary text-xs">+ Add Menu Item</button>
+          </div>
+          <div class="space-y-3">
+            ${links.map((l, i) => `
+              <div class="p-3 border border-[#c3c4c7] rounded bg-[#f9f9f9] grid sm:grid-cols-6 gap-2 items-center text-xs">
+                <input type="text" value="${l.icon || '📄'}" onchange="cache.menus.header_links[${i}].icon=this.value" class="wp-input text-center" title="Emoji Icon" />
+                <input type="text" placeholder="Label (EN)" value="${l.label_en || ''}" onchange="cache.menus.header_links[${i}].label_en=this.value" class="wp-input" />
+                <input type="text" placeholder="Label (ZH)" value="${l.label_zh || ''}" onchange="cache.menus.header_links[${i}].label_zh=this.value" class="wp-input" />
+                <input type="text" placeholder="URL (/pages/...)" value="${l.url || ''}" onchange="cache.menus.header_links[${i}].url=this.value" class="wp-input sm:col-span-2" />
+                <div class="flex items-center justify-end gap-1">
+                  <button type="button" onclick="if(${i}>0){[cache.menus.header_links[${i}],cache.menus.header_links[${i}-1]]=[cache.menus.header_links[${i}-1],cache.menus.header_links[${i}]];drawMenus();}" class="px-2 py-1 bg-white border border-[#c3c4c7] rounded">↑</button>
+                  <button type="button" onclick="if(${i}<cache.menus.header_links.length-1){[cache.menus.header_links[${i}],cache.menus.header_links[${i}+1]]=[cache.menus.header_links[${i}+1],cache.menus.header_links[${i}]];drawMenus();}" class="px-2 py-1 bg-white border border-[#c3c4c7] rounded">↓</button>
+                  <button type="button" onclick="cache.menus.header_links.splice(${i},1);drawMenus();" class="wp-btn-danger">✕</button>
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+    async function saveMenus() {
+      const r = await apiPost({ action: 'save', path: 'data/menus.json', sha: menusSha, data: cache.menus, message: 'Update menus via WP Admin' });
+      menusSha = r.sha;
+      toast('Menus saved!');
+    }
+
+    // ==================== 6. NOTICES, PORTALS, RESOURCES, GUIDE, POLICY, ABOUT, CLOSURES, SETTINGS ====================
+    let curJsonSha = null;
+
+    function paraListEditorHTML(arr, pathExpr) {
+      return (arr || []).map((p, i) => `
+        <div class="p-2.5 border border-[#dcdcde] rounded bg-white space-y-2">
+          <div class="grid md:grid-cols-3 gap-2">
+            <textarea rows="2" placeholder="English *" onchange="${pathExpr}[${i}].text_en=this.value" class="wp-input text-xs">${p.text_en || ''}</textarea>
+            <textarea rows="2" placeholder="Chinese (Auto if blank)" onchange="${pathExpr}[${i}].text_zh=this.value" class="wp-input text-xs">${p.text_zh || ''}</textarea>
+            <textarea rows="2" placeholder="BM (Auto if blank)" onchange="${pathExpr}[${i}].text_ms=this.value" class="wp-input text-xs">${p.text_ms || ''}</textarea>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              <select onchange="${pathExpr}[${i}].style=this.value" class="wp-input text-xs py-1 w-auto">
+                <option value="normal" ${p.style==='normal'?'selected':''}>Normal</option>
+                <option value="bold" ${p.style==='bold'?'selected':''}>Bold</option>
+                <option value="italic" ${p.style==='italic'?'selected':''}>Italic</option>
+                <option value="callout" ${p.style==='callout'?'selected':''}>Highlight Box</option>
+              </select>
+              <select onchange="${pathExpr}[${i}].size=this.value" class="wp-input text-xs py-1 w-auto">
+                <option value="sm" ${p.size==='sm'?'selected':''}>Small</option>
+                <option value="normal" ${(!p.size||p.size==='normal')?'selected':''}>Normal</option>
+                <option value="lg" ${p.size==='lg'?'selected':''}>Large</option>
+                <option value="xl" ${p.size==='xl'?'selected':''}>XL</option>
+              </select>
+              <select onchange="${pathExpr}[${i}].color=this.value" class="wp-input text-xs py-1 w-auto">
+                <option value="default" ${(!p.color||p.color==='default')?'selected':''}>Default</option>
+                <option value="stm" ${p.color==='stm'?'selected':''}>STM Crimson</option>
+                <option value="gold" ${p.color==='gold'?'selected':''}>Gold</option>
+                <option value="muted" ${p.color==='muted'?'selected':''}>Muted</option>
+              </select>
+              <select onchange="${pathExpr}[${i}].align=this.value" class="wp-input text-xs py-1 w-auto">
+                <option value="left" ${(!p.align||p.align==='left')?'selected':''}>Left</option>
+                <option value="center" ${p.align==='center'?'selected':''}>Center</option>
+              </select>
+            </div>
+            <div class="flex gap-1">
+              <button type="button" onclick="if(${i}>0){[${pathExpr}[${i}],${pathExpr}[${i}-1]]=[${pathExpr}[${i}-1],${pathExpr}[${i}]];redrawActiveSimple();}" class="px-2 py-0.5 border rounded text-xs">↑</button>
+              <button type="button" onclick="if(${i}<${pathExpr}.length-1){[${pathExpr}[${i}],${pathExpr}[${i}+1]]=[${pathExpr}[${i}+1],${pathExpr}[${i}]];redrawActiveSimple();}" class="px-2 py-0.5 border rounded text-xs">↓</button>
+              <button type="button" onclick="${pathExpr}.splice(${i},1);redrawActiveSimple();" class="wp-btn-danger">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function redrawActiveSimple() {
+      if (activeTab === 'notices') drawNotices();
+      else if (activeTab === 'portals') drawPortals();
+      else if (activeTab === 'resources') drawResources();
+      else if (activeTab === 'guide') drawGuide();
+      else if (activeTab === 'policy') drawPolicy();
+      else if (activeTab === 'about') drawAbout();
+      else if (activeTab === 'closures') drawClosures();
+      else if (activeTab === 'settings') drawSettings();
+    }
+
+    async function saveSimpleJson(filePath, dataObj) {
+      const r = await apiPost({ action: 'save', path: filePath, sha: curJsonSha, data: dataObj, message: `Update ${filePath} via WP Admin` });
+      curJsonSha = r.sha;
+      toast('Saved! Auto-translation will fill blank ZH/MS fields.');
+    }
+
+    // Notices
+    async function renderNotices() {
+      const res = await apiGet('read', 'data/notices.json');
+      cache.notices = res.data; curJsonSha = res.sha; drawNotices();
+    }
+    function drawNotices() {
+      document.getElementById('wp-content').innerHTML = `
+        <div class="flex items-center justify-between mb-5">
+          <h1 class="text-2xl font-normal text-wpdark">Homepage Notices</h1>
+          <div class="flex gap-2">
+            <button onclick="cache.notices.items.unshift({active:true,publish_date:'',expiry_date:'',title_en:'New Notice',title_zh:'',title_ms:'',body_paragraphs:[{text_en:'',text_zh:'',text_ms:'',style:'normal',size:'sm',color:'default',align:'left'}]});drawNotices();" class="wp-btn-secondary">+ Add Notice</button>
+            <button onclick="saveSimpleJson('data/notices.json', cache.notices)" class="wp-btn-primary">Save Changes</button>
+          </div>
+        </div>
+        <div class="space-y-4">
+          ${(cache.notices.items || []).map((n, i) => `
+            <div class="wp-card p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#c3c4c7]">
+                <label class="text-xs font-semibold flex items-center gap-1.5"><input type="checkbox" ${n.active!==false?'checked':''} onchange="cache.notices.items[${i}].active=this.checked" /> Active</label>
+                <div class="flex items-center gap-2 text-xs">
+                  <span>From: <input type="date" value="${n.publish_date||''}" onchange="cache.notices.items[${i}].publish_date=this.value" class="border rounded px-1.5 py-0.5" /></span>
+                  <span>Until: <input type="date" value="${n.expiry_date||''}" onchange="cache.notices.items[${i}].expiry_date=this.value" class="border rounded px-1.5 py-0.5" /></span>
+                  <button onclick="cache.notices.items.splice(${i},1);drawNotices();" class="wp-btn-danger">Delete</button>
+                </div>
+              </div>
+              <input type="text" placeholder="Title (EN)" value="${n.title_en||''}" onchange="cache.notices.items[${i}].title_en=this.value" class="wp-input font-semibold" />
+              <div class="space-y-2">${paraListEditorHTML(n.body_paragraphs, `cache.notices.items[${i}].body_paragraphs`)}</div>
+              <button type="button" onclick="cache.notices.items[${i}].body_paragraphs.push({text_en:'',text_zh:'',text_ms:'',style:'normal',size:'sm',color:'default',align:'left'});drawNotices();" class="wp-btn-secondary text-xs">+ Add Paragraph</button>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    // Portals
+    async function renderPortals() {
+      const res = await apiGet('read', 'data/portals.json');
+      cache.portals = res.data; curJsonSha = res.sha; drawPortals();
+    }
+    function drawPortals() {
+      document.getElementById('wp-content').innerHTML = `
+        <div class="flex items-center justify-between mb-5">
+          <h1 class="text-2xl font-normal text-wpdark">Quick Access Portals</h1>
+          <div class="flex gap-2">
+            <button onclick="cache.portals.items.push({active:true,icon:'🔗',badge:'',title_en:'New Portal',title_zh:'',title_ms:'',desc_paragraphs:[{text_en:'',text_zh:'',text_ms:'',style:'normal',size:'sm',color:'muted',align:'left'}],url:'https://',external:true});drawPortals();" class="wp-btn-secondary">+ Add Portal</button>
+            <button onclick="saveSimpleJson('data/portals.json', cache.portals)" class="wp-btn-primary">Save Changes</button>
+          </div>
+        </div>
+        <div class="space-y-4">
+          ${(cache.portals.items || []).map((p, i) => `
+            <div class="wp-card p-4 space-y-3">
+              <div class="grid sm:grid-cols-5 gap-2 items-center text-xs">
+                <input type="text" value="${p.icon||'🔗'}" onchange="cache.portals.items[${i}].icon=this.value" class="wp-input text-center" />
+                <input type="text" placeholder="Title (EN)" value="${p.title_en||''}" onchange="cache.portals.items[${i}].title_en=this.value" class="wp-input font-semibold" />
+                <input type="text" placeholder="Badge" value="${p.badge||''}" onchange="cache.portals.items[${i}].badge=this.value" class="wp-input" />
+                <input type="text" placeholder="URL" value="${p.url||''}" onchange="cache.portals.items[${i}].url=this.value" class="wp-input" />
+                <div class="flex justify-end gap-1">
+                  <button onclick="if(${i}>0){[cache.portals.items[${i}],cache.portals.items[${i}-1]]=[cache.portals.items[${i}-1],cache.portals.items[${i}]];drawPortals();}" class="px-2 py-1 border rounded">↑</button>
+                  <button onclick="if(${i}<cache.portals.items.length-1){[cache.portals.items[${i}],cache.portals.items[${i}+1]]=[cache.portals.items[${i}+1],cache.portals.items[${i}]];drawPortals();}" class="px-2 py-1 border rounded">↓</button>
+                  <button onclick="cache.portals.items.splice(${i},1);drawPortals();" class="wp-btn-danger">✕</button>
+                </div>
+              </div>
+              <div class="space-y-2">${paraListEditorHTML(p.desc_paragraphs, `cache.portals.items[${i}].desc_paragraphs`)}</div>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    // Resources
+    async function renderResources() {
+      const res = await apiGet('read', 'data/resources.json');
+      cache.resources = res.data; curJsonSha = res.sha; drawResources();
+    }
+    function drawResources() {
+      document.getElementById('wp-content').innerHTML = `
+        <div class="flex items-center justify-between mb-5">
+          <h1 class="text-2xl font-normal text-wpdark">Electronic &amp; Online Resources</h1>
+          <div class="flex gap-2">
+            <button onclick="cache.resources.items.unshift({cat:'sub',tag:'Subscription',name:'New Resource',desc_paragraphs:[{text_en:'',text_zh:'',text_ms:'',style:'normal',size:'sm',color:'muted',align:'left'}],url:'https://'});drawResources();" class="wp-btn-secondary">+ Add Resource</button>
+            <button onclick="saveSimpleJson('data/resources.json', cache.resources)" class="wp-btn-primary">Save Changes</button>
+          </div>
+        </div>
+        <div class="space-y-4">
+          ${(cache.resources.items || []).map((r, i) => `
+            <div class="wp-card p-4 space-y-3">
+              <div class="grid sm:grid-cols-5 gap-2 items-center text-xs">
+                <select onchange="cache.resources.items[${i}].cat=this.value" class="wp-input">
+                  ${['sub','arch','free','news','cat'].map(c => `<option value="${c}" ${r.cat===c?'selected':''}>${c}</option>`).join('')}
+                </select>
+                <input type="text" placeholder="Tag" value="${r.tag||''}" onchange="cache.resources.items[${i}].tag=this.value" class="wp-input" />
+                <input type="text" placeholder="Name" value="${r.name||''}" onchange="cache.resources.items[${i}].name=this.value" class="wp-input font-semibold" />
+                <input type="text" placeholder="URL" value="${r.url||''}" onchange="cache.resources.items[${i}].url=this.value" class="wp-input" />
+                <div class="text-right"><button onclick="cache.resources.items.splice(${i},1);drawResources();" class="wp-btn-danger">Delete</button></div>
+              </div>
+              <div class="space-y-2">${paraListEditorHTML(r.desc_paragraphs, `cache.resources.items[${i}].desc_paragraphs`)}</div>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    // Guide
+    async function renderGuide() {
+      const res = await apiGet('read', 'data/guide.json');
+      cache.guide = res.data; curJsonSha = res.sha; drawGuide();
+    }
+    function drawGuide() {
+      document.getElementById('wp-content').innerHTML = `
+        <div class="flex items-center justify-between mb-5">
+          <h1 class="text-2xl font-normal text-wpdark">Floor Plans &amp; Collections Guide</h1>
+          <button onclick="saveSimpleJson('data/guide.json', cache.guide)" class="wp-btn-primary">Save Changes</button>
+        </div>
+        <div class="wp-card p-4 mb-5 space-y-3">
+          <div class="font-semibold text-sm">Upper &amp; Lower Level Descriptions</div>
+          <div class="text-xs font-semibold text-stm">Upper Level</div>
+          ${paraListEditorHTML(cache.guide.upper_desc_paragraphs, 'cache.guide.upper_desc_paragraphs')}
+          <div class="text-xs font-semibold text-stm pt-2">Lower Level</div>
+          ${paraListEditorHTML(cache.guide.lower_desc_paragraphs, 'cache.guide.lower_desc_paragraphs')}
+        </div>
+        <div class="space-y-3">
+          ${(cache.guide.collections || []).map((c, i) => `
+            <div class="wp-card p-4 space-y-2">
+              <div class="flex justify-between gap-2">
+                <input type="text" value="${c.title||''}" onchange="cache.guide.collections[${i}].title=this.value" class="wp-input font-semibold text-xs" />
+                <button onclick="cache.guide.collections.splice(${i},1);drawGuide();" class="wp-btn-danger">Delete</button>
+              </div>
+              ${paraListEditorHTML(c.desc_paragraphs, `cache.guide.collections[${i}].desc_paragraphs`)}
+            </div>`).join('')}
+        </div>`;
+    }
+
+    // Policy
+    async function renderPolicy() {
+      const res = await apiGet('read', 'data/policy.json');
+      cache.policy = res.data; curJsonSha = res.sha; drawPolicy();
+    }
+    function drawPolicy() {
+      document.getElementById('wp-content').innerHTML = `
+        <div class="flex items-center justify-between mb-5">
+          <h1 class="text-2xl font-normal text-wpdark">Policy &amp; Membership</h1>
+          <button onclick="saveSimpleJson('data/policy.json', cache.policy)" class="wp-btn-primary">Save Changes</button>
+        </div>
+        <div class="wp-card p-4 mb-5 space-y-3">
+          <div class="flex justify-between items-center"><span class="font-semibold text-sm">Membership Categories</span><button onclick="cache.policy.memberships.push({category:'',fee:'',quota:''});drawPolicy();" class="wp-btn-secondary text-xs">+ Add Row</button></div>
+          ${(cache.policy.memberships || []).map((m, i) => `
+            <div class="grid sm:grid-cols-4 gap-2">
+              <input type="text" placeholder="Category" value="${m.category}" onchange="cache.policy.memberships[${i}].category=this.value" class="wp-input text-xs" />
+              <input type="text" placeholder="Annual Fee" value="${m.fee}" onchange="cache.policy.memberships[${i}].fee=this.value" class="wp-input text-xs" />
+              <input type="text" placeholder="Loan Quota" value="${m.quota}" onchange="cache.policy.memberships[${i}].quota=this.value" class="wp-input text-xs" />
+              <button onclick="cache.policy.memberships.splice(${i},1);drawPolicy();" class="wp-btn-danger text-right">Remove</button>
+            </div>`).join('')}
+        </div>
+        <div class="wp-card p-4 space-y-2">
+          <div class="flex justify-between items-center"><span class="font-semibold text-sm">Library Rules (English — ZH/BM auto-translated)</span><button onclick="cache.policy.rules_en.push('');drawPolicy();" class="wp-btn-secondary text-xs">+ Add Rule</button></div>
+          ${(cache.policy.rules_en || []).map((r, i) => `
+            <div class="flex gap-2">
+              <input type="text" value="${r.replace(/"/g,'&quot;')}" onchange="cache.policy.rules_en[${i}]=this.value;cache.policy.rules_zh=[];cache.policy.rules_ms=[];" class="wp-input text-xs" />
+              <button onclick="cache.policy.rules_en.splice(${i},1);cache.policy.rules_zh=[];cache.policy.rules_ms=[];drawPolicy();" class="wp-btn-danger">✕</button>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    // About & Staff
+    async function renderAbout() {
+      const res = await apiGet('read', 'data/about.json');
+      cache.about = res.data; curJsonSha = res.sha; drawAbout();
+    }
+    function drawAbout() {
+      document.getElementById('wp-content').innerHTML = `
+        <div class="flex items-center justify-between mb-5">
+          <h1 class="text-2xl font-normal text-wpdark">About, History &amp; Staff Directory</h1>
+          <button onclick="saveSimpleJson('data/about.json', cache.about)" class="wp-btn-primary">Save Changes</button>
+        </div>
+        <div class="wp-card p-4 mb-5 space-y-3">
+          <div class="flex justify-between items-center"><span class="font-semibold text-sm">Library Overview Paragraphs</span><button onclick="cache.about.overview_paragraphs.push({text_en:'',text_zh:'',text_ms:'',style:'normal',size:'normal',color:'default',align:'left'});drawAbout();" class="wp-btn-secondary text-xs">+ Add Paragraph</button></div>
+          ${paraListEditorHTML(cache.about.overview_paragraphs, 'cache.about.overview_paragraphs')}
+        </div>
+        <div class="wp-card p-4 mb-5 space-y-3">
+          <div class="flex justify-between items-center"><span class="font-semibold text-sm">Statement of Purpose</span><button onclick="cache.about.purpose_paragraphs.push({text_en:'',text_zh:'',text_ms:'',style:'normal',size:'normal',color:'default',align:'left'});drawAbout();" class="wp-btn-secondary text-xs">+ Add Paragraph</button></div>
+          ${paraListEditorHTML(cache.about.purpose_paragraphs, 'cache.about.purpose_paragraphs')}
+        </div>
+        <div class="wp-card p-4 space-y-3">
+          <div class="flex justify-between items-center"><span class="font-semibold text-sm">Library Staff Directory</span><button onclick="cache.about.staff.push({name:'',role:'',email:'library@stm.edu.my'});drawAbout();" class="wp-btn-secondary text-xs">+ Add Staff</button></div>
+          ${(cache.about.staff || []).map((s, i) => `
+            <div class="grid sm:grid-cols-4 gap-2">
+              <input type="text" placeholder="Name" value="${s.name}" onchange="cache.about.staff[${i}].name=this.value" class="wp-input text-xs" />
+              <input type="text" placeholder="Role" value="${s.role}" onchange="cache.about.staff[${i}].role=this.value" class="wp-input text-xs" />
+              <input type="text" placeholder="Email" value="${s.email||''}" onchange="cache.about.staff[${i}].email=this.value" class="wp-input text-xs" />
+              <button onclick="cache.about.staff.splice(${i},1);drawAbout();" class="wp-btn-danger text-right">Remove</button>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    // Closures
+    async function renderClosures() {
+      const res = await apiGet('read', 'data/closures.json');
+      cache.closures = res.data; curJsonSha = res.sha; drawClosures();
+    }
+    function drawClosures() {
+      document.getElementById('wp-content').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div class="flex items-center gap-3">
+            <h1 class="text-2xl font-normal text-wpdark">Library Closures</h1>
+            <a href="/admin/calendar.html" class="wp-btn-secondary text-xs">Open Visual Calendar View ↗</a>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="cache.closures.dates.unshift({start:'2026-12-25',end:'2026-12-25',reason_paragraphs:[{text_en:'',text_zh:'',text_ms:'',style:'normal',size:'sm',color:'default',align:'left'}]});drawClosures();" class="wp-btn-secondary">+ Add Closure</button>
+            <button onclick="saveSimpleJson('data/closures.json', cache.closures)" class="wp-btn-primary">Save Changes</button>
+          </div>
+        </div>
+        <div class="space-y-3">
+          ${(cache.closures.dates || []).map((c, i) => `
+            <div class="wp-card p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2">
+                  <span>Start: <input type="date" value="${c.start}" onchange="cache.closures.dates[${i}].start=this.value" class="border rounded px-2 py-1" /></span>
+                  <span>End: <input type="date" value="${c.end}" onchange="cache.closures.dates[${i}].end=this.value" class="border rounded px-2 py-1" /></span>
+                </div>
+                <button onclick="cache.closures.dates.splice(${i},1);drawClosures();" class="wp-btn-danger">Delete</button>
+              </div>
+              ${paraListEditorHTML(c.reason_paragraphs, `cache.closures.dates[${i}].reason_paragraphs`)}
+            </div>`).join('')}
+        </div>`;
+    }
+
+    // Settings
+    async function renderSettings() {
+      const res = await apiGet('read', 'data/settings.json');
+      cache.settings = res.data; curJsonSha = res.sha; drawSettings();
+    }
+    function drawSettings() {
+      const s = cache.settings;
+      document.getElementById('wp-content').innerHTML = `
+        <div class="flex items-center justify-between mb-5">
+          <h1 class="text-2xl font-normal text-wpdark">General Settings</h1>
+          <button onclick="saveSimpleJson('data/settings.json', cache.settings)" class="wp-btn-primary">Save Changes</button>
+        </div>
+        <div class="wp-card p-5 space-y-4 text-xs">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-semibold mb-1">Operating Mode (Controls Live Status Badge)</label>
+              <select onchange="cache.settings.operating_mode=this.value" class="wp-input">
+                <option value="semester" ${s.operating_mode==='semester'?'selected':''}>Semester Mode (8:30 AM – 5:30 PM)</option>
+                <option value="vacation" ${s.operating_mode==='vacation'?'selected':''}>Vacation Mode (Closed 1:00–2:00 PM Lunch)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Emergency Alert Banner</label>
+              <label class="flex items-center gap-2 pt-2"><input type="checkbox" ${s.banner_active?'checked':''} onchange="cache.settings.banner_active=this.checked" /> Show top alert banner across website</label>
+            </div>
+          </div>
+          <div>
+            <div class="font-semibold mb-1">Emergency Banner Text</div>
+            ${paraListEditorHTML(s.banner_paragraphs, 'cache.settings.banner_paragraphs')}
+          </div>
+          <div>
+            <div class="font-semibold mb-1">Homepage Subtitle</div>
+            ${paraListEditorHTML(s.hero_sub_paragraphs, 'cache.settings.hero_sub_paragraphs')}
+          </div>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div><label class="block font-semibold mb-1">Semester Hours (EN)</label><input type="text" value="${s.hours_semester_en||''}" onchange="cache.settings.hours_semester_en=this.value" class="wp-input" /></div>
+            <div><label class="block font-semibold mb-1">Vacation Hours (EN)</label><input type="text" value="${s.hours_vacation_en||''}" onchange="cache.settings.hours_vacation_en=this.value" class="wp-input" /></div>
+            <div><label class="block font-semibold mb-1">Night Hours (EN)</label><input type="text" value="${s.hours_night_en||''}" onchange="cache.settings.hours_night_en=this.value" class="wp-input" /></div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div><label class="block font-semibold mb-1">Phone</label><input type="text" value="${s.phone||''}" onchange="cache.settings.phone=this.value" class="wp-input" /></div>
+            <div><label class="block font-semibold mb-1">Email</label><input type="text" value="${s.email||''}" onchange="cache.settings.email=this.value" class="wp-input" /></div>
+            <div><label class="block font-semibold mb-1">OPAC URL</label><input type="text" value="${s.opac_url||''}" onchange="cache.settings.opac_url=this.value" class="wp-input" /></div>
+            <div><label class="block font-semibold mb-1">Membership URL</label><input type="text" value="${s.membership_url||''}" onchange="cache.settings.membership_url=this.value" class="wp-input" /></div>
+          </div>
+        </div>`;
+    }
+
+    // Auto-login if session token exists
+    if (adminPass) {
+      apiGet('read', 'data/settings.json').then(s => {
+        cache.settings = s.data;
+        document.getElementById('wp-login').classList.add('hidden');
+        document.getElementById('wp-app').classList.remove('hidden');
+        switchTab('dashboard');
+      }).catch(() => sessionStorage.removeItem('stm_admin_pass'));
+    }
   </script>
 </body>
 </html>

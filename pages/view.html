@@ -67,19 +67,16 @@
       </div>
     </div>
   </header>
-
   <main class="max-w-5xl mx-auto px-4 py-10 space-y-8">
     <div id="page-header" class="pb-5 border-b border-line">
       <div id="page-kicker" class="text-[11px] font-bold uppercase tracking-widest text-gold mb-1.5">STM LIBRARY</div>
       <h1 id="page-title" class="text-2xl md:text-4xl font-serif font-bold text-stm tracking-tight">Loading...</h1>
       <p id="page-subtitle" class="text-sm md:text-base text-stone-600 mt-2 leading-relaxed"></p>
     </div>
-
     <article id="page-blocks" class="bg-white p-6 md:p-9 rounded-2xl border border-line shadow-card space-y-4">
       <div class="text-sm text-stone-400">Loading page content...</div>
     </article>
   </main>
-
   <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-line flex justify-around py-2 text-[11px] font-medium z-40">
     <a href="/index.html" class="text-stone-600 flex flex-col items-center"><span>🏠</span><span data-i18n="nav_home">Home</span></a>
     <a href="/pages/guide.html" class="text-stone-600 flex flex-col items-center"><span>🗺️</span><span data-i18n="nav_guide">Guide</span></a>
@@ -88,7 +85,6 @@
     <a href="/pages/policy.html" class="text-stone-600 flex flex-col items-center"><span>📜</span><span data-i18n="nav_policy">Policy</span></a>
     <a href="/pages/about.html" class="text-stone-600 flex flex-col items-center"><span>ℹ️</span><span data-i18n="nav_about">About</span></a>
   </nav>
-
   <script>
     const i18n = {
       en: { brand:"STM Library", nav_home:"Home", nav_guide:"Guide", nav_res:"Resources", nav_news:"News", nav_policy:"Policy", nav_about:"About", not_found:"Page Not Found", not_found_desc:"The requested page does not exist or is currently unpublished." },
@@ -97,8 +93,7 @@
     };
     let lang = localStorage.getItem('stm_lib_lang') || 'en';
     let pageData = null, settingsData = null, menusData = null;
-    const params = new URLSearchParams(window.location.search);
-    const slug = (params.get('p') || '').replace(/[^a-zA-Z0-9-_]/g, '');
+    const slug = (new URLSearchParams(window.location.search).get('p') || '').replace(/[^a-zA-Z0-9-_]/g, '');
 
     function renderPage() {
       if (settingsData) {
@@ -108,7 +103,6 @@
         if (settingsData.banner_active && bHtml) { b.innerHTML = bHtml; b.classList.remove('hidden'); } else b.classList.add('hidden');
       }
       if (menusData) stmRenderDynamicMenus(menusData, lang);
-
       if (!pageData || pageData.published === false) {
         document.getElementById('page-title').textContent = i18n[lang].not_found;
         document.getElementById('page-blocks').innerHTML = `<p class="text-sm text-stone-600">${i18n[lang].not_found_desc}</p>`;
@@ -131,16 +125,12 @@
       ['en','zh','ms'].forEach(c => document.getElementById('btn-'+c).className = c===l ? 'px-2.5 py-1 rounded-full bg-stm text-white shadow-2xs' : 'px-2.5 py-1 rounded-full text-stone-600 hover:text-stm');
       renderPage();
     }
-
     setLang(lang);
     Promise.all([
       slug ? fetch(`/data/custom_pages/${slug}.json`).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null),
       fetch('/data/settings.json').then(r => r.ok ? r.json() : null).catch(() => null),
       fetch('/data/menus.json').then(r => r.ok ? r.json() : null).catch(() => null)
-    ]).then(([p, s, m]) => {
-      pageData = p; settingsData = s; menusData = m;
-      renderPage();
-    });
+    ]).then(([p, s, m]) => { pageData = p; settingsData = s; menusData = m; renderPage(); });
   </script>
 </body>
 </html>

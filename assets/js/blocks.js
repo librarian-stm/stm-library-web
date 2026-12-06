@@ -52,7 +52,6 @@ function stmPlainParagraphs(paragraphs, lang, fallbackText = "") {
   return fallbackText || "";
 }
 
-// WordPress-like Gutenberg Block Renderer
 function stmRenderBlocks(blocks, lang) {
   if (!Array.isArray(blocks) || blocks.length === 0) return "";
   return blocks.map(b => {
@@ -63,9 +62,7 @@ function stmRenderBlocks(blocks, lang) {
     const sz = STM_SIZE_MAP[b.size] || STM_SIZE_MAP.normal;
     const st = STM_STYLE_MAP[b.style] || STM_STYLE_MAP.normal;
 
-    if (type === "divider") {
-      return `<hr class="my-6 border-line" />`;
-    }
+    if (type === "divider") return `<hr class="my-6 border-line" />`;
     if (type === "heading") {
       if (!txt) return "";
       const hSize = b.size === "xl" ? "text-2xl md:text-3xl" : (b.size === "sm" ? "text-base" : "text-lg md:text-xl");
@@ -92,7 +89,6 @@ function stmRenderBlocks(blocks, lang) {
         </a>
       </div>`;
     }
-    // Default: paragraph / callout
     if (!txt) return "";
     return `<p class="${st} ${sz} ${co} ${al} leading-[1.8]">${txt}</p>`;
   }).filter(Boolean).join("");

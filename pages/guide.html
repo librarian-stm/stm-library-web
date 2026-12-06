@@ -131,7 +131,6 @@
     let lang = localStorage.getItem('stm_lib_lang') || 'en';
     let guideData = { upper_image: "", upper_desc_paragraphs: [], lower_image: "", lower_desc_paragraphs: [], collections: [] }, menusData = null;
     let currentTab = window.location.hash === '#archives' ? 'archives' : 'books';
-
     function renderGuide() {
       if (menusData) stmRenderDynamicMenus(menusData, lang);
       const renderFloor = (img, title, paras, fallback) => `${img ? `<img src="${img}" alt="${title}" class="mx-auto rounded-xl mb-4 max-h-96 object-contain shadow-sm" />` : ''}<p class="font-bold text-stm mb-2">${title}</p><div class="space-y-1.5">${stmRenderParagraphs(paras, lang, fallback)}</div>`;

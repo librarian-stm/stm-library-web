@@ -114,15 +114,7 @@
         const plain = stmPlainParagraphs(i.desc_paragraphs, lang, i.desc || '');
         return (currentCat === 'all' || i.cat === currentCat) && (i.name.toLowerCase().includes(q) || plain.toLowerCase().includes(q) || (i.tag||'').toLowerCase().includes(q));
       });
-      document.getElementById('res-grid').innerHTML = filtered.map(i => `
-        <a href="${i.url}" ${i.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="bg-white p-5 rounded-2xl border border-line shadow-card hover:shadow-card-hover hover:border-stm/40 hover:-translate-y-0.5 flex flex-col justify-between transition-all duration-200 group">
-          <div>
-            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gold-soft text-gold border border-gold/25 mb-2.5">${i.tag}</span>
-            <h3 class="font-bold text-stone-900 group-hover:text-stm mb-1.5 transition-colors">${i.name}</h3>
-            <div class="space-y-1">${stmRenderParagraphs(i.desc_paragraphs, lang, i.desc)}</div>
-          </div>
-          <div class="text-xs font-semibold text-stm mt-4 pt-3 border-t border-parchment flex items-center justify-between"><span>Open Resource</span><span>↗</span></div>
-        </a>`).join('') || '<p class="text-sm text-stone-500">No matching resources found.</p>';
+      document.getElementById('res-grid').innerHTML = filtered.map(i => `<a href="${i.url}" ${i.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="bg-white p-5 rounded-2xl border border-line shadow-card hover:shadow-card-hover hover:border-stm/40 hover:-translate-y-0.5 flex flex-col justify-between transition-all duration-200 group"><div><span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gold-soft text-gold border border-gold/25 mb-2.5">${i.tag}</span><h3 class="font-bold text-stone-900 group-hover:text-stm mb-1.5 transition-colors">${i.name}</h3><div class="space-y-1">${stmRenderParagraphs(i.desc_paragraphs, lang, i.desc)}</div></div><div class="text-xs font-semibold text-stm mt-4 pt-3 border-t border-parchment flex items-center justify-between"><span>Open Resource</span><span>↗</span></div></a>`).join('') || '<p class="text-sm text-stone-500">No matching resources found.</p>';
     }
     function setLang(l) {
       lang = l; localStorage.setItem('stm_lib_lang', l);

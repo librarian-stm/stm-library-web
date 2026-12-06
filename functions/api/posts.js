@@ -4,7 +4,6 @@ const BRANCH = "main";
 export async function onRequestGet(context) {
   const { request, env } = context;
   try {
-    // 1. Try GitHub API first so newly added posts in Pages CMS appear immediately without manual index edits
     const ghHeaders = { Accept: "application/vnd.github+json", "User-Agent": "STM-Library-Posts" };
     if (env && env.GITHUB_TOKEN) ghHeaders.Authorization = `Bearer ${env.GITHUB_TOKEN}`;
 
@@ -36,7 +35,6 @@ export async function onRequestGet(context) {
       return new Response(JSON.stringify({ items: posts }), { headers: { "Content-Type": "application/json" } });
     }
 
-    // 2. Fallback to static data/posts/index.json
     const origin = new URL(request.url).origin;
     if (env && env.ASSETS) {
       const idxRes = await env.ASSETS.fetch(new URL("/data/posts/index.json", origin)).catch(() => null);
