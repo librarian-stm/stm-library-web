@@ -41,22 +41,23 @@
         radial-gradient(circle at 85% 75%, rgba(245, 196, 81, 0.12) 0%, transparent 45%),
         linear-gradient(135deg, #962621 0%, #8B1E24 48%, #5E1015 100%);
     }
-    .subtle-grid {
-      background-image: radial-gradient(rgba(139, 30, 36, 0.06) 1px, transparent 1px);
-      background-size: 20px 20px;
-    }
   </style>
   <script src="/assets/js/blocks.js"></script>
 </head>
 <body class="bg-surface text-stone-800 pb-20 md:pb-0 font-sans antialiased">
   <header class="bg-white/95 backdrop-blur-md border-b border-line sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <a href="../index.html" class="flex items-center gap-3 group">
+      <a href="/index.html" class="flex items-center gap-3 group">
         <span id="site-logo" class="flex items-center transition-transform group-hover:scale-[1.02]"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-stm to-stm-dark text-white font-serif font-bold flex items-center justify-center text-sm shadow-sm">STM</span></span>
         <span class="font-bold text-stone-900 text-sm md:text-base tracking-tight" data-i18n="brand">STM Library</span>
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
-        <a href="../index.html" class="hover:text-stm py-5 border-b-2 border-transparent hover:border-stm/30 transition" data-i18n="nav_home">Home</a><a href="guide.html" class="hover:text-stm py-5 border-b-2 border-transparent hover:border-stm/30 transition" data-i18n="nav_guide">Guide</a><a href="resources.html" class="hover:text-stm py-5 border-b-2 border-transparent hover:border-stm/30 transition" data-i18n="nav_res">Resources</a><a href="policy.html" class="text-stm font-semibold py-5 border-b-2 border-stm -mb-px" data-i18n="nav_policy">Policy</a><a href="about.html" class="hover:text-stm py-5 border-b-2 border-transparent hover:border-stm/30 transition" data-i18n="nav_about">About</a>
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
+        <a href="/index.html" class="hover:text-stm py-5 transition" data-i18n="nav_home">Home</a>
+        <a href="/pages/guide.html" class="hover:text-stm py-5 transition" data-i18n="nav_guide">Guide</a>
+        <a href="/pages/resources.html" class="hover:text-stm py-5 transition" data-i18n="nav_res">Resources</a>
+        <a href="/pages/posts.html" class="hover:text-stm py-5 transition" data-i18n="nav_news">News</a>
+        <a href="/pages/policy.html" class="hover:text-stm py-5 transition" data-i18n="nav_policy">Policy</a>
+        <a href="/pages/about.html" class="hover:text-stm py-5 transition" data-i18n="nav_about">About</a>
       </nav>
       <div class="flex items-center gap-1 bg-parchment border border-line rounded-full p-1 text-xs font-semibold">
         <button onclick="setLang('en')" id="btn-en" class="px-2.5 py-1 rounded-full transition">EN</button>
@@ -88,18 +89,24 @@
       <ul id="rules-list" class="list-disc pl-5 space-y-2.5 text-sm text-stone-700 leading-relaxed"></ul>
     </section>
   </main>
-  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-line flex justify-around py-2 text-[11px] font-medium z-40">
-    <a href="../index.html" class="text-stone-600 flex flex-col items-center"><span>🏠</span><span data-i18n="nav_home">Home</span></a><a href="guide.html" class="text-stone-600 flex flex-col items-center"><span>🗺️</span><span data-i18n="nav_guide">Guide</span></a><a href="resources.html" class="text-stone-600 flex flex-col items-center"><span>🌐</span><span data-i18n="nav_res">Resources</span></a><a href="policy.html" class="text-stm font-bold flex flex-col items-center"><span>📜</span><span data-i18n="nav_policy">Policy</span></a><a href="about.html" class="text-stone-600 flex flex-col items-center"><span>ℹ️</span><span data-i18n="nav_about">About</span></a>
+  <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-line flex justify-around py-2 text-[11px] font-medium z-40">
+    <a href="/index.html" class="text-stone-600 flex flex-col items-center"><span>🏠</span><span data-i18n="nav_home">Home</span></a>
+    <a href="/pages/guide.html" class="text-stone-600 flex flex-col items-center"><span>🗺️</span><span data-i18n="nav_guide">Guide</span></a>
+    <a href="/pages/resources.html" class="text-stone-600 flex flex-col items-center"><span>🌐</span><span data-i18n="nav_res">Resources</span></a>
+    <a href="/pages/posts.html" class="text-stone-600 flex flex-col items-center"><span>📰</span><span data-i18n="nav_news">News</span></a>
+    <a href="/pages/policy.html" class="text-stone-600 flex flex-col items-center"><span>📜</span><span data-i18n="nav_policy">Policy</span></a>
+    <a href="/pages/about.html" class="text-stone-600 flex flex-col items-center"><span>ℹ️</span><span data-i18n="nav_about">About</span></a>
   </nav>
   <script>
     const i18n = {
-      en: { brand:"STM Library", nav_home:"Home", nav_guide:"Guide", nav_res:"Resources", nav_policy:"Policy", nav_about:"About", title:"Library Policy & Membership", subtitle:"Membership categories, borrowing privileges, and library rules.", btn_apply:"Apply for Membership Online", sec_fee:"Membership & Borrowing Privileges", sec_rules:"Library Rules & Restrictions" },
-      zh: { brand:"STM 圖書館", nav_home:"首頁", nav_guide:"導覽", nav_res:"資源", nav_policy:"規章", nav_about:"關於", title:"圖書館規章與入會申請", subtitle:"會員類別、借閱權限與圖書館使用規則。", btn_apply:"線上申請入會", sec_fee:"會員年費與借閱權限", sec_rules:"圖書館規則與入館限制" },
-      ms: { brand:"Perpustakaan STM", nav_home:"Utama", nav_guide:"Panduan", nav_res:"Sumber", nav_policy:"Polisi", nav_about:"Mengenai", title:"Polisi & Keahlian Perpustakaan", subtitle:"Kategori keahlian, kelayakan pinjaman dan peraturan perpustakaan.", btn_apply:"Mohon Keahlian Dalam Talian", sec_fee:"Keahlian & Kelayakan Pinjaman", sec_rules:"Peraturan & Sekatan Penggunaan" }
+      en: { brand:"STM Library", nav_home:"Home", nav_guide:"Guide", nav_res:"Resources", nav_news:"News", nav_policy:"Policy", nav_about:"About", title:"Library Policy & Membership", subtitle:"Membership categories, borrowing privileges, and library rules.", btn_apply:"Apply for Membership Online", sec_fee:"Membership & Borrowing Privileges", sec_rules:"Library Rules & Restrictions" },
+      zh: { brand:"STM 圖書館", nav_home:"首頁", nav_guide:"導覽", nav_res:"資源", nav_news:"動態", nav_policy:"規章", nav_about:"關於", title:"圖書館規章與入會申請", subtitle:"會員類別、借閱權限與圖書館使用規則。", btn_apply:"線上申請入會", sec_fee:"會員年費與借閱權限", sec_rules:"圖書館規則與入館限制" },
+      ms: { brand:"Perpustakaan STM", nav_home:"Utama", nav_guide:"Panduan", nav_res:"Sumber", nav_news:"Berita", nav_policy:"Polisi", nav_about:"Mengenai", title:"Polisi & Keahlian Perpustakaan", subtitle:"Kategori keahlian, kelayakan pinjaman dan peraturan perpustakaan.", btn_apply:"Mohon Keahlian Dalam Talian", sec_fee:"Keahlian & Kelayakan Pinjaman", sec_rules:"Peraturan & Sekatan Penggunaan" }
     };
     let lang = localStorage.getItem('stm_lib_lang') || 'en';
-    let policyData = { memberships: [], rules_en: [], rules_zh: [], rules_ms: [] };
+    let policyData = { memberships: [], rules_en: [], rules_zh: [], rules_ms: [] }, menusData = null;
     function renderPolicy() {
+      if (menusData) stmRenderDynamicMenus(menusData, lang);
       document.getElementById('mem-tbody').innerHTML = (policyData.memberships || []).map(m => `<tr><td class="py-3 pr-4 font-semibold text-stone-900">${m.category}</td><td class="py-3 pr-4">${m.fee}</td><td class="py-3">${m.quota}</td></tr>`).join('');
       const rules = (policyData['rules_' + lang] && policyData['rules_' + lang].length) ? policyData['rules_' + lang] : (policyData.rules_en || []);
       document.getElementById('rules-list').innerHTML = rules.map(r => `<li>${r}</li>`).join('');
@@ -113,8 +120,9 @@
     setLang(lang);
     Promise.all([
       fetch('/data/policy.json').then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch('/data/settings.json').then(r => r.ok ? r.json() : null).catch(() => null)
-    ]).then(([p, s]) => { if (p) policyData = p; if (s) { if (s.membership_url) document.getElementById('btn-member-link').href = s.membership_url; if (s.logo_image) stmRenderLogo('site-logo', s.logo_image); } renderPolicy(); });
+      fetch('/data/settings.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('/data/menus.json').then(r => r.ok ? r.json() : null).catch(() => null)
+    ]).then(([p, s, m]) => { if (p) policyData = p; if (s) { if (s.membership_url) document.getElementById('btn-member-link').href = s.membership_url; if (s.logo_image) stmRenderLogo('site-logo', s.logo_image); } if (m) menusData = m; renderPolicy(); });
   </script>
 </body>
 </html>

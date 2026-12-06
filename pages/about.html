@@ -41,10 +41,6 @@
         radial-gradient(circle at 85% 75%, rgba(245, 196, 81, 0.12) 0%, transparent 45%),
         linear-gradient(135deg, #962621 0%, #8B1E24 48%, #5E1015 100%);
     }
-    .subtle-grid {
-      background-image: radial-gradient(rgba(139, 30, 36, 0.06) 1px, transparent 1px);
-      background-size: 20px 20px;
-    }
   </style>
   <script src="/assets/js/blocks.js"></script>
 </head>
@@ -52,12 +48,17 @@
   <div id="emergency-banner" class="hidden bg-amber-300/95 border-b border-amber-400 text-stone-950 py-2.5 px-4"></div>
   <header class="bg-white/95 backdrop-blur-md border-b border-line sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <a href="../index.html" class="flex items-center gap-3 group">
+      <a href="/index.html" class="flex items-center gap-3 group">
         <span id="site-logo" class="flex items-center transition-transform group-hover:scale-[1.02]"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-stm to-stm-dark text-white font-serif font-bold flex items-center justify-center text-sm shadow-sm">STM</span></span>
         <span class="font-bold text-stone-900 text-sm md:text-base tracking-tight" data-i18n="brand">STM Library</span>
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
-        <a href="../index.html" class="hover:text-stm py-5 border-b-2 border-transparent hover:border-stm/30 transition" data-i18n="nav_home">Home</a><a href="guide.html" class="hover:text-stm py-5 border-b-2 border-transparent hover:border-stm/30 transition" data-i18n="nav_guide">Guide</a><a href="resources.html" class="hover:text-stm py-5 border-b-2 border-transparent hover:border-stm/30 transition" data-i18n="nav_res">Resources</a><a href="policy.html" class="hover:text-stm py-5 border-b-2 border-transparent hover:border-stm/30 transition" data-i18n="nav_policy">Policy</a><a href="about.html" class="text-stm font-semibold py-5 border-b-2 border-stm -mb-px" data-i18n="nav_about">About</a>
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
+        <a href="/index.html" class="hover:text-stm py-5 transition" data-i18n="nav_home">Home</a>
+        <a href="/pages/guide.html" class="hover:text-stm py-5 transition" data-i18n="nav_guide">Guide</a>
+        <a href="/pages/resources.html" class="hover:text-stm py-5 transition" data-i18n="nav_res">Resources</a>
+        <a href="/pages/posts.html" class="hover:text-stm py-5 transition" data-i18n="nav_news">News</a>
+        <a href="/pages/policy.html" class="hover:text-stm py-5 transition" data-i18n="nav_policy">Policy</a>
+        <a href="/pages/about.html" class="hover:text-stm py-5 transition" data-i18n="nav_about">About</a>
       </nav>
       <div class="flex items-center gap-1 bg-parchment border border-line rounded-full p-1 text-xs font-semibold">
         <button onclick="setLang('en')" id="btn-en" class="px-2.5 py-1 rounded-full transition">EN</button>
@@ -66,13 +67,11 @@
       </div>
     </div>
   </header>
-
   <main class="max-w-6xl mx-auto px-4 py-10 space-y-8">
     <div class="pb-4 border-b border-line">
       <div class="text-[11px] font-bold uppercase tracking-widest text-gold mb-1">SEMINARI THEOLOJI MALAYSIA</div>
       <h1 class="text-2xl md:text-3xl font-serif font-bold text-stm tracking-tight" data-i18n="title">About STM Library</h1>
     </div>
-
     <section class="bg-white p-6 md:p-7 rounded-2xl border border-line shadow-card space-y-5">
       <div id="about-overview" class="space-y-3.5"></div>
       <div class="p-4 md:p-5 rounded-xl bg-gold-soft/80 border border-gold/25 text-sm space-y-1.5">
@@ -80,17 +79,14 @@
         <div id="about-purpose" class="space-y-1.5"></div>
       </div>
     </section>
-
     <section class="bg-white p-6 md:p-7 rounded-2xl border border-line shadow-card">
       <h2 class="text-lg font-serif font-bold text-stm pb-3 mb-5 border-b border-parchment" data-i18n="staff_t">Library Staff Directory</h2>
       <div id="staff-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm"></div>
     </section>
-
     <section class="bg-white p-6 md:p-7 rounded-2xl border border-line shadow-card">
       <h2 class="text-lg font-serif font-bold text-stm pb-3 mb-5 border-b border-parchment" data-i18n="hist_t">STM Library Through the Years</h2>
       <ol id="hist-list" class="border-l-2 border-stm/30 pl-5 space-y-4 text-sm text-stone-700"></ol>
     </section>
-
     <section class="grid md:grid-cols-2 gap-6">
       <div class="bg-white p-6 md:p-7 rounded-2xl border border-line shadow-card text-sm space-y-2.5">
         <h2 class="text-lg font-serif font-bold text-stm pb-3 mb-3 border-b border-parchment" data-i18n="contact_t">Contact Us</h2>
@@ -106,43 +102,44 @@
       </div>
     </section>
   </main>
-
-  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-line flex justify-around py-2 text-[11px] font-medium z-40">
-    <a href="../index.html" class="text-stone-600 flex flex-col items-center"><span>🏠</span><span data-i18n="nav_home">Home</span></a><a href="guide.html" class="text-stone-600 flex flex-col items-center"><span>🗺️</span><span data-i18n="nav_guide">Guide</span></a><a href="resources.html" class="text-stone-600 flex flex-col items-center"><span>🌐</span><span data-i18n="nav_res">Resources</span></a><a href="policy.html" class="text-stone-600 flex flex-col items-center"><span>📜</span><span data-i18n="nav_policy">Policy</span></a><a href="about.html" class="text-stm font-bold flex flex-col items-center"><span>ℹ️</span><span data-i18n="nav_about">About</span></a>
+  <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-line flex justify-around py-2 text-[11px] font-medium z-40">
+    <a href="/index.html" class="text-stone-600 flex flex-col items-center"><span>🏠</span><span data-i18n="nav_home">Home</span></a>
+    <a href="/pages/guide.html" class="text-stone-600 flex flex-col items-center"><span>🗺️</span><span data-i18n="nav_guide">Guide</span></a>
+    <a href="/pages/resources.html" class="text-stone-600 flex flex-col items-center"><span>🌐</span><span data-i18n="nav_res">Resources</span></a>
+    <a href="/pages/posts.html" class="text-stone-600 flex flex-col items-center"><span>📰</span><span data-i18n="nav_news">News</span></a>
+    <a href="/pages/policy.html" class="text-stone-600 flex flex-col items-center"><span>📜</span><span data-i18n="nav_policy">Policy</span></a>
+    <a href="/pages/about.html" class="text-stone-600 flex flex-col items-center"><span>ℹ️</span><span data-i18n="nav_about">About</span></a>
   </nav>
-
   <script>
     const i18n = {
-      en: { brand:"STM Library", nav_home:"Home", nav_guide:"Guide", nav_res:"Resources", nav_policy:"Policy", nav_about:"About", title:"About STM Library", purpose_t:"Statement of Purpose:", staff_t:"Library Staff Directory", hist_t:"STM Library Through the Years", contact_t:"Contact Us", contact_org:"Seminari Theoloji Malaysia Library", tel_l:"Tel:", email_l:"Email:", main_site:"Visit STM Main Website ↗", hours_t:"Library Hours", lbl_sem:"Semester:", lbl_vac:"Vacation:", lbl_night:"Night Opening:" },
-      zh: { brand:"STM 圖書館", nav_home:"首頁", nav_guide:"導覽", nav_res:"資源", nav_policy:"規章", nav_about:"關於", title:"關於馬來西亞神學院圖書館", purpose_t:"設立宗旨：", staff_t:"圖書館館員團隊", hist_t:"圖書館歷史沿革", contact_t:"聯絡我們", contact_org:"馬來西亞神學院圖書館", tel_l:"電話：", email_l:"電郵：", main_site:"前往 STM 學院主網 ↗", hours_t:"開放時間", lbl_sem:"學期期間：", lbl_vac:"假期期間：", lbl_night:"夜間開放：" },
-      ms: { brand:"Perpustakaan STM", nav_home:"Utama", nav_guide:"Panduan", nav_res:"Sumber", nav_policy:"Polisi", nav_about:"Mengenai", title:"Mengenai Perpustakaan STM", purpose_t:"Pernyataan Tujuan:", staff_t:"Direktori Staf Perpustakaan", hist_t:"Sejarah Perpustakaan STM", contact_t:"Hubungi Kami", contact_org:"Perpustakaan Seminari Theoloji Malaysia", tel_l:"Tel:", email_l:"E-mel:", main_site:"Lawati Laman Utama STM ↗", hours_t:"Waktu Perpustakaan", lbl_sem:"Tempoh Semester:", lbl_vac:"Tempoh Cuti:", lbl_night:"Waktu Malam:" }
+      en: { brand:"STM Library", nav_home:"Home", nav_guide:"Guide", nav_res:"Resources", nav_news:"News", nav_policy:"Policy", nav_about:"About", title:"About STM Library", purpose_t:"Statement of Purpose:", staff_t:"Library Staff Directory", hist_t:"STM Library Through the Years", contact_t:"Contact Us", contact_org:"Seminari Theoloji Malaysia Library", tel_l:"Tel:", email_l:"Email:", main_site:"Visit STM Main Website ↗", hours_t:"Library Hours", lbl_sem:"Semester:", lbl_vac:"Vacation:", lbl_night:"Night Opening:" },
+      zh: { brand:"STM 圖書館", nav_home:"首頁", nav_guide:"導覽", nav_res:"資源", nav_news:"動態", nav_policy:"規章", nav_about:"關於", title:"關於馬來西亞神學院圖書館", purpose_t:"設立宗旨：", staff_t:"圖書館館員團隊", hist_t:"圖書館歷史沿革", contact_t:"聯絡我們", contact_org:"馬來西亞神學院圖書館", tel_l:"電話：", email_l:"電郵：", main_site:"前往 STM 學院主網 ↗", hours_t:"開放時間", lbl_sem:"學期期間：", lbl_vac:"假期期間：", lbl_night:"夜間開放：" },
+      ms: { brand:"Perpustakaan STM", nav_home:"Utama", nav_guide:"Panduan", nav_res:"Sumber", nav_news:"Berita", nav_policy:"Polisi", nav_about:"Mengenai", title:"Mengenai Perpustakaan STM", purpose_t:"Pernyataan Tujuan:", staff_t:"Direktori Staf Perpustakaan", hist_t:"Sejarah Perpustakaan STM", contact_t:"Hubungi Kami", contact_org:"Perpustakaan Seminari Theoloji Malaysia", tel_l:"Tel:", email_l:"E-mel:", main_site:"Lawati Laman Utama STM ↗", hours_t:"Waktu Perpustakaan", lbl_sem:"Tempoh Semester:", lbl_vac:"Tempoh Cuti:", lbl_night:"Waktu Malam:" }
     };
     let lang = localStorage.getItem('stm_lib_lang') || 'en';
     let aboutData = { overview_paragraphs: [], purpose_paragraphs: [], staff: [], timeline: [] };
     let settingsData = { logo_image: "", banner_active: false, banner_paragraphs: [], address: "", phone: "", email: "", main_site_url: "#", hours_semester_en: "", hours_vacation_en: "", hours_night_en: "", hours_note_paragraphs: [] };
+    let menusData = null;
 
     function renderAbout() {
       stmRenderLogo('site-logo', settingsData.logo_image);
+      if (menusData) stmRenderDynamicMenus(menusData, lang);
       const b = document.getElementById('emergency-banner');
       const bHtml = stmRenderParagraphs(settingsData.banner_paragraphs, lang, stmPickLang(settingsData, 'banner', lang));
       if (settingsData.banner_active && bHtml) { b.innerHTML = bHtml; b.classList.remove('hidden'); } else b.classList.add('hidden');
-
       document.getElementById('about-overview').innerHTML = stmRenderParagraphs(aboutData.overview_paragraphs, lang, stmPickLang(aboutData, 'overview', lang));
       document.getElementById('about-purpose').innerHTML = stmRenderParagraphs(aboutData.purpose_paragraphs, lang, stmPickLang(aboutData, 'purpose', lang));
-
       document.getElementById('staff-grid').innerHTML = (aboutData.staff || []).map(s => `
         <div class="p-4 rounded-xl bg-surface border border-line hover:border-stm/30 transition">
           <div class="font-bold text-stone-900">${s.name}</div>
           <div class="text-xs text-stm font-semibold mt-0.5">${s.role}</div>
           ${s.email ? `<a href="mailto:${s.email}" class="text-xs text-stone-500 hover:text-stm underline mt-1.5 inline-block">${s.email}</a>` : ''}
         </div>`).join('');
-
       document.getElementById('hist-list').innerHTML = (aboutData.timeline || []).map(t => `
         <li class="relative">
           <span class="inline-block font-mono text-xs font-bold px-2 py-0.5 rounded bg-stm-soft text-stm border border-stm/15">${t.year}</span>
           <div class="mt-1.5 space-y-1">${stmRenderParagraphs(t.text_paragraphs, lang, stmPickLang(t, 'text', lang))}</div>
         </li>`).join('');
-
       document.getElementById('c-address').textContent = settingsData.address;
       document.getElementById('c-phone').textContent = settingsData.phone; document.getElementById('c-phone').href = 'tel:' + (settingsData.phone || '').replace(/\s+/g, '');
       document.getElementById('c-email').textContent = settingsData.email; document.getElementById('c-email').href = 'mailto:' + settingsData.email;
@@ -162,8 +159,9 @@
     setLang(lang);
     Promise.all([
       fetch('/data/about.json').then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch('/data/settings.json').then(r => r.ok ? r.json() : null).catch(() => null)
-    ]).then(([a, s]) => { if (a) aboutData = a; if (s) settingsData = s; renderAbout(); });
+      fetch('/data/settings.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('/data/menus.json').then(r => r.ok ? r.json() : null).catch(() => null)
+    ]).then(([a, s, m]) => { if (a) aboutData = a; if (s) settingsData = s; if (m) menusData = m; renderAbout(); });
   </script>
 </body>
 </html>

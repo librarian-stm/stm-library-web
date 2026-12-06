@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News, Events &amp; Updates — STM Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stm: '#8B1E24',
+            'stm-dark': '#671318',
+            'stm-soft': '#FDF4F4',
+            gold: '#A87908',
+            'gold-soft': '#FDF8EB',
+            surface: '#FAF9F6',
+            parchment: '#F4F0E8',
+            line: '#E6E0D4'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', '"Noto Serif TC"', 'Georgia', 'serif']
+          },
+          boxShadow: {
+            card: '0 1px 3px 0 rgba(28, 25, 23, 0.04), 0 6px 16px -4px rgba(139, 30, 36, 0.06)',
+            'card-hover': '0 10px 24px -6px rgba(139, 30, 36, 0.14), 0 4px 10px -4px rgba(28, 25, 23, 0.06)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(255, 248, 220, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(245, 196, 81, 0.12) 0%, transparent 45%),
+        linear-gradient(135deg, #962621 0%, #8B1E24 48%, #5E1015 100%);
+    }
+  </style>
+  <script src="/assets/js/blocks.js"></script>
+</head>
+<body class="bg-surface text-stone-800 pb-20 md:pb-0 font-sans antialiased">
+  <div id="emergency-banner" class="hidden bg-amber-300/95 border-b border-amber-400 text-stone-950 py-2.5 px-4"></div>
+  <header class="bg-white/95 backdrop-blur-md border-b border-line sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <a href="/index.html" class="flex items-center gap-3 group">
+        <span id="site-logo" class="flex items-center transition-transform group-hover:scale-[1.02]"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-stm to-stm-dark text-white font-serif font-bold flex items-center justify-center text-sm shadow-sm">STM</span></span>
+        <span class="font-bold text-stone-900 text-sm md:text-base tracking-tight" data-i18n="brand">STM Library</span>
+      </a>
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
+        <a href="/index.html" class="hover:text-stm py-5 transition" data-i18n="nav_home">Home</a>
+        <a href="/pages/guide.html" class="hover:text-stm py-5 transition" data-i18n="nav_guide">Guide</a>
+        <a href="/pages/resources.html" class="hover:text-stm py-5 transition" data-i18n="nav_res">Resources</a>
+        <a href="/pages/posts.html" class="hover:text-stm py-5 transition" data-i18n="nav_news">News</a>
+        <a href="/pages/policy.html" class="hover:text-stm py-5 transition" data-i18n="nav_policy">Policy</a>
+        <a href="/pages/about.html" class="hover:text-stm py-5 transition" data-i18n="nav_about">About</a>
+      </nav>
+      <div class="flex items-center gap-1 bg-parchment border border-line rounded-full p-1 text-xs font-semibold">
+        <button onclick="setLang('en')" id="btn-en" class="px-2.5 py-1 rounded-full transition">EN</button>
+        <button onclick="setLang('zh')" id="btn-zh" class="px-2.5 py-1 rounded-full transition">中文</button>
+        <button onclick="setLang('ms')" id="btn-ms" class="px-2.5 py-1 rounded-full transition">BM</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-10 space-y-8">
+    <div id="archive-view" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-line">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-widest text-gold mb-1">LIBRARY BULLETIN &amp; BLOG</div>
+          <h1 class="text-2xl md:text-3xl font-serif font-bold text-stm tracking-tight" data-i18n="title">News, Events &amp; Updates</h1>
+          <p class="text-sm text-stone-600 mt-1.5" data-i18n="subtitle">Announcements, archival milestones, workshops, and new library acquisitions.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-semibold">
+          <button onclick="setCat('all')" id="pcat-all" class="pcat-btn px-3 py-1.5 rounded-lg bg-stm text-white">All</button>
+          <button onclick="setCat('News')" id="pcat-News" class="pcat-btn px-3 py-1.5 rounded-lg bg-white border border-line text-stone-700">News</button>
+          <button onclick="setCat('Archives')" id="pcat-Archives" class="pcat-btn px-3 py-1.5 rounded-lg bg-white border border-line text-stone-700">Archives</button>
+          <button onclick="setCat('Event')" id="pcat-Event" class="pcat-btn px-3 py-1.5 rounded-lg bg-white border border-line text-stone-700">Events</button>
+          <button onclick="setCat('New Arrivals')" id="pcat-New Arrivals" class="pcat-btn px-3 py-1.5 rounded-lg bg-white border border-line text-stone-700">New Arrivals</button>
+        </div>
+      </div>
+
+      <div id="posts-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="text-sm text-stone-400">Loading posts...</div>
+      </div>
+    </div>
+
+    <div id="single-view" class="hidden max-w-4xl mx-auto space-y-6">
+      <button type="button" onclick="closeSingle()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-stm hover:underline">
+        <span>←</span><span data-i18n="back_all">Back to All Posts</span>
+      </button>
+      <article id="single-article" class="bg-white p-6 md:p-9 rounded-2xl border border-line shadow-card space-y-5"></article>
+    </div>
+  </main>
+
+  <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-line flex justify-around py-2 text-[11px] font-medium z-40">
+    <a href="/index.html" class="text-stone-600 flex flex-col items-center"><span>🏠</span><span data-i18n="nav_home">Home</span></a>
+    <a href="/pages/guide.html" class="text-stone-600 flex flex-col items-center"><span>🗺️</span><span data-i18n="nav_guide">Guide</span></a>
+    <a href="/pages/resources.html" class="text-stone-600 flex flex-col items-center"><span>🌐</span><span data-i18n="nav_res">Resources</span></a>
+    <a href="/pages/posts.html" class="text-stone-600 flex flex-col items-center"><span>📰</span><span data-i18n="nav_news">News</span></a>
+    <a href="/pages/policy.html" class="text-stone-600 flex flex-col items-center"><span>📜</span><span data-i18n="nav_policy">Policy</span></a>
+    <a href="/pages/about.html" class="text-stone-600 flex flex-col items-center"><span>ℹ️</span><span data-i18n="nav_about">About</span></a>
+  </nav>
+
+  <script>
+    const i18n = {
+      en: { brand:"STM Library", nav_home:"Home", nav_guide:"Guide", nav_res:"Resources", nav_news:"News", nav_policy:"Policy", nav_about:"About", title:"News, Events & Updates", subtitle:"Announcements, archival milestones, workshops, and new library acquisitions.", back_all:"Back to All Posts", read_more:"Read Article" },
+      zh: { brand:"STM 圖書館", nav_home:"首頁", nav_guide:"導覽", nav_res:"資源", nav_news:"動態", nav_policy:"規章", nav_about:"關於", title:"圖書館最新動態與活動消息", subtitle:"重要公告、檔案典藏進展、學術工作坊與新書推介。", back_all:"返回文章列表", read_more:"閱讀全文" },
+      ms: { brand:"Perpustakaan STM", nav_home:"Utama", nav_guide:"Panduan", nav_res:"Sumber", nav_news:"Berita", nav_policy:"Polisi", nav_about:"Mengenai", title:"Berita, Acara & Kemas Kini", subtitle:"Pengumuman, perkembangan arkib, bengkel dan koleksi baharu perpustakaan.", back_all:"Kembali ke Senarai", read_more:"Baca Selanjutnya" }
+    };
+    let lang = localStorage.getItem('stm_lib_lang') || 'en';
+    let allPosts = [], currentCat = 'all', settingsData = null, menusData = null;
+
+    function setCat(c) {
+      currentCat = c;
+      document.querySelectorAll('.pcat-btn').forEach(b => b.className = 'pcat-btn px-3 py-1.5 rounded-lg bg-white border border-line text-stone-700 hover:border-stm/40 transition');
+      const activeBtn = document.getElementById('pcat-' + c);
+      if (activeBtn) activeBtn.className = 'pcat-btn px-3 py-1.5 rounded-lg bg-stm text-white shadow-2xs transition';
+      renderPosts();
+    }
+
+    function openSingle(idx) {
+      const p = allPosts[idx];
+      if (!p) return;
+      const title = stmPickLang(p, 'title', lang);
+      const summary = stmPickLang(p, 'summary', lang);
+      document.getElementById('single-article').innerHTML = `
+        <div class="space-y-2 pb-4 border-b border-parchment">
+          <div class="flex items-center gap-2.5 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-gold-soft text-gold font-bold border border-gold/25">${p.category || 'News'}</span>
+            <span class="font-mono text-stone-500">${p.date || ''}</span>
+          </div>
+          <h1 class="text-2xl md:text-3xl font-serif font-bold text-stm leading-snug">${title}</h1>
+          ${summary ? `<p class="text-sm text-stone-600 leading-relaxed pt-1">${summary}</p>` : ''}
+        </div>
+        ${p.cover_image ? `<img src="${p.cover_image}" alt="${title.replace(/"/g, '&quot;')}" class="w-full max-h-[420px] object-cover rounded-xl border border-line" />` : ''}
+        <div class="space-y-4">${stmRenderBlocks(p.blocks, lang)}</div>
+      `;
+      document.getElementById('archive-view').classList.add('hidden');
+      document.getElementById('single-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeSingle() {
+      document.getElementById('single-view').classList.add('hidden');
+      document.getElementById('archive-view').classList.remove('hidden');
+      history.replaceState(null, '', '/pages/posts.html');
+    }
+
+    function renderPosts() {
+      if (settingsData) {
+        stmRenderLogo('site-logo', settingsData.logo_image);
+        const b = document.getElementById('emergency-banner');
+        const bHtml = stmRenderParagraphs(settingsData.banner_paragraphs, lang, stmPickLang(settingsData, 'banner', lang));
+        if (settingsData.banner_active && bHtml) { b.innerHTML = bHtml; b.classList.remove('hidden'); } else b.classList.add('hidden');
+      }
+      if (menusData) stmRenderDynamicMenus(menusData, lang);
+
+      const list = allPosts
+        .map((p, idx) => ({ ...p, _idx: idx }))
+        .filter(p => currentCat === 'all' || p.category === currentCat);
+
+      document.getElementById('posts-grid').innerHTML = list.length
+        ? list.map(p => `
+          <article onclick="openSingle(${p._idx})" class="cursor-pointer bg-white rounded-2xl border border-line shadow-card hover:shadow-card-hover hover:border-stm/40 hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col justify-between group">
+            <div>
+              ${p.cover_image ? `<img src="${p.cover_image}" alt="" class="w-full h-44 object-cover border-b border-line" />` : ''}
+              <div class="p-6">
+                <div class="flex items-center justify-between gap-2 text-[11px] mb-2.5">
+                  <span class="font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gold-soft text-gold border border-gold/25">${p.category || 'News'}</span>
+                  <span class="font-mono text-stone-400">${p.date || ''}</span>
+                </div>
+                <h2 class="font-serif font-bold text-lg text-stone-900 group-hover:text-stm leading-snug mb-2 transition-colors">${stmPickLang(p, 'title', lang)}</h2>
+                <p class="text-xs sm:text-sm text-stone-600 leading-relaxed line-clamp-3">${stmPickLang(p, 'summary', lang)}</p>
+              </div>
+            </div>
+            <div class="px-6 py-3.5 border-t border-parchment flex items-center justify-between text-xs font-semibold text-stm">
+              <span>${i18n[lang].read_more}</span>
+              <span class="transition-transform group-hover:translate-x-0.5">→</span>
+            </div>
+          </article>`).join('')
+        : '<p class="text-sm text-stone-500">No posts found in this category.</p>';
+    }
+
+    function setLang(l) {
+      lang = l; localStorage.setItem('stm_lib_lang', l);
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[l][k]) el.textContent = i18n[l][k]; });
+      ['en','zh','ms'].forEach(c => document.getElementById('btn-'+c).className = c===l ? 'px-2.5 py-1 rounded-full bg-stm text-white shadow-2xs' : 'px-2.5 py-1 rounded-full text-stone-600 hover:text-stm');
+      renderPosts();
+    }
+
+    setLang(lang);
+    Promise.all([
+      fetch('/api/posts').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('/data/settings.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('/data/menus.json').then(r => r.ok ? r.json() : null).catch(() => null)
+    ]).then(([postsRes, s, m]) => {
+      if (postsRes && Array.isArray(postsRes.items)) allPosts = postsRes.items;
+      settingsData = s; menusData = m;
+      renderPosts();
+      const targetSlug = new URLSearchParams(window.location.search).get('post');
+      if (targetSlug) {
+        const found = allPosts.findIndex(p => p.slug === targetSlug);
+        if (found >= 0) openSingle(found);
+      }
+    });
+  </script>
+</body>
+</html>

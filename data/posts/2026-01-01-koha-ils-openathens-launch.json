@@ -1,0 +1,41 @@
+{
+  "published": true,
+  "date": "2026-01-01",
+  "slug": "koha-ils-openathens-launch",
+  "category": "News",
+  "cover_image": "",
+  "title_en": "New Koha Library Catalogue & OpenAthens Remote Access Launched",
+  "title_zh": "",
+  "title_ms": "",
+  "summary_en": "STM Library has migrated to Koha ILS (libopac.stm.edu.my) and integrated OpenAthens single sign-on for HyRead Chinese eBooks and subscribed databases.",
+  "summary_zh": "",
+  "summary_ms": "",
+  "blocks": [
+    {
+      "block_type": "paragraph",
+      "text_en": "Students, faculty, and library members can now search over 60,000 print and digital volumes on our new Koha Online Public Access Catalogue (OPAC) and access HyRead Chinese eBooks off-campus via OpenAthens.",
+      "text_zh": "",
+      "text_ms": "",
+      "image": "",
+      "url": "",
+      "external": true,
+      "style": "normal",
+      "size": "normal",
+      "color": "default",
+      "align": "left"
+    },
+    {
+      "block_type": "button",
+      "text_en": "Open Koha Library Catalogue (OPAC)",
+      "text_zh": "",
+      "text_ms": "",
+      "image": "",
+      "url": "https://libopac.stm.edu.my/",
+      "external": true,
+      "style": "bold",
+      "size": "normal",
+      "color": "stm",
+      "align": "left"
+    }
+  ]
+}

@@ -41,22 +41,23 @@
         radial-gradient(circle at 85% 75%, rgba(245, 196, 81, 0.12) 0%, transparent 45%),
         linear-gradient(135deg, #962621 0%, #8B1E24 48%, #5E1015 100%);
     }
-    .subtle-grid {
-      background-image: radial-gradient(rgba(139, 30, 36, 0.06) 1px, transparent 1px);
-      background-size: 20px 20px;
-    }
   </style>
   <script src="/assets/js/blocks.js"></script>
 </head>
 <body class="bg-surface text-stone-800 pb-20 md:pb-0 font-sans antialiased">
   <header class="bg-white/95 backdrop-blur-md border-b border-line sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <a href="../index.html" class="flex items-center gap-3 group">
+      <a href="/index.html" class="flex items-center gap-3 group">
         <span id="site-logo" class="flex items-center transition-transform group-hover:scale-[1.02]"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-stm to-stm-dark text-white font-serif font-bold flex items-center justify-center text-sm shadow-sm">STM</span></span>
         <span class="font-bold text-stone-900 text-sm md:text-base tracking-tight" data-i18n="brand">STM Library</span>
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
-        <a href="../index.html" class="hover:text-stm py-5 border-b-2 border-transparent hover:border-stm/30 transition" data-i18n="nav_home">Home</a><a href="guide.html" class="text-stm font-semibold py-5 border-b-2 border-stm -mb-px" data-i18n="nav_guide">Guide</a><a href="resources.html" class="hover:text-stm py-5 border-b-2 border-transparent hover:border-stm/30 transition" data-i18n="nav_res">Resources</a><a href="policy.html" class="hover:text-stm py-5 border-b-2 border-transparent hover:border-stm/30 transition" data-i18n="nav_policy">Policy</a><a href="about.html" class="hover:text-stm py-5 border-b-2 border-transparent hover:border-stm/30 transition" data-i18n="nav_about">About</a>
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
+        <a href="/index.html" class="hover:text-stm py-5 transition" data-i18n="nav_home">Home</a>
+        <a href="/pages/guide.html" class="hover:text-stm py-5 transition" data-i18n="nav_guide">Guide</a>
+        <a href="/pages/resources.html" class="hover:text-stm py-5 transition" data-i18n="nav_res">Resources</a>
+        <a href="/pages/posts.html" class="hover:text-stm py-5 transition" data-i18n="nav_news">News</a>
+        <a href="/pages/policy.html" class="hover:text-stm py-5 transition" data-i18n="nav_policy">Policy</a>
+        <a href="/pages/about.html" class="hover:text-stm py-5 transition" data-i18n="nav_about">About</a>
       </nav>
       <div class="flex items-center gap-1 bg-parchment border border-line rounded-full p-1 text-xs font-semibold">
         <button onclick="setLang('en')" id="btn-en" class="px-2.5 py-1 rounded-full transition">EN</button>
@@ -65,14 +66,12 @@
       </div>
     </div>
   </header>
-
   <main class="max-w-6xl mx-auto px-4 py-10 space-y-10">
     <div class="pb-4 border-b border-line">
       <div class="text-[11px] font-bold uppercase tracking-widest text-gold mb-1">LIBRARY ORIENTATION</div>
       <h1 class="text-2xl md:text-3xl font-serif font-bold text-stm tracking-tight" data-i18n="title">Orientation, Floor Plan &amp; Collections</h1>
       <p class="text-sm text-stone-600 mt-1.5" data-i18n="subtitle">Explore library levels, collection categories, archives, facilities, and how to read DDC call numbers.</p>
     </div>
-
     <section class="bg-white p-6 md:p-7 rounded-2xl border border-line shadow-card">
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-parchment">
         <h2 class="text-lg font-serif font-bold text-stm" data-i18n="fp_title">Library Floor Plan</h2>
@@ -84,7 +83,6 @@
       <div id="fp-upper" class="bg-parchment/60 border border-dashed border-line rounded-xl p-6 text-center text-sm text-stone-600"></div>
       <div id="fp-lower" class="hidden bg-parchment/60 border border-dashed border-line rounded-xl p-6 text-center text-sm text-stone-600"></div>
     </section>
-
     <section id="archives" class="bg-white p-6 md:p-7 rounded-2xl border border-line shadow-card">
       <h2 class="text-lg font-serif font-bold text-stm pb-3 mb-5 border-b border-parchment" data-i18n="col_title">Collections &amp; Facilities</h2>
       <div class="flex flex-wrap gap-2 mb-6 text-xs font-semibold">
@@ -96,7 +94,6 @@
       </div>
       <div id="col-grid" class="grid md:grid-cols-2 gap-4 text-sm"></div>
     </section>
-
     <section class="bg-white p-6 md:p-7 rounded-2xl border border-line shadow-card">
       <h2 class="text-lg font-serif font-bold text-stm pb-3 mb-5 border-b border-parchment" data-i18n="ddc_title">Understanding Call Numbers (DDC)</h2>
       <div class="grid md:grid-cols-3 gap-6 items-center">
@@ -117,22 +114,26 @@
       </div>
     </section>
   </main>
-
-  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-line flex justify-around py-2 text-[11px] font-medium z-40">
-    <a href="../index.html" class="text-stone-600 flex flex-col items-center"><span>🏠</span><span data-i18n="nav_home">Home</span></a><a href="guide.html" class="text-stm font-bold flex flex-col items-center"><span>🗺️</span><span data-i18n="nav_guide">Guide</span></a><a href="resources.html" class="text-stone-600 flex flex-col items-center"><span>🌐</span><span data-i18n="nav_res">Resources</span></a><a href="policy.html" class="text-stone-600 flex flex-col items-center"><span>📜</span><span data-i18n="nav_policy">Policy</span></a><a href="about.html" class="text-stone-600 flex flex-col items-center"><span>ℹ️</span><span data-i18n="nav_about">About</span></a>
+  <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-line flex justify-around py-2 text-[11px] font-medium z-40">
+    <a href="/index.html" class="text-stone-600 flex flex-col items-center"><span>🏠</span><span data-i18n="nav_home">Home</span></a>
+    <a href="/pages/guide.html" class="text-stone-600 flex flex-col items-center"><span>🗺️</span><span data-i18n="nav_guide">Guide</span></a>
+    <a href="/pages/resources.html" class="text-stone-600 flex flex-col items-center"><span>🌐</span><span data-i18n="nav_res">Resources</span></a>
+    <a href="/pages/posts.html" class="text-stone-600 flex flex-col items-center"><span>📰</span><span data-i18n="nav_news">News</span></a>
+    <a href="/pages/policy.html" class="text-stone-600 flex flex-col items-center"><span>📜</span><span data-i18n="nav_policy">Policy</span></a>
+    <a href="/pages/about.html" class="text-stone-600 flex flex-col items-center"><span>ℹ️</span><span data-i18n="nav_about">About</span></a>
   </nav>
-
   <script>
     const i18n = {
-      en: { brand:"STM Library", nav_home:"Home", nav_guide:"Guide", nav_res:"Resources", nav_policy:"Policy", nav_about:"About", title:"Orientation, Floor Plan & Collections", subtitle:"Explore library levels, collection categories, archives, facilities, and how to read DDC call numbers.", fp_title:"Library Floor Plan", fp_upper:"Upper Level", fp_lower:"Lower Level", col_title:"Collections & Facilities", ddc_title:"Understanding Call Numbers (DDC)" },
-      zh: { brand:"STM 圖書館", nav_home:"首頁", nav_guide:"導覽", nav_res:"資源", nav_policy:"規章", nav_about:"關於", title:"館舍導覽、平面圖與館藏介紹", subtitle:"瀏覽上下層配置、各類館藏、歷史檔案、設施服務與 DDC 索書號查詢方式。", fp_title:"圖書館樓層平面圖", fp_upper:"上層平面圖", fp_lower:"下層平面圖", col_title:"館藏分類與設施", ddc_title:"認識索書號（杜威十進位分類法 DDC）" },
-      ms: { brand:"Perpustakaan STM", nav_home:"Utama", nav_guide:"Panduan", nav_res:"Sumber", nav_policy:"Polisi", nav_about:"Mengenai", title:"Orientasi, Pelan Lantai & Koleksi", subtitle:"Terokai aras perpustakaan, kategori koleksi, arkib, kemudahan dan nombor panggilan DDC.", fp_title:"Pelan Lantai Perpustakaan", fp_upper:"Aras Atas", fp_lower:"Aras Bawah", col_title:"Koleksi & Kemudahan", ddc_title:"Memahami Nombor Panggilan (DDC)" }
+      en: { brand:"STM Library", nav_home:"Home", nav_guide:"Guide", nav_res:"Resources", nav_news:"News", nav_policy:"Policy", nav_about:"About", title:"Orientation, Floor Plan & Collections", subtitle:"Explore library levels, collection categories, archives, facilities, and how to read DDC call numbers.", fp_title:"Library Floor Plan", fp_upper:"Upper Level", fp_lower:"Lower Level", col_title:"Collections & Facilities", ddc_title:"Understanding Call Numbers (DDC)" },
+      zh: { brand:"STM 圖書館", nav_home:"首頁", nav_guide:"導覽", nav_res:"資源", nav_news:"動態", nav_policy:"規章", nav_about:"關於", title:"館舍導覽、平面圖與館藏介紹", subtitle:"瀏覽上下層配置、各類館藏、歷史檔案、設施服務與 DDC 索書號查詢方式。", fp_title:"圖書館樓層平面圖", fp_upper:"上層平面圖", fp_lower:"下層平面圖", col_title:"館藏分類與設施", ddc_title:"認識索書號（杜威十進位分類法 DDC）" },
+      ms: { brand:"Perpustakaan STM", nav_home:"Utama", nav_guide:"Panduan", nav_res:"Sumber", nav_news:"Berita", nav_policy:"Polisi", nav_about:"Mengenai", title:"Orientasi, Pelan Lantai & Koleksi", subtitle:"Terokai aras perpustakaan, kategori koleksi, arkib, kemudahan dan nombor panggilan DDC.", fp_title:"Pelan Lantai Perpustakaan", fp_upper:"Aras Atas", fp_lower:"Aras Bawah", col_title:"Koleksi & Kemudahan", ddc_title:"Memahami Nombor Panggilan (DDC)" }
     };
     let lang = localStorage.getItem('stm_lib_lang') || 'en';
-    let guideData = { upper_image: "", upper_desc_paragraphs: [], lower_image: "", lower_desc_paragraphs: [], collections: [] };
+    let guideData = { upper_image: "", upper_desc_paragraphs: [], lower_image: "", lower_desc_paragraphs: [], collections: [] }, menusData = null;
     let currentTab = window.location.hash === '#archives' ? 'archives' : 'books';
 
     function renderGuide() {
+      if (menusData) stmRenderDynamicMenus(menusData, lang);
       const renderFloor = (img, title, paras, fallback) => `${img ? `<img src="${img}" alt="${title}" class="mx-auto rounded-xl mb-4 max-h-96 object-contain shadow-sm" />` : ''}<p class="font-bold text-stm mb-2">${title}</p><div class="space-y-1.5">${stmRenderParagraphs(paras, lang, fallback)}</div>`;
       document.getElementById('fp-upper').innerHTML = renderFloor(guideData.upper_image, 'Upper Level Layout', guideData.upper_desc_paragraphs, guideData.upper_desc);
       document.getElementById('fp-lower').innerHTML = renderFloor(guideData.lower_image, 'Lower Level Layout', guideData.lower_desc_paragraphs, guideData.lower_desc);
@@ -156,8 +157,9 @@
     setLang(lang);
     Promise.all([
       fetch('/data/guide.json').then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch('/data/settings.json').then(r => r.ok ? r.json() : null).catch(() => null)
-    ]).then(([d, s]) => { if (d) guideData = d; if (s && s.logo_image) stmRenderLogo('site-logo', s.logo_image); renderGuide(); });
+      fetch('/data/settings.json').then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('/data/menus.json').then(r => r.ok ? r.json() : null).catch(() => null)
+    ]).then(([d, s, m]) => { if (d) guideData = d; if (s && s.logo_image) stmRenderLogo('site-logo', s.logo_image); if (m) menusData = m; renderGuide(); });
   </script>
 </body>
 </html>

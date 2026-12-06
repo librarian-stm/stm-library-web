@@ -6,8 +6,357 @@ media:
   output: /assets/images
 
 content:
+  - name: custom_pages
+    label: Pages (Create & Manage Custom Pages)
+    type: collection
+    path: data/custom_pages
+    format: json
+    filename: "{fields.slug}.json"
+    view:
+      fields: [title_en, slug, published]
+    fields:
+      - name: published
+        label: Published (Visible on Website)
+        type: boolean
+        default: true
+      - name: slug
+        label: Page Slug / URL ID (e.g. archives-guide, donations — lowercase, no spaces)
+        type: string
+        required: true
+      - name: kicker_en
+        label: Top Category Kicker (English, e.g. SPECIAL COLLECTIONS)
+        type: string
+      - name: kicker_zh
+        label: Top Category Kicker (Chinese - Auto-Translated if Blank)
+        type: string
+      - name: kicker_ms
+        label: Top Category Kicker (Bahasa Malaysia - Auto-Translated if Blank)
+        type: string
+      - name: title_en
+        label: Page Title (English)
+        type: string
+        required: true
+      - name: title_zh
+        label: Page Title (Chinese - Auto-Translated if Blank)
+        type: string
+      - name: title_ms
+        label: Page Title (Bahasa Malaysia - Auto-Translated if Blank)
+        type: string
+      - name: subtitle_en
+        label: Page Subtitle (English - Optional)
+        type: text
+      - name: subtitle_zh
+        label: Page Subtitle (Chinese - Auto-Translated if Blank)
+        type: text
+      - name: subtitle_ms
+        label: Page Subtitle (Bahasa Malaysia - Auto-Translated if Blank)
+        type: text
+      - name: blocks
+        label: Page Content Blocks (Add, Delete & Reorder)
+        type: object
+        list: true
+        fields:
+          - name: block_type
+            label: Block Type
+            type: select
+            default: paragraph
+            options:
+              values:
+                - value: heading
+                  label: Heading (Section Title)
+                - value: paragraph
+                  label: Paragraph / Callout Text
+                - value: image
+                  label: Image with Caption
+                - value: button
+                  label: Action Button / External Link
+                - value: divider
+                  label: Horizontal Divider Line
+          - name: text_en
+            label: Text / Heading / Button Label (English)
+            type: text
+          - name: text_zh
+            label: Text / Heading / Button Label (Chinese - Auto-Translated if Blank)
+            type: text
+          - name: text_ms
+            label: Text / Heading / Button Label (Bahasa Malaysia - Auto-Translated if Blank)
+            type: text
+          - name: image
+            label: Image (For Image Block)
+            type: image
+          - name: url
+            label: Link URL (For Button Block)
+            type: string
+          - name: external
+            label: Open Link in New Tab (For Button Block)
+            type: boolean
+            default: true
+          - name: style
+            label: Style (Normal / Bold / Italic / Highlight Box)
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: bold
+                  label: Bold
+                - value: italic
+                  label: Italic
+                - value: callout
+                  label: Highlight Box
+          - name: size
+            label: Size (Small / Normal / Large / XL)
+            type: select
+            default: normal
+            options:
+              values:
+                - value: sm
+                  label: Small
+                - value: normal
+                  label: Normal
+                - value: lg
+                  label: Large
+                - value: xl
+                  label: Extra Large
+          - name: color
+            label: Color
+            type: select
+            default: default
+            options:
+              values:
+                - value: default
+                  label: Default (Dark Charcoal)
+                - value: stm
+                  label: STM Crimson (#8B1E24)
+                - value: gold
+                  label: Gold Accent (#B8860B)
+                - value: muted
+                  label: Muted Grey
+          - name: align
+            label: Alignment
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: Left
+                - value: center
+                  label: Center
+
+  - name: posts
+    label: Posts (News, Events & Book Arrivals)
+    type: collection
+    path: data/posts
+    format: json
+    filename: "{fields.date}-{fields.slug}.json"
+    view:
+      fields: [title_en, category, date, published]
+    fields:
+      - name: published
+        label: Published
+        type: boolean
+        default: true
+      - name: date
+        label: Publish Date
+        type: date
+        required: true
+      - name: slug
+        label: Post Slug (e.g. omf-archives-mou — lowercase, no spaces)
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: select
+        default: News
+        options:
+          values:
+            - value: News
+              label: Library News
+            - value: Event
+              label: Event & Workshop
+            - value: New Arrivals
+              label: New Arrivals
+            - value: Archives
+              label: Archives & Digitization
+      - name: cover_image
+        label: Cover Image (Optional)
+        type: image
+      - name: title_en
+        label: Post Title (English)
+        type: string
+        required: true
+      - name: title_zh
+        label: Post Title (Chinese - Auto-Translated if Blank)
+        type: string
+      - name: title_ms
+        label: Post Title (Bahasa Malaysia - Auto-Translated if Blank)
+        type: string
+      - name: summary_en
+        label: Short Summary (English)
+        type: text
+        required: true
+      - name: summary_zh
+        label: Short Summary (Chinese - Auto-Translated if Blank)
+        type: text
+      - name: summary_ms
+        label: Short Summary (Bahasa Malaysia - Auto-Translated if Blank)
+        type: text
+      - name: blocks
+        label: Post Content Blocks (Add, Delete & Reorder)
+        type: object
+        list: true
+        fields:
+          - name: block_type
+            label: Block Type
+            type: select
+            default: paragraph
+            options:
+              values:
+                - value: heading
+                  label: Heading (Section Title)
+                - value: paragraph
+                  label: Paragraph / Callout Text
+                - value: image
+                  label: Image with Caption
+                - value: button
+                  label: Action Button / External Link
+                - value: divider
+                  label: Horizontal Divider Line
+          - name: text_en
+            label: Text / Heading / Button Label (English)
+            type: text
+          - name: text_zh
+            label: Text / Heading / Button Label (Chinese - Auto-Translated if Blank)
+            type: text
+          - name: text_ms
+            label: Text / Heading / Button Label (Bahasa Malaysia - Auto-Translated if Blank)
+            type: text
+          - name: image
+            label: Image (For Image Block)
+            type: image
+          - name: url
+            label: Link URL (For Button Block)
+            type: string
+          - name: external
+            label: Open Link in New Tab (For Button Block)
+            type: boolean
+            default: true
+          - name: style
+            label: Style (Normal / Bold / Italic / Highlight Box)
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: bold
+                  label: Bold
+                - value: italic
+                  label: Italic
+                - value: callout
+                  label: Highlight Box
+          - name: size
+            label: Size (Small / Normal / Large / XL)
+            type: select
+            default: normal
+            options:
+              values:
+                - value: sm
+                  label: Small
+                - value: normal
+                  label: Normal
+                - value: lg
+                  label: Large
+                - value: xl
+                  label: Extra Large
+          - name: color
+            label: Color
+            type: select
+            default: default
+            options:
+              values:
+                - value: default
+                  label: Default (Dark Charcoal)
+                - value: stm
+                  label: STM Crimson (#8B1E24)
+                - value: gold
+                  label: Gold Accent (#B8860B)
+                - value: muted
+                  label: Muted Grey
+          - name: align
+            label: Alignment
+            type: select
+            default: left
+            options:
+              values:
+                - value: left
+                  label: Left
+                - value: center
+                  label: Center
+
+  - name: menus
+    label: Appearance — Navigation Menus
+    type: file
+    path: data/menus.json
+    fields:
+      - name: header_links
+        label: Top Navigation Bar Links (Add, Delete & Reorder)
+        type: object
+        list: true
+        fields:
+          - name: active
+            label: Show in Navigation Bar
+            type: boolean
+            default: true
+          - name: icon
+            label: Mobile Bar Emoji Icon (e.g. 🏠, 🗺️, 🌐, 📰, 📄)
+            type: string
+            default: 📄
+          - name: label_en
+            label: Menu Label (English)
+            type: string
+            required: true
+          - name: label_zh
+            label: Menu Label (Chinese - Auto-Translated if Blank)
+            type: string
+          - name: label_ms
+            label: Menu Label (Bahasa Malaysia - Auto-Translated if Blank)
+            type: string
+          - name: url
+            label: Link URL (e.g. /pages/view.html?p=archives-guide or https://...)
+            type: string
+            required: true
+          - name: external
+            label: Open in New Tab
+            type: boolean
+            default: false
+      - name: footer_links
+        label: Footer Quick Links
+        type: object
+        list: true
+        fields:
+          - name: label_en
+            label: Link Label (English)
+            type: string
+            required: true
+          - name: label_zh
+            label: Link Label (Chinese - Auto-Translated if Blank)
+            type: string
+          - name: label_ms
+            label: Link Label (Bahasa Malaysia - Auto-Translated if Blank)
+            type: string
+          - name: url
+            label: Link URL
+            type: string
+            required: true
+          - name: external
+            label: Open in New Tab
+            type: boolean
+            default: false
+
   - name: settings
-    label: Site Settings, Hours & Alerts
+    label: Site Settings, Logo, Hours & Alerts
     type: file
     path: data/settings.json
     fields:

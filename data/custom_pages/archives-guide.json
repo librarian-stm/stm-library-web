@@ -1,0 +1,67 @@
+{
+  "published": true,
+  "slug": "archives-guide",
+  "kicker_en": "SPECIAL COLLECTIONS & ARCHIVES",
+  "kicker_zh": "",
+  "kicker_ms": "",
+  "title_en": "STM Historical Archives & Research Visits",
+  "title_zh": "",
+  "title_ms": "",
+  "subtitle_en": "Guidelines for consulting Malaysian church history records, OMF Malaysia historical archives, and digitized Methodist periodicals.",
+  "subtitle_zh": "",
+  "subtitle_ms": "",
+  "blocks": [
+    {
+      "block_type": "heading",
+      "text_en": "Archival Holdings",
+      "text_zh": "",
+      "text_ms": "",
+      "image": "",
+      "url": "",
+      "external": true,
+      "style": "bold",
+      "size": "lg",
+      "color": "stm",
+      "align": "left"
+    },
+    {
+      "block_type": "paragraph",
+      "text_en": "Seminari Theoloji Malaysia Library serves as the official custodian of OMF Malaysia's historical archives and preserves rare denominational records, conference journals, and periodicals such as Malaysia Message and Methodist Message.",
+      "text_zh": "",
+      "text_ms": "",
+      "image": "",
+      "url": "",
+      "external": true,
+      "style": "normal",
+      "size": "normal",
+      "color": "default",
+      "align": "left"
+    },
+    {
+      "block_type": "paragraph",
+      "text_en": "Archival materials are closed-stack and available by prior appointment with the Librarian. Please email library@stm.edu.my at least one week before your visit.",
+      "text_zh": "",
+      "text_ms": "",
+      "image": "",
+      "url": "",
+      "external": true,
+      "style": "callout",
+      "size": "normal",
+      "color": "default",
+      "align": "left"
+    },
+    {
+      "block_type": "button",
+      "text_en": "Request Archival Appointment via Email",
+      "text_zh": "",
+      "text_ms": "",
+      "image": "",
+      "url": "mailto:library@stm.edu.my?subject=Archival%20Research%20Appointment",
+      "external": true,
+      "style": "bold",
+      "size": "normal",
+      "color": "stm",
+      "align": "left"
+    }
+  ]
+}

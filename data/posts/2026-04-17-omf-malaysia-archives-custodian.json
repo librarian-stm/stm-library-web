@@ -1,0 +1,41 @@
+{
+  "published": true,
+  "date": "2026-04-17",
+  "slug": "omf-malaysia-archives-custodian",
+  "category": "Archives",
+  "cover_image": "",
+  "title_en": "STM Library Appointed Custodian of OMF Malaysia Historical Archives",
+  "title_zh": "",
+  "title_ms": "",
+  "summary_en": "Seminari Theoloji Malaysia Library signed a Memorandum of Understanding to preserve and curate OMF Malaysia's historical archival records for scholarly research.",
+  "summary_zh": "",
+  "summary_ms": "",
+  "blocks": [
+    {
+      "block_type": "paragraph",
+      "text_en": "On 17 April 2026, Seminari Theoloji Malaysia (STM) Library entered into a Memorandum of Understanding appointing the Library as the official custodian of OMF Malaysia's historical archives.",
+      "text_zh": "",
+      "text_ms": "",
+      "image": "",
+      "url": "",
+      "external": true,
+      "style": "normal",
+      "size": "normal",
+      "color": "default",
+      "align": "left"
+    },
+    {
+      "block_type": "paragraph",
+      "text_en": "This partnership strengthens primary-source preservation for Malaysian church and mission history, complementing STM's ongoing Methodism in Malaysia digitization initiative.",
+      "text_zh": "",
+      "text_ms": "",
+      "image": "",
+      "url": "",
+      "external": true,
+      "style": "normal",
+      "size": "normal",
+      "color": "default",
+      "align": "left"
+    }
+  ]
+}

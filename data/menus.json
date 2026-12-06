@@ -1,0 +1,74 @@
+{
+  "header_links": [
+    {
+      "active": true,
+      "icon": "🏠",
+      "label_en": "Home",
+      "label_zh": "首頁",
+      "label_ms": "Utama",
+      "url": "/index.html",
+      "external": false
+    },
+    {
+      "active": true,
+      "icon": "🗺️",
+      "label_en": "Guide",
+      "label_zh": "導覽",
+      "label_ms": "Panduan",
+      "url": "/pages/guide.html",
+      "external": false
+    },
+    {
+      "active": true,
+      "icon": "🌐",
+      "label_en": "Resources",
+      "label_zh": "資源",
+      "label_ms": "Sumber",
+      "url": "/pages/resources.html",
+      "external": false
+    },
+    {
+      "active": true,
+      "icon": "📰",
+      "label_en": "News",
+      "label_zh": "動態",
+      "label_ms": "Berita",
+      "url": "/pages/posts.html",
+      "external": false
+    },
+    {
+      "active": true,
+      "icon": "📜",
+      "label_en": "Policy",
+      "label_zh": "規章",
+      "label_ms": "Polisi",
+      "url": "/pages/policy.html",
+      "external": false
+    },
+    {
+      "active": true,
+      "icon": "ℹ️",
+      "label_en": "About",
+      "label_zh": "關於",
+      "label_ms": "Mengenai",
+      "url": "/pages/about.html",
+      "external": false
+    }
+  ],
+  "footer_links": [
+    {
+      "label_en": "STM Main Website",
+      "label_zh": "STM 學院主網",
+      "label_ms": "Laman Utama STM",
+      "url": "https://www.stm.edu.my/",
+      "external": true
+    },
+    {
+      "label_en": "Archives & Special Collections",
+      "label_zh": "歷史檔案與特藏",
+      "label_ms": "Arkib & Koleksi Khas",
+      "url": "/pages/view.html?p=archives-guide",
+      "external": false
+    }
+  ]
+}
