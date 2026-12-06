@@ -9,9 +9,9 @@
       "title_ms": "Keahlian Dalam Talian",
       "desc_paragraphs": [
         {
-          "text_en": "Apply or renew STM Library membership online for students, faculty, alumni, and external readers.",
-          "text_zh": "申請或續期STM圖書館會籍，可供學生、教職員、校友及外部讀者線上申請。",
-          "text_ms": "Mohon atau perbaharui keahlian Perpustakaan STM secara atas talian untuk pelajar, fakulti, alumni dan pembaca luar.",
+          "text_en": "Apply or renew STM Library membership online for external patrons.",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "muted",
@@ -30,9 +30,9 @@
       "title_ms": "Sumber Elektronik & Dalam Talian",
       "desc_paragraphs": [
         {
-          "text_en": "Subscribed databases, HyRead, OpenAthens, free trilingual resources, newspapers, and library catalogues.",
-          "text_zh": "訂閱資料庫、HyRead、OpenAthens、免費的三語資源、報紙和圖書館目錄。",
-          "text_ms": "Pangkalan data berlangganan, HyRead, OpenAthens, sumber trilingual percuma, akhbar, dan katalog perpustakaan.",
+          "text_en": "Subscribed online resources, most of it can be access via OpenAthens.",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "muted",
@@ -51,9 +51,9 @@
       "title_ms": "Arkib STM",
       "desc_paragraphs": [
         {
-          "text_en": "Malaysian church history archives, OMF Malaysia historical records, and denomination conference journals.",
-          "text_zh": "馬來西亞教會史檔案，OMF Malaysia 歷史記錄，以及教派會議期刊。",
-          "text_ms": "Arkib sejarah gereja Malaysia, rekod sejarah OMF Malaysia, dan jurnal persidangan denominasi.",
+          "text_en": "Archives collection of Christianity in Malaysia and Singapore.",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "muted",
@@ -72,9 +72,9 @@
       "title_ms": "Repoitori Digital",
       "desc_paragraphs": [
         {
-          "text_en": "STM institutional repository, digitized historical periodicals, theses, and ATESEA digital collections.",
-          "text_zh": "STM 機構典藏, 數位化歷史期刊, 碩士論文, 及ATESEA 數位典藏。",
-          "text_ms": "Repository institusi STM, periodikal sejarah digital, tesis, dan koleksi digital ATESEA.",
+          "text_en": "STM institutional repository.",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "muted",
@@ -114,9 +114,9 @@
       "title_ms": "Pelan Lantai, Koleksi & DDC",
       "desc_paragraphs": [
         {
-          "text_en": "Upper/Lower floor plans, book, periodical, multimedia & archival collections, and call number guide.",
-          "text_zh": "上下層樓平面圖，圖書，期刊，多媒體與檔案館藏，以及索書號指南。",
-          "text_ms": "Pelan lantai atas/bawah, buku, koleksi berkala, multimedia dan arkib, serta panduan nombor panggilan.",
+          "text_en": "Upper/Lower floor plans, and DDC call number guide.",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "muted",
@@ -156,9 +156,9 @@
       "title_ms": "Peraturan & Polisi Perpustakaan",
       "desc_paragraphs": [
         {
-          "text_en": "Trilingual library rules, borrowing privileges, loan periods, and library use guidelines.",
-          "text_zh": "三語圖書館規則，借閱權限，借書期限，及圖書館使用指南。",
-          "text_ms": "Peraturan perpustakaan trilingual, hak meminjam, tempoh pinjaman, dan garis panduan penggunaan perpustakaan.",
+          "text_en": "Library rules and library use guidelines.",
+          "text_zh": "",
+          "text_ms": "",
           "style": "normal",
           "size": "sm",
           "color": "muted",
