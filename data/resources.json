@@ -1,0 +1,67 @@
+{
+  "items": [
+    {
+      "cat": "sub",
+      "tag": "Subscription",
+      "name": "ATLA Religion Database / EBSCO",
+      "desc": "Full-text theological journals and research articles (OpenAthens login required).",
+      "url": "https://search.ebscohost.com/"
+    },
+    {
+      "cat": "sub",
+      "tag": "Subscription · Chinese",
+      "name": "HyRead Chinese eBooks",
+      "desc": "Chinese theological and general e-books accessible via OpenAthens.",
+      "url": "https://www.hyread.com.tw/"
+    },
+    {
+      "cat": "free",
+      "tag": "Free · EN",
+      "name": "CCEL (Christian Classics Ethereal Library)",
+      "desc": "Free classic Christian books, church fathers, and study materials.",
+      "url": "https://www.ccel.org/"
+    },
+    {
+      "cat": "free",
+      "tag": "Free · Chinese",
+      "name": "Faith, Hope, Love Bible Tools (FHL)",
+      "desc": "Chinese theological journals, Bible study tools, and open-access Chinese scholarship.",
+      "url": "https://www.fhl.net/"
+    },
+    {
+      "cat": "free",
+      "tag": "Free · BM",
+      "name": "PRPM & BM Open Resources",
+      "desc": "Online Bahasa Malaysia dictionary (DBP PRPM) and free Malay theological resources.",
+      "url": "https://prpm.dbp.gov.my/"
+    },
+    {
+      "cat": "news",
+      "tag": "News",
+      "name": "Malaysian & International Newspapers",
+      "desc": "The Star, Sin Chew Daily, Berita Harian, and Christian news magazines.",
+      "url": "https://www.thestar.com.my/"
+    },
+    {
+      "cat": "cat",
+      "tag": "Malaysia",
+      "name": "Malaysia Libraries (PNM / UM / UKM)",
+      "desc": "Search national and Malaysian university library catalogues.",
+      "url": "https://www.pnm.gov.my/"
+    },
+    {
+      "cat": "cat",
+      "tag": "Singapore",
+      "name": "Singapore Libraries (TTC / SBC / NLB)",
+      "desc": "Trinity Theological College, Singapore Bible College, and NLB catalogues.",
+      "url": "https://www.nlb.gov.sg/"
+    },
+    {
+      "cat": "cat",
+      "tag": "International",
+      "name": "WorldCat Global Catalogue",
+      "desc": "Search library collections worldwide across thousands of institutions.",
+      "url": "https://search.worldcat.org/"
+    }
+  ]
+}

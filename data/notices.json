@@ -5,16 +5,20 @@
       "pinned": true,
       "title_en": "STM Library Night Opening Schedule",
       "title_zh": "圖書館夜間開放時段公告",
+      "title_ms": "Jadual Waktu Malam Perpustakaan STM",
       "body_en": "For Semester 2, 2026, the Library night opening schedule is on Mondays, Wednesdays, and Thursdays only (8:00 PM – 11:00 PM), subject to STM Student Body needs.",
-      "body_zh": "2026 第二學期夜間開放為每週一、三、四（晚上 8:00 – 11:00），實際開放視學生會需求與晚間活動調整。"
+      "body_zh": "2026 第二學期夜間開放為每週一、三、四（晚上 8:00 – 11:00），實際開放視學生會需求與晚間活動調整。",
+      "body_ms": "Untuk Semester 2, 2026, waktu malam perpustakaan dibuka pada hari Isnin, Rabu dan Khamis sahaja (8:00 mlm – 11:00 mlm)."
     },
     {
       "active": true,
       "pinned": false,
       "title_en": "Year-End Vacation Lunch Closure",
       "title_zh": "年終假期午休閉館通知",
+      "title_ms": "Penutupan Waktu Makan Tengah Hari Cuti Akhir Tahun",
       "body_en": "From Mon, 19 Oct 2026 to Fri, 8 Jan 2027 (Year-End Vacation), the Library is closed during lunchtime from 1:00 PM – 2:00 PM.",
-      "body_zh": "2026 年 10 月 19 日至 2027 年 1 月 8 日（年終假期期間），圖書館於中午 1:00 – 2:00 午休閉館。"
+      "body_zh": "2026 年 10 月 19 日至 2027 年 1 月 8 日（年終假期期間），圖書館於中午 1:00 – 2:00 午休閉館。",
+      "body_ms": "Dari Isn, 19 Okt 2026 hingga Jum, 8 Jan 2027 (Cuti Akhir Tahun), Perpustakaan ditutup pada waktu makan tengah hari 1:00 ptg – 2:00 ptg."
     }
   ]
 }

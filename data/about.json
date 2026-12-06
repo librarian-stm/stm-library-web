@@ -1,0 +1,28 @@
+{
+  "overview_en": "The Seminari Theoloji Malaysia (STM) Library serves the teaching, learning, and research needs of STM faculty, students, alumni, and the wider Malaysian church community, with over 60,000 volumes in English, Chinese, Bahasa Malaysia, and Tamil.",
+  "overview_zh": "馬來西亞神學院圖書館致力服務本院師生、校友與馬來西亞教會界之教學與研究需要，館藏逾六萬冊，涵蓋英文、中文、馬來文與淡米爾文。",
+  "overview_ms": "Perpustakaan Seminari Theoloji Malaysia (STM) menyokong pengajaran, pembelajaran dan penyelidikan pensyarah, pelajar, alumni serta gereja di Malaysia dengan lebih 60,000 jilid dalam Bahasa Inggeris, Cina, Melayu dan Tamil.",
+  "purpose_en": "To equip theological reflection, pastoral ministry, and Christian scholarship across Southeast Asia through accessible physical and digital collections.",
+  "purpose_zh": "透過完善的實體典藏與數位資源，裝備東南亞神學反思、牧養事奉與基督教研究。",
+  "purpose_ms": "Memperlengkapkan refleksi teologi, pelayanan pastoral dan kesarjanaan Kristian melalui koleksi fizikal dan digital.",
+  "timeline": [
+    {
+      "year": "1979",
+      "text_en": "Founded alongside Seminari Theoloji Malaysia in Kuala Lumpur.",
+      "text_zh": "隨馬來西亞神學院於吉隆坡創校同步成立。",
+      "text_ms": "Ditubuhkan bersama Seminari Theoloji Malaysia di Kuala Lumpur."
+    },
+    {
+      "year": "2003",
+      "text_en": "Relocated to the permanent Seremban campus with expanded multilingual stacks.",
+      "text_zh": "遷入芙蓉永久校區，大幅擴建多語書庫與閱覽空間。",
+      "text_ms": "Berpindah ke kampus tetap di Seremban dengan ruang koleksi pelbagai bahasa yang lebih luas."
+    },
+    {
+      "year": "2026",
+      "text_en": "Migrated to Koha ILS (libopac.stm.edu.my), integrated HyRead & OpenAthens, and launched digital archival initiatives.",
+      "text_zh": "全面升級至 Koha 系統（libopac.stm.edu.my）、整合 HyRead 與 OpenAthens，並推動歷史檔案數位化。",
+      "text_ms": "Berhijrah ke sistem Koha ILS (libopac.stm.edu.my), menyepadukan HyRead & OpenAthens serta memulakan inisiatif pendigitalan arkib."
+    }
+  ]
+}

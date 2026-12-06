@@ -1,0 +1,68 @@
+{
+  "upper_image": "",
+  "upper_desc": "Open Shelf Collection (Open Stacks), Study Carrels, Quiet Reading Areas & Periodicals Back Issues.",
+  "lower_image": "",
+  "lower_desc": "Circulation Desk, Reference Collection, Reserve Books (Red Spot), Current Periodicals, Theses, Library Office & Multimedia.",
+  "collections": [
+    {
+      "tab": "books",
+      "title": "Reference Collection (R)",
+      "desc": "Dictionaries, encyclopaedias, commentaries & atlases for in-library use only."
+    },
+    {
+      "tab": "books",
+      "title": "Reserve Books (Red Spot) & Current Course Notes",
+      "desc": "High-demand course readings kept behind the Circulation Desk for short-term loan."
+    },
+    {
+      "tab": "books",
+      "title": "Open Shelf Collection (Open Stacks)",
+      "desc": "Main circulating collection in English, Chinese, Bahasa Malaysia & Tamil."
+    },
+    {
+      "tab": "books",
+      "title": "Theses, Grove Booklets, Fiction & Other Books",
+      "desc": "STM student theses, Grove Series booklets, Christian fiction, and special donations."
+    },
+    {
+      "tab": "periodicals",
+      "title": "Current Periodicals",
+      "desc": "Latest issues of theological journals and magazines displayed on sloped shelves."
+    },
+    {
+      "tab": "periodicals",
+      "title": "Back Issues & Bound Volumes",
+      "desc": "Archived journal volumes arranged alphabetically by title for reference use."
+    },
+    {
+      "tab": "periodicals",
+      "title": "News Clippings & Past Course Notes",
+      "desc": "Vertical files containing church history clippings, articles, and past notes."
+    },
+    {
+      "tab": "multimedia",
+      "title": "Audio & Visual Resources",
+      "desc": "CDs, DVDs, and recorded lectures available upon request at the Circulation Desk."
+    },
+    {
+      "tab": "multimedia",
+      "title": "Electronic & Digital Resources",
+      "desc": "Subscribed e-journals, HyRead Chinese e-books, and OpenAthens remote access."
+    },
+    {
+      "tab": "archives",
+      "title": "Archival Collection",
+      "desc": "Historical records of Christianity in Malaysia, denomination conference journals, and rare periodicals. Access is by appointment with the Librarian."
+    },
+    {
+      "tab": "facilities",
+      "title": "Circulation Desk & Library Office",
+      "desc": "Borrowing, returns, renewals, Red Spot requests, and reference inquiries."
+    },
+    {
+      "tab": "facilities",
+      "title": "Seating Areas & Facilities",
+      "desc": "Individual study carrels, reading tables, OPAC terminals, Wi-Fi, and photocopying/printing."
+    }
+  ]
+}

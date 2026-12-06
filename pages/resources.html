@@ -10,21 +10,20 @@
   </script>
 </head>
 <body class="bg-surface text-stone-800 pb-20 md:pb-0">
-
-  <header class="bg-stm text-white sticky top-0 z-40 shadow">
+  <header class="bg-white/95 backdrop-blur border-b border-stone-200 sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="../index.html" class="font-bold text-lg flex items-center gap-2">
-        <span class="w-8 h-8 rounded bg-white text-stm font-extrabold flex items-center justify-center text-sm">STM</span>
-        <span data-i18n="brand">STM Library</span>
+      <a href="../index.html" class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-lg bg-stm text-white font-extrabold flex items-center justify-center text-sm shadow-sm">STM</span>
+        <span class="font-bold text-stone-900 text-sm md:text-base" data-i18n="brand">STM Library</span>
       </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-        <a href="../index.html" class="hover:text-amber-200" data-i18n="nav_home">Home</a>
-        <a href="guide.html" class="hover:text-amber-200" data-i18n="nav_guide">Guide &amp; Collections</a>
-        <a href="resources.html" class="underline underline-offset-4" data-i18n="nav_res">Resources</a>
-        <a href="policy.html" class="hover:text-amber-200" data-i18n="nav_policy">Policy &amp; Membership</a>
-        <a href="about.html" class="hover:text-amber-200" data-i18n="nav_about">About &amp; Contact</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
+        <a href="../index.html" class="hover:text-stm" data-i18n="nav_home">Home</a>
+        <a href="guide.html" class="hover:text-stm" data-i18n="nav_guide">Guide</a>
+        <a href="resources.html" class="text-stm font-semibold border-b-2 border-stm pb-0.5" data-i18n="nav_res">Resources</a>
+        <a href="policy.html" class="hover:text-stm" data-i18n="nav_policy">Policy</a>
+        <a href="about.html" class="hover:text-stm" data-i18n="nav_about">About</a>
       </nav>
-      <div class="flex items-center gap-1 bg-stm-dark rounded-full p-1 text-xs font-semibold">
+      <div class="flex items-center gap-1 bg-stone-100 rounded-full p-1 text-xs font-semibold">
         <button onclick="setLang('en')" id="btn-en" class="px-2.5 py-1 rounded-full">EN</button>
         <button onclick="setLang('zh')" id="btn-zh" class="px-2.5 py-1 rounded-full">中文</button>
         <button onclick="setLang('ms')" id="btn-ms" class="px-2.5 py-1 rounded-full">BM</button>
@@ -54,30 +53,20 @@
   </main>
 
   <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-stone-200 flex justify-around py-2 text-[11px] font-medium z-40">
-    <a href="../index.html" class="text-stone-600 flex flex-col items-center"><span>🏠</span><span>Home</span></a>
-    <a href="guide.html" class="text-stone-600 flex flex-col items-center"><span>🗺️</span><span>Guide</span></a>
-    <a href="resources.html" class="text-stm font-bold flex flex-col items-center"><span>🌐</span><span>Resources</span></a>
-    <a href="policy.html" class="text-stone-600 flex flex-col items-center"><span>📜</span><span>Policy</span></a>
-    <a href="about.html" class="text-stone-600 flex flex-col items-center"><span>ℹ️</span><span>About</span></a>
+    <a href="../index.html" class="text-stone-600 flex flex-col items-center"><span>🏠</span><span data-i18n="nav_home">Home</span></a>
+    <a href="guide.html" class="text-stone-600 flex flex-col items-center"><span>🗺️</span><span data-i18n="nav_guide">Guide</span></a>
+    <a href="resources.html" class="text-stm font-bold flex flex-col items-center"><span>🌐</span><span data-i18n="nav_res">Resources</span></a>
+    <a href="policy.html" class="text-stone-600 flex flex-col items-center"><span>📜</span><span data-i18n="nav_policy">Policy</span></a>
+    <a href="about.html" class="text-stone-600 flex flex-col items-center"><span>ℹ️</span><span data-i18n="nav_about">About</span></a>
   </nav>
 
   <script>
     const i18n = {
-      en: { brand:"STM Library", nav_home:"Home", nav_guide:"Guide & Collections", nav_res:"Resources", nav_policy:"Policy & Membership", nav_about:"About & Contact", title:"Electronic & Online Resources", subtitle:"Subscribed databases, free multilingual theological resources, news, and external library catalogues." },
-      zh: { brand:"STM 圖書館", nav_home:"首頁", nav_guide:"導覽與館藏", nav_res:"電子資源", nav_policy:"規章與入會", nav_about:"關於與聯絡", title:"電子與線上學術資源", subtitle:"館藏訂閱資料庫、中英馬免費神學資源、報刊雜誌與馬新及國際圖書館目錄。" },
-      ms: { brand:"Perpustakaan STM", nav_home:"Utama", nav_guide:"Panduan & Koleksi", nav_res:"Sumber", nav_policy:"Polisi & Keahlian", nav_about:"Mengenai & Hubungi", title:"Sumber Elektronik & Dalam Talian", subtitle:"Pangkalan data langganan, sumber teologi percuma, akhbar dan katalog perpustakaan luar." }
+      en: { brand:"STM Library", nav_home:"Home", nav_guide:"Guide", nav_res:"Resources", nav_policy:"Policy", nav_about:"About", title:"Electronic & Online Resources", subtitle:"Subscribed databases, free multilingual theological resources, news, and external library catalogues." },
+      zh: { brand:"STM 圖書館", nav_home:"首頁", nav_guide:"導覽", nav_res:"資源", nav_policy:"規章", nav_about:"關於", title:"電子與線上學術資源", subtitle:"館藏訂閱資料庫、中英馬免費神學資源、報刊雜誌與馬新及國際圖書館目錄。" },
+      ms: { brand:"Perpustakaan STM", nav_home:"Utama", nav_guide:"Panduan", nav_res:"Sumber", nav_policy:"Polisi", nav_about:"Mengenai", title:"Sumber Elektronik & Dalam Talian", subtitle:"Pangkalan data langganan, sumber teologi percuma, akhbar dan katalog perpustakaan luar." }
     };
-    const items = [
-      { cat:'sub', tag:'Subscription', name:'ATLA Religion Database / EBSCO', desc:'Full-text theological journals and research articles (OpenAthens login required).', url:'https://search.ebscohost.com/' },
-      { cat:'sub', tag:'Subscription · 中文', name:'HyRead Chinese eBooks', desc:'Chinese theological and general e-books accessible via OpenAthens.', url:'https://www.hyread.com.tw/' },
-      { cat:'free', tag:'Free · EN', name:'CCEL (Christian Classics Ethereal Library)', desc:'Free classic Christian books, church fathers, and study materials.', url:'https://www.ccel.org/' },
-      { cat:'free', tag:'Free · 中文', name:'線上電子資源（中文神學與聖經工具）', desc:'華人神學期刊、信望愛聖經工具與免費公開中文學術文獻。', url:'https://www.fhl.net/' },
-      { cat:'free', tag:'Free · BM', name:'Sumber Dalam Talian Akses Percuma (BM)', desc:'Alkitab dalam talian, kamus bahasa Melayu (PRPM) dan sumber teologi percuma.', url:'https://prpm.dbp.gov.my/' },
-      { cat:'news', tag:'News', name:'Malaysian & International Newspapers', desc:'The Star, Sin Chew Daily, Berita Harian, and Christian news magazines.', url:'https://www.thestar.com.my/' },
-      { cat:'cat', tag:'Malaysia', name:'Malaysia Libraries (PNM / UM / UKM)', desc:'Search national and Malaysian university library catalogues.', url:'https://www.pnm.gov.my/' },
-      { cat:'cat', tag:'Singapore', name:'Singapore Libraries (TTC / SBC / NLB)', desc:'Trinity Theological College, Singapore Bible College, and NLB catalogues.', url:'https://www.nlb.gov.sg/' },
-      { cat:'cat', tag:'International', name:'WorldCat Global Catalogue', desc:'Search library collections worldwide across thousands of institutions.', url:'https://search.worldcat.org/' }
-    ];
+    let items = [];
     let currentCat = 'all';
     function setCat(c) {
       currentCat = c;
@@ -87,7 +76,7 @@
     }
     function renderList() {
       const q = document.getElementById('res-search').value.toLowerCase();
-      const filtered = items.filter(i => (currentCat === 'all' || i.cat === currentCat) && (i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q)));
+      const filtered = items.filter(i => (currentCat === 'all' || i.cat === currentCat) && (i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q) || (i.tag||'').toLowerCase().includes(q)));
       document.getElementById('res-grid').innerHTML = filtered.map(i => `
         <a href="${i.url}" target="_blank" rel="noopener" class="bg-white p-5 rounded-xl border border-stone-200 hover:border-stm shadow-sm flex flex-col justify-between transition">
           <div>
@@ -96,16 +85,15 @@
             <p class="text-xs text-stone-600">${i.desc}</p>
           </div>
           <div class="text-xs font-semibold text-stm mt-4">Open Resource ↗</div>
-        </a>
-      `).join('');
+        </a>`).join('') || '<p class="text-sm text-stone-500">No matching resources found.</p>';
     }
     function setLang(l) {
       localStorage.setItem('stm_lib_lang', l);
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[l][k]) el.textContent = i18n[l][k]; });
-      ['en','zh','ms'].forEach(c => document.getElementById('btn-'+c).className = c===l ? 'px-2.5 py-1 rounded-full bg-white text-stm' : 'px-2.5 py-1 rounded-full text-white/80');
+      ['en','zh','ms'].forEach(c => document.getElementById('btn-'+c).className = c===l ? 'px-2.5 py-1 rounded-full bg-stm text-white' : 'px-2.5 py-1 rounded-full text-stone-600 hover:text-stm');
     }
     setLang(localStorage.getItem('stm_lib_lang') || 'en');
-    renderList();
+    fetch('/data/resources.json').then(r => r.ok ? r.json() : null).then(d => { if (d && d.items) items = d.items; renderList(); }).catch(renderList);
   </script>
 </body>
 </html>
